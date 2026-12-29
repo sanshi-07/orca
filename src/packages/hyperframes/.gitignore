@@ -1,0 +1,3 @@
+# Orca root .gitignore ignores dist/ and src/**/*.js; vendored HyperFrames dist is source.
+!dist/
+!dist/**

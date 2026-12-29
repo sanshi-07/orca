@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "buildId": "dev",
+  "sha256": "13cc604908da80f3eb051e8e66b46d8d1db8daacfd7e49cc8a2dff453a7655ff",
+  "artifacts": {
+    "iife": "hyperframe.runtime.iife.js",
+    "esm": "hyperframe.runtime.mjs"
+  },
+  "contract": {
+    "globals": {
+      "player": "__player",
+      "playerReady": "__playerReady",
+      "renderReady": "__renderReady",
+      "timelines": "__timelines",
+      "clipManifest": "__clipManifest"
+    },
+    "messageSources": {
+      "parent": "hf-parent",
+      "preview": "hf-preview"
+    }
+  },
+  "sha256Prev": "874346801fcf8668e76936bb5e768da21e3eee11045954a39fba983539dcb51b"
+}
