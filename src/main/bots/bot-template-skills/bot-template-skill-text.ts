@@ -12,7 +12,6 @@ import { SKILL as releaseReadiness } from './release-readiness'
 import { SKILL as securityChecklist } from './security-checklist'
 import { SKILL as specFormat } from './spec-format'
 import { SKILL as statusBrief } from './status-brief'
-import { SKILL as videoPipeline } from './video-pipeline'
 import { SKILL as workspaceHygiene } from './workspace-hygiene'
 
 export const BOT_TEMPLATE_SKILL_TEXT: Record<BotTemplateSkill, string> = {
@@ -28,6 +27,5 @@ export const BOT_TEMPLATE_SKILL_TEXT: Record<BotTemplateSkill, string> = {
   'security-checklist': securityChecklist,
   'spec-format': specFormat,
   'status-brief': statusBrief,
-  'workspace-hygiene': workspaceHygiene,
-  'video-pipeline': videoPipeline
+  'workspace-hygiene': workspaceHygiene
 }

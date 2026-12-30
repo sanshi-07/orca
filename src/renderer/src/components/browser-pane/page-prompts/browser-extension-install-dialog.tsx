@@ -27,6 +27,9 @@ export function BrowserExtensionInstallDialog(): React.JSX.Element | null {
 
   useEffect(() => {
     const stopRequests = window.api.browser.onExtensionInstallPrompt((request) => {
+      if (request.importReview) {
+        return
+      }
       setHasOpened(true)
       setRequests((current) => [...current, request])
     })
@@ -43,7 +46,6 @@ export function BrowserExtensionInstallDialog(): React.JSX.Element | null {
       }
     }
   }, [removeRequest])
-
 
   const respond = useCallback(
     (accepted: boolean) => {

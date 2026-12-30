@@ -28,7 +28,6 @@ import { mcpServerForLaunch } from './mcp-host-list-launch'
 import { sharedMcpProcessServer } from './mcp-shared-process-servers'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { McpServersError } from './mcp-servers-error'
-import { isBuiltinMcpServerId } from '../../shared/mcp-servers/builtin-mcp-servers'
 
 export type McpConnectCaller = {
   id: string
@@ -60,8 +59,7 @@ const notForCaller = (message: string): McpServersError =>
 function callerTarget(
   runtime: CallerRuntime,
   caller: McpConnectCaller,
-  relay: Pick<BotToolRelay, 'botOf'>,
-  builtin = false
+  relay: Pick<BotToolRelay, 'botOf'>
 ): { workspace: { key: string | null }; relayOwner: string; botFolder: string | undefined } {
   if (caller.pairedDeviceId !== undefined) {
     throw notForCaller('Only agents on this host connect to its MCP servers.')
@@ -88,7 +86,7 @@ function callerTarget(
           ? botOfHomeWorkspace(runtime.parts.bots.records.list(), caller.workspaceId)
           : null))
   if (bot) {
-    if (!bot.hostMcpServers && !builtin) {
+    if (!bot.hostMcpServers) {
       throw notForCaller(`${bot.name} doesn’t use this host’s MCP servers.`)
     }
     // Derive scope from the host's bot record (bound project primary repo, or bot home folder) so a caller cannot spoof another workspace.
@@ -131,12 +129,7 @@ export async function mcpServerConnection(
   const tokenRelay: Pick<BotToolRelay, 'botOf'> = botOf
     ? { botOf: (token) => botOf.call(relay, token) }
     : botToolRelay
-  const { workspace, relayOwner } = callerTarget(
-    runtime,
-    caller,
-    tokenRelay,
-    isBuiltinMcpServerId(caller.id)
-  )
+  const { workspace, relayOwner } = callerTarget(runtime, caller, tokenRelay)
   const hostGen = relay.hostRevocationGeneration?.(relayOwner)
   const folder = deps.folder ?? mcpHostListFolder()
   const server = await mcpServerForLaunch(caller.id, caller.agent, workspace, folder)

@@ -4,7 +4,6 @@
 import { randomUUID } from 'node:crypto'
 import { stat } from 'node:fs/promises'
 import { freeBotToolName, type BotToolServer } from '#shared/bot-tools'
-import { BUILTIN_MCP_SERVER_NAME } from '#shared/mcp-servers/builtin-mcp-servers'
 import type { BotToolNewCredential } from '../bots/tools/bot-tools-file'
 import { botToolsPath } from '../bots/tools/bot-tools-path'
 import { sortAddedBotTool } from '../bots/tool-oauth/bot-tool-owned-sign-in'
@@ -127,7 +126,7 @@ function nextEntries(
     const extras = 'url' in server ? urlExtras : entry.extras
     return [{ ...entry, server, extras: { ...extras, plugin } }]
   })
-  const taken = new Set([BUILTIN_MCP_SERVER_NAME, ...kept.map((entry) => entry.server.name)])
+  const taken = new Set(kept.map((entry) => entry.server.name))
   const added = declared.flatMap((item): HostEntry[] => {
     if (present.has(itemKey(item))) {
       return []

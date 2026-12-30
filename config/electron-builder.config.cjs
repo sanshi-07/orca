@@ -75,15 +75,10 @@ const {
   assertMobileWebBundleBuilt
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-mobile-web-bundle.cjs')
 const {
+  UNRELEASED_TYPINGS,
   verifyPackagedPluginResources,
   verifyPackagedPluginTypings
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-plugin-resources.cjs')
-const {
-  verifyPackagedVideoMcp
-} = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-video-mcp.cjs')
-const {
-  verifyPackagedHyperframes
-} = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-hyperframes.cjs')
 const {
   assertPackagedServeSelectionEntry,
   assertPackagedWebClient
@@ -233,7 +228,7 @@ const bundledPluginResources = {
 const pluginAuthorTypingsResources = {
   from: 'resources/plugins',
   to: 'plugins',
-  filter: ['declarative/*.d.ts', 'types/*.d.ts']
+  filter: ['declarative/*.d.ts', 'types/*.d.ts', `!types/${UNRELEASED_TYPINGS}*`]
 }
 // Packaged main/CLI/SSH/speech paths lack pnpm links; copy runtime closure so bare requires cannot fall through to checkout dependencies.
 // Ship the vendored 166KB emoji dataset used by worktree naming at the same runtime require path.
@@ -266,13 +261,6 @@ function createPlatformRustHelperResources(platform) {
     }
   ]
 }
-// Why second entries: electron-builder's copy filter always drops a source's root node_modules.
-const agentPackResources = [
-  { from: 'out/agents/video-mcp', to: 'agents/video-mcp' },
-  { from: 'out/agents/video-mcp/node_modules', to: 'agents/video-mcp/node_modules' },
-  { from: 'out/agents/hyperframes', to: 'agents/hyperframes' },
-  { from: 'out/agents/hyperframes/node_modules', to: 'agents/hyperframes/node_modules' }
-]
 const commonExtraResources = [
   {
     from: `${journalFileLockBuildDir}/\${arch}`,
@@ -286,7 +274,6 @@ const commonExtraResources = [
   pluginAuthorTypingsResources,
   skillFreshnessResources,
   ...agentBrowserSkillResources,
-  ...agentPackResources,
   nativeChatVisualsResource,
   emojiShortcodeDatasetResource
 ]
@@ -478,6 +465,7 @@ module.exports = {
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
     '!resources/plugins/launch/**',
+    '!resources/plugins/types/**',
     // extraResources/afterPack copy pruned runtime deps to resources/node_modules; exclude node_modules from app.asar so CI does not duplicate unpruned deps.
     '!node_modules{,/**/*}',
     // CLI shim belongs beside resources/bin/orca.exe; unpacking source creates a second .cmd without its executable (#7351).
@@ -514,6 +502,7 @@ module.exports = {
     'out/main/grok/**',
     'out/main/hermes/**',
     'out/main/filesystem/asar-transparent-fs.js',
+    'out/main/filesystem/home-path-expansion.js',
     'out/main/filesystem/macos-tree-clone.js',
     'out/main/orca-profiles/profile-index-store.js',
     'out/main/persistence/profile-state/**',
@@ -578,7 +567,13 @@ module.exports = {
     ensureProviderExec = ensureBundledProviderExec
   ) => {
     // The template is the server every SSH host gets, so a dark test template must never ship.
-    assertNotDarkBuild([join(__dirname, '..', 'out', 'main'), mobileWebBundleDir, orcadTemplateDir])
+    const outDir = join(__dirname, '..', 'out')
+    assertNotDarkBuild([
+      join(outDir, 'main'),
+      join(outDir, 'cli'),
+      mobileWebBundleDir,
+      orcadTemplateDir
+    ])
     assertPackagedNativeVariantsInstalled(context.electronPlatformName, context.arch)
     assertBundledRipgrepInstalled()
     assertBundledBunAotRuntimeReady(
@@ -588,8 +583,6 @@ module.exports = {
     assertProcessHostOutputBuilt()
     assertOrcadTemplateBuilt()
     assertMobileWebBundleBuilt(mobileWebBundleDir)
-    verifyPackagedVideoMcp(join(__dirname, '..', 'out'))
-    verifyPackagedHyperframes(join(__dirname, '..', 'out'))
     if (context.electronPlatformName === 'linux') {
       ensureWaylandClipboard(context.arch)
     }
@@ -856,8 +849,6 @@ module.exports = {
     // Validate real electron-builder output so broken extraResources mappings fail before shipping.
     verifyPackagedPluginResources(resourcesDir)
     verifyPackagedPluginTypings(resourcesDir)
-    verifyPackagedVideoMcp(resourcesDir)
-    verifyPackagedHyperframes(resourcesDir)
     assertPackagedWebClient(resourcesDir)
     assertPackagedServeSelectionEntry(resourcesDir)
     finalizePackagedRipgrep(resourcesDir)
@@ -1228,6 +1219,11 @@ module.exports = {
       {
         from: 'native/linux-launcher-badge/launcher-badge.py',
         to: 'linux-launcher-badge/launcher-badge.py'
+      },
+      {
+        from: 'resources/linux/packaging',
+        to: 'linux/packaging',
+        filter: ['orca-archive-keyring.asc', 'orca-archive-keyring.gpg']
       }
     ],
     // Keep local artifacts aligned with the release pipeline.
@@ -1241,6 +1237,8 @@ module.exports = {
   deb: {
     packageName: 'orca-ide',
     artifactName: 'orca-ide_${version}_${arch}.${ext}',
+    // Pin xz so packages built on newer Ubuntu hosts stay compatible with Debian 12 dpkg.
+    compression: 'xz',
     // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
       ...debElectronRuntimeDependencies,
@@ -1261,6 +1259,7 @@ module.exports = {
   rpm: {
     packageName: 'orca-ide',
     artifactName: 'orca-ide-${version}.${arch}.${ext}',
+    compression: 'xz',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
     depends: [

@@ -4,17 +4,13 @@ import { botToolProblemText, type BotToolProblem } from '../../../../../shared/b
 import { botToolSignInUnreadable } from '../../../../../shared/bot-tool-sign-in'
 import type { McpAgentProblem, McpServer } from '../../../../../shared/mcp-servers/mcp-servers'
 import { MCP_SERVER_CATALOG } from '../../../../../shared/mcp-servers/mcp-server-catalog'
-import { isBuiltinMcpServerName } from '../../../../../shared/mcp-servers/builtin-mcp-servers'
 import { botToolTitle } from '../../../../../shared/bots/tools/bot-tool-labels'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type { McpWorkspacesSummary } from './mcp-server-workspace-choice'
 
-/** linear → Linear (the catalog's own name), my-tool → My tool, orca_video → Orca Video. */
-export function mcpServerTitle(name: string, t?: Translate): string {
-  if (isBuiltinMcpServerName(name)) {
-    return t ? t('settings.mcpServers.builtin.title', 'Orca Video') : 'Orca Video'
-  }
+/** linear → Linear (the catalog's own name), my-tool → My tool. */
+export function mcpServerTitle(name: string): string {
   return MCP_SERVER_CATALOG.find((entry) => entry.id === name)?.name ?? botToolTitle(name)
 }
 

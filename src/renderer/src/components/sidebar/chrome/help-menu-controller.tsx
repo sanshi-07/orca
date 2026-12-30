@@ -10,10 +10,10 @@ export type HelpMenuController = {
   handleMenuOpenChange: (open: boolean) => void
 }
 
-/** `grouped`: links in one group, then updates + restart (the rail's account menu, which has its own groups above). */
-export type HelpMenuDividers = 'default' | 'grouped'
+/** `app`: only the rows that act on Orca itself (the rail's account menu lists links on its own). */
+export type HelpMenuScope = 'all' | 'app'
 
-export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): HelpMenuController {
+export function useHelpMenuController(scope: HelpMenuScope = 'all'): HelpMenuController {
   const t = useTranslate()
   const [isRestartingOrca, setIsRestartingOrca] = useState(false)
   const mountedRef = useMountedRef()
@@ -33,7 +33,7 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
 
   return {
     itemProps: {
-      dividers,
+      scope,
       isRestartingOrca,
       onRestartOrca: handleRestartOrca
     },

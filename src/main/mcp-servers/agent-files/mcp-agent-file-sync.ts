@@ -11,7 +11,6 @@ import {
   isCrashBlankedFileContent
 } from '../../../shared/file-content/blank-file-content'
 import { MCP_FILE_AGENTS, type McpFileAgent } from '../../../shared/mcp-servers/mcp-servers'
-import { isBuiltinMcpServerName } from '../../../shared/mcp-servers/builtin-mcp-servers'
 import { thisAppOrcaCliLauncher } from '../../cli/launchers/this-app-orca-cli-launcher'
 import {
   createAgentConfig,
@@ -27,7 +26,6 @@ import {
   type AgentMcpConfigContext
 } from '../agent-configs/agent-mcp-config-locations'
 import { agentFilesOf, readHostEntries } from '../mcp-host-list'
-import { builtinMcpServerEntry } from '../builtin-mcp-server'
 import { mcpServerSettingsOf } from '../mcp-host-list-launch'
 import { mcpHostListFolder } from '../mcp-host-list-folder'
 import { onMcpHostListChanged } from '../mcp-host-list-changes'
@@ -68,11 +66,7 @@ export type McpAgentFileSyncDeps = {
 }
 
 export async function syncMcpAgentFiles(deps: McpAgentFileSyncDeps): Promise<void> {
-  const { entries: storedEntries, file } = await readHostEntries(deps.folder)
-  const entries = [
-    await builtinMcpServerEntry(),
-    ...storedEntries.filter((entry) => !isBuiltinMcpServerName(entry.server.name))
-  ]
+  const { entries, file } = await readHostEntries(deps.folder)
   const agentFiles = agentFilesOf(file)
   for (const agent of MCP_FILE_AGENTS) {
     if (agentFiles[agent] && deps.launcher === null) {

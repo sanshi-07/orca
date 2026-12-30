@@ -92,18 +92,12 @@ export class SessionMcpTools {
     sources: {
       own?: readonly BotToolServer[]
       host?: SessionHostMcpServers | undefined
-      /** Orca's built-in servers, delivered whatever a bot's host-list opt-in says. */
-      builtin?: readonly BotToolServer[]
     }
   ): Promise<SessionMcpTools> {
-    const builtin = sources.builtin ?? []
-    const builtinNames = new Set(builtin.map((server) => server.name))
-    const own = (sources.own ?? []).filter((server) => !builtinNames.has(server.name))
+    const own = sources.own ?? []
     const ownNames = new Set(own.map((server) => server.name))
-    const host = (sources.host?.servers ?? []).filter(
-      (server) => !ownNames.has(server.name) && !builtinNames.has(server.name)
-    )
-    if ([...builtin, ...own, ...host].some((server) => 'url' in server && hasHeaders(server))) {
+    const host = (sources.host?.servers ?? []).filter((server) => !ownNames.has(server.name))
+    if ([...own, ...host].some((server) => 'url' in server && hasHeaders(server))) {
       // Header values live in the credential store; one here was never migrated, so it never launches.
       throw new BotFailureError('toolValuesUnmoved')
     }
@@ -111,11 +105,11 @@ export class SessionMcpTools {
     const sharedId = (server: BotToolServer): string | undefined =>
       'url' in server ? undefined : sharedProcesses.get(server.name)
     const hostRelayed = host.some((server) => relayed(server) || sharedId(server) !== undefined)
-    const hostNames = new Set([...builtinNames, ...host.map((server) => server.name)])
+    const hostNames = new Set(host.map((server) => server.name))
     if (!launch.bot && !hostRelayed) {
-      return builtin.length === 0 && host.length === 0
+      return host.length === 0
         ? SessionMcpTools.none
-        : new SessionMcpTools([...builtin, ...host], {}, {}, false, hostNames, null, null)
+        : new SessionMcpTools(host, {}, {}, false, hostNames, null, null)
     }
     // A bot that takes the host list keeps its reach to it even while none of its servers is relayed.
     const folders: RelayFolders = {
@@ -162,7 +156,7 @@ export class SessionMcpTools {
     // Codex saves its own env into shell snapshots on disk, so only the commands it runs get the token.
     const commandsOnly = launch.agent === 'codex' && launch.terminal !== true
     return new SessionMcpTools(
-      [...builtin, ...own.map(throughRelay('bot')), ...host.map(throughRelay('host'))],
+      [...own.map(throughRelay('bot')), ...host.map(throughRelay('host'))],
       commandsOnly ? {} : tokenEnv,
       commandsOnly ? tokenEnv : {},
       own.some(relayed) || hostRelayed,

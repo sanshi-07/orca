@@ -32,8 +32,6 @@
     "src/packages/xterm/addons/**",
     "src/packages/xterm/typings/**",
     "src/packages/xterm/css/**",
-    "src/packages/xterm/variants/**",
-    "src/packages/hyperframes/**",
-    "src/packages/video-mcp/**"
+    "src/packages/xterm/variants/**"
   ]
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Globe, Loader2, LogIn, LogOut, Settings } from 'lucide-react'
+import { CircleHelp, Globe, Loader2, LogIn, LogOut, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
@@ -13,7 +13,7 @@ import {
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 import type { HelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
-import { HelpExternalMenuItems } from '@/components/sidebar/chrome/HelpMenuItems'
+import { HelpExternalMenuItems, HelpMenuItems } from '@/components/sidebar/chrome/HelpMenuItems'
 import { cancelOrcaSignIn } from '@/components/orca-profiles/OrcaSignInProgress'
 import { refocusTriggerIfFocusLost } from './app-rail-menu-focus'
 import type { AppRailAccount } from './AppRailAccountMenu'
@@ -33,7 +33,7 @@ export type AppRailAccountMenuContentProps = {
 
 export function AppRailAccountMenuContent({
   account,
-  help: _help,
+  help,
   settingsActive,
   settingsLabel,
   onOpenSettings,
@@ -84,8 +84,8 @@ export function AppRailAccountMenuContent({
       sideOffset={8}
       className={canCancelSignIn ? 'w-max min-w-52' : 'w-52'}
       onCloseAutoFocus={(event) => {
-        // Why: Settings and Orca Account open the settings page, which focuses its search (or the deep-linked
-        // pane). Radix refocuses the trigger in a timeout after closing, which could land after the page's own
+        // Why: Settings and Keyboard Shortcuts open the settings page, which focuses its search (or
+        // the deep-linked pane). Radix refocuses the trigger in a timeout after closing, which could land after the page's own
         // focus; yielding lets the page keep it.
         if (
           useAppStore.getState().activeView === 'settings' &&
@@ -137,6 +137,15 @@ export function AppRailAccountMenuContent({
         {settingsLabel}
         {settingsShortcut ? <DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut> : null}
       </DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger className={ACCOUNT_ACTION_ROW_CLASS}>
+          <CircleHelp className="size-3.5" />
+          {t('auto.components.sidebar.SidebarSettingsHelpMenu.2991a0106c', 'Help')}
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent scrollable className="min-w-44 whitespace-nowrap">
+          <HelpMenuItems {...help.itemProps} />
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
       <DropdownMenuSub>
         <DropdownMenuSubTrigger className={ACCOUNT_ACTION_ROW_CLASS}>
           <Globe className="size-3.5" />

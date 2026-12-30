@@ -1,3 +1,0 @@
-# Orca root .gitignore ignores src/**/*.js and src/**/*.d.ts; vendored runtime assets and declarations are source.
-!assets/**
-!src/types/cross-spawn.d.ts

@@ -2,54 +2,6 @@
   "schemaVersion": 3,
   "skills": [
     {
-      "name": "art-styles",
-      "sourcePath": "skills/art-styles",
-      "packageDigest": "7598c89e31ef36a011c006fc7035973bf395d300e9ff80f1ce5674c470b3a732",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 6201,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "5a67c2be058d653287d8fbc3ee7f8443337ad7876a3a93738995c6ac79f1e3f3",
-          "textNormalizedSha256": "5a67c2be058d653287d8fbc3ee7f8443337ad7876a3a93738995c6ac79f1e3f3",
-          "identitySha256": "5a67c2be058d653287d8fbc3ee7f8443337ad7876a3a93738995c6ac79f1e3f3"
-        }
-      ]
-    },
-    {
-      "name": "hyperframes",
-      "sourcePath": "skills/hyperframes",
-      "packageDigest": "8ddacf3bb589a2dbba5ffac4ec4efdd09ebe7557229b673e83b964f101db5191",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3478,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "0cae066b9a80070167476b9c4089982c3d823ade2d083f7240e13ef29d7ca64f",
-          "textNormalizedSha256": "0cae066b9a80070167476b9c4089982c3d823ade2d083f7240e13ef29d7ca64f",
-          "identitySha256": "0cae066b9a80070167476b9c4089982c3d823ade2d083f7240e13ef29d7ca64f"
-        }
-      ]
-    },
-    {
-      "name": "hyperframes-cli",
-      "sourcePath": "skills/hyperframes-cli",
-      "packageDigest": "701780e124e366ec2cecdad873bd7ebbef53a6a742a5e8a8ec12a17bfecf29f5",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 4518,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "e6449082f1095d28dde289d166dc89c30881f2dceb3aa59438bdd922a9c3122b",
-          "textNormalizedSha256": "e6449082f1095d28dde289d166dc89c30881f2dceb3aa59438bdd922a9c3122b",
-          "identitySha256": "e6449082f1095d28dde289d166dc89c30881f2dceb3aa59438bdd922a9c3122b"
-        }
-      ]
-    },
-    {
       "name": "jira-tickets",
       "sourcePath": "skills/jira-tickets",
       "packageDigest": "94d092567b737f53941a6fed81b55900e18a70137e9e1b9c10a1407f825fcbe8",
@@ -78,22 +30,6 @@
           "exactSha256": "86c41dbe2f405ba7452320d94bfab7602f30a7c6f80269a055ab5f2d78db81c2",
           "textNormalizedSha256": "86c41dbe2f405ba7452320d94bfab7602f30a7c6f80269a055ab5f2d78db81c2",
           "identitySha256": "86c41dbe2f405ba7452320d94bfab7602f30a7c6f80269a055ab5f2d78db81c2"
-        }
-      ]
-    },
-    {
-      "name": "media-use",
-      "sourcePath": "skills/media-use",
-      "packageDigest": "222f1d8cbef4a76f65f018e8ab0ba64b3e915f3db6d8e9651dbf16f201277eb8",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 2452,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "96787d84b45907d57ec1647983067e41151439a161388868f2a2480e662d605a",
-          "textNormalizedSha256": "96787d84b45907d57ec1647983067e41151439a161388868f2a2480e662d605a",
-          "identitySha256": "96787d84b45907d57ec1647983067e41151439a161388868f2a2480e662d605a"
         }
       ]
     },

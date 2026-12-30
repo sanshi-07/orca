@@ -10,7 +10,6 @@ import {
 } from './bundled-skill-plan-execution'
 import { nativeBundledSkillFilesystem } from './bundled-skill-filesystem'
 import { buildBundledSkillPlan } from './bundled-skill-plan'
-import { materializeVideoSkillPack } from './bundled-skill-video-pack'
 
 export type BundledSkillServiceInput = Omit<BundledSkillExecuteInput, 'filesystem' | 'sources'> &
   Partial<Pick<BundledSkillExecuteInput, 'filesystem' | 'sources'>>
@@ -42,12 +41,7 @@ export async function installBundledSkills(
   planDigest: string
 ): Promise<BundledSkillInstallResult> {
   const defaults = withDefaults(input)
-  const result = await executeBundledSkillPlan(defaults, planDigest)
-  await materializeVideoSkillPack(
-    defaults,
-    result.skills.map((skill) => skill.name)
-  ).catch(() => undefined)
-  return result
+  return executeBundledSkillPlan(defaults, planDigest)
 }
 
 /** Silent path: updates only hash-verified Orca copies of `names`, planned under the same locks. */
@@ -67,7 +61,5 @@ export async function autoUpdateInstalledBundledSkills(
     sources: input.sources ?? BUNDLED_SKILL_SOURCES,
     recordOnly: input.recordOnly
   }
-  const result = await autoUpdateBundledSkills(defaults)
-  await materializeVideoSkillPack(defaults, input.names).catch(() => undefined)
-  return result
+  return autoUpdateBundledSkills(defaults)
 }

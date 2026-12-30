@@ -21,7 +21,7 @@ export function openAttentionUpdate(
   state: OpenUpdateState = useAppStore.getState(),
   available: boolean = wslHostsAvailable()
 ): void {
-  if (id === 'servers') {
+  if (id === 'servers' || id === 'outdated-servers') {
     state.setRemoteServerUpdateDialogOpen(true)
   } else if (id === 'wsl-runtime') {
     // One host opens its own row, with Update; several open the WSL hosts list.

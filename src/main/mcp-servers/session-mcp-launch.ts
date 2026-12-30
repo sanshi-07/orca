@@ -3,7 +3,6 @@
 // filtered by the session's agent and workspace.
 import { BoundedMap } from '../../shared/collections/bounded-map'
 import { mcpServerWorkspaceKeyOf } from '../../shared/mcp-servers/mcp-servers'
-import { isBuiltinMcpServerName } from '../../shared/mcp-servers/builtin-mcp-servers'
 import type { Bot } from '../../shared/bot-types'
 import { currentBotToolsRevision, readBotLaunchServers } from '../bots/tools/bot-tools-file'
 import { botToolsEpoch, type BotLaunchedTools } from '../bots/tools/bot-tools-revision'
@@ -17,7 +16,6 @@ import {
 } from './mcp-host-list-launch'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { botHostMcpAccess } from './bot-host-mcp-access'
-import { builtinMcpServer } from './builtin-mcp-server'
 import { SessionMcpTools, type SessionHostMcpServers } from './session-mcp-tools'
 
 /** `sessionId`: a chat's, whose agent may keep its tools across a restart (absent: a check's). */
@@ -127,10 +125,6 @@ export async function sessionMcpLaunchTools(
       (hostGen === undefined || relay.hostRevocationGeneration?.(bot.id) === hostGen)
     // A list it can't read keeps the token's reach, so the bot's running chats keep theirs.
     const host = stillEnabled ? (read?.host ?? botHostMcpAccess(true, deps.hostFolder)) : undefined
-    // Built-ins reach every bot even without host-list access, and without adding its relay reach.
-    const builtinDelivered =
-      host?.servers.some((server) => isBuiltinMcpServerName(server.name)) ?? false
-    const builtin = builtinDelivered ? [] : [await builtinMcpServer()]
     const tools = await SessionMcpTools.for(
       relay,
       {
@@ -141,8 +135,7 @@ export async function sessionMcpLaunchTools(
       },
       {
         own: own.servers,
-        ...(host ? { host } : {}),
-        ...(builtin.length > 0 ? { builtin } : {})
+        ...(host ? { host } : {})
       }
     )
     return {
@@ -155,7 +148,7 @@ export async function sessionMcpLaunchTools(
     const tools = await SessionMcpTools.for(
       relay,
       { bot: null, agent: record.provider, ...keep },
-      { builtin: [await builtinMcpServer()] }
+      {}
     )
     return { tools, launched: null }
   }

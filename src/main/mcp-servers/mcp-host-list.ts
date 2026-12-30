@@ -28,11 +28,6 @@ import { classifyAddedBotTool } from '../bots/tool-oauth/bot-tool-owned-sign-in'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { McpServersError } from './mcp-servers-error'
 import { assertNotFromPlugin, pluginViewOf } from './mcp-plugin-server-mark'
-import {
-  isBuiltinMcpServerId,
-  isReservedMcpServerName
-} from '../../shared/mcp-servers/builtin-mcp-servers'
-import { builtinMcpServerDetails, builtinMcpServerView } from './builtin-mcp-server'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 
 const AgentFilesSchema = lazyZodSchema(() => z.record(z.string(), z.unknown()))
@@ -44,18 +39,6 @@ const gone = (): McpServersError =>
   new McpServersError('mcp_server_gone', botFailure('mcpServerGone'))
 export const nameTaken = (name: string): McpServersError =>
   new McpServersError('mcp_server_name_taken', botFailure('mcpServerNameTaken', { name }))
-
-const builtinError = (): McpServersError =>
-  new McpServersError(
-    'mcp_server_builtin',
-    'Orca Video is built into Orca and can’t be changed here.'
-  )
-
-const assertNotBuiltin = (id: string): void => {
-  if (isBuiltinMcpServerId(id)) {
-    throw builtinError()
-  }
-}
 
 // An entry that doesn't open here stays a lost sign-in, so Sign out and re-entry don't wait on a probe.
 const listedHostTools = (
@@ -183,13 +166,9 @@ export async function readMcpHostList(
   folder = mcpHostListFolder()
 ): Promise<{ servers: McpServer[]; agentFiles: McpAgentFiles }> {
   const { entries, file } = await readHostEntries(folder)
-  const userEntries = entries.filter((entry) => !isReservedMcpServerName(entry.server.name))
-  const tools = await listedHostTools(userEntries, folder)
+  const tools = await listedHostTools(entries, folder)
   return {
-    servers: [
-      await builtinMcpServerView(),
-      ...userEntries.map((entry, i) => viewOf(entry, tools[i]!))
-    ],
+    servers: entries.map((entry, i) => viewOf(entry, tools[i]!)),
     agentFiles: agentFilesOf(file)
   }
 }
@@ -217,10 +196,6 @@ export async function updateMcpServer(
   { signal }: { signal?: AbortSignal } = {},
   folder = mcpHostListFolder()
 ): Promise<McpServer> {
-  assertNotBuiltin(id)
-  if (isReservedMcpServerName(input.name)) {
-    throw nameTaken(input.name)
-  }
   // Resolved against this read; the version check inside the write proves it still holds, so the
   // rename (which keeps a header server's credential id) and any new sign-in fit the stored entry.
   const before = await entryById(folder, id)
@@ -277,7 +252,6 @@ export async function updateMcpServer(
 /** Removing a server Orca signs in to revokes that sign-in with it (bot-tools-file's write). A
  *  plugin's server goes only with the plugin, or the next sync would bring it back. */
 export async function removeMcpServer(id: string, folder = mcpHostListFolder()): Promise<void> {
-  assertNotBuiltin(id)
   await changeHostEntries(folder, (entries) => {
     const entry = entries.find((candidate) => candidate.id === id)
     if (!entry) {
@@ -294,7 +268,6 @@ async function changeMcpServerExtras(
   change: (entry: HostEntry) => Record<string, unknown>,
   folder: string
 ): Promise<McpServer> {
-  assertNotBuiltin(id)
   await changeHostEntries(folder, (entries) => {
     if (!entries.some((entry) => entry.id === id)) {
       throw gone()
@@ -376,9 +349,6 @@ export function setMcpServerSharedProcess(
 
 /** The editor's view: saved values masked, with the version its save must send. */
 export async function mcpServerDetails(id: string, folder = mcpHostListFolder()) {
-  if (isBuiltinMcpServerId(id)) {
-    return builtinMcpServerDetails()
-  }
   const { server } = await entryById(folder, id)
   const { botToolDetailsOf } = await import('../bots/tools/bot-tool-details')
   return { id, ...botToolDetailsOf(folder, server, serverVersion(folder, server)) }

@@ -134,8 +134,6 @@ export type McpServer = {
   sharedProcess: boolean
   /** Present on a server a plugin adds: its settings are the plugin's, and it goes with the plugin. */
   plugin?: { key: string; name: string }
-  /** Present on Orca's own built-in server: read-only, always on, and never in the list file. */
-  builtin?: true
 }
 
 /**
@@ -184,7 +182,6 @@ export const MCP_SERVER_TYPED_FAILURE_CODES = [
   'mcp_server_stale',
   'mcp_server_not_command',
   'mcp_server_from_plugin',
-  'mcp_server_builtin',
   'mcp_server_not_for_caller',
   'mcp_servers_off',
   'mcp_servers_not_yet'

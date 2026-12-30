@@ -5,7 +5,6 @@ import { createHash } from 'node:crypto'
 import { access } from 'node:fs/promises'
 import type { BotToolServer } from '#shared/bot-tools'
 import { mcpServerWorkspaceKeyOf } from '#shared/mcp-servers/mcp-servers'
-import { isBuiltinMcpServerName } from '#shared/mcp-servers/builtin-mcp-servers'
 import { getAppEnvironment, hasAppEnvironment } from '#shared/app-lifecycle/app-environment'
 import { thisAppOrcaCliLauncher } from '../../cli/launchers/this-app-orca-cli-launcher'
 import { cmdShimArguments } from '../../windows/windows-cmd-shim-command'
@@ -76,11 +75,7 @@ function throughOrcaExec(
   cli: { launcher: string; userDataPath: string } | null
 ): BotToolServer | null {
   const { server } = entry
-  if (
-    'url' in server ||
-    isBuiltinMcpServerName(server.name) ||
-    Object.keys(server.env ?? {}).length === 0
-  ) {
+  if ('url' in server || Object.keys(server.env ?? {}).length === 0) {
     return server
   }
   if (!entry.id || !cli) {
@@ -130,16 +125,10 @@ export async function terminalServers(
     sharedProcesses,
     digestOf
   } = await mcpServerEntriesForLaunch(agent, { key }, folder, deps.hostListRead)
-  // The bundled video server is a host executable; a WSL pane can't start that Windows binary.
-  const entries = wsl
-    ? launchedEntries.filter(({ server }) => !isBuiltinMcpServerName(server.name))
-    : launchedEntries
+  const entries = launchedEntries
   const shared = (server: BotToolServer): boolean => sharedProcesses.has(server.name)
   const savedEnv = (server: BotToolServer): boolean =>
-    !isBuiltinMcpServerName(server.name) &&
-    !('url' in server) &&
-    !shared(server) &&
-    Object.keys(server.env ?? {}).length > 0
+    !('url' in server) && !shared(server) && Object.keys(server.env ?? {}).length > 0
   const relayed = (server: BotToolServer): boolean =>
     'url' in server ? server.credential !== undefined : shared(server)
   const needsOrca = entries.some(({ server }) => savedEnv(server) || (wsl && relayed(server)))

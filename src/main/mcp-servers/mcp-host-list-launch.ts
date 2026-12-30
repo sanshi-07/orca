@@ -20,8 +20,6 @@ import {
   type BotToolsSnapshot
 } from '../bots/tools/bot-tools-file'
 import type { BotToolEntry } from '../bots/tools/bot-tool-entry-extras'
-import { isBuiltinMcpServerName } from '../../shared/mcp-servers/builtin-mcp-servers'
-import { builtinMcpServerEntry } from './builtin-mcp-server'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { sharedIds, type McpLaunchServers } from './mcp-shared-process-servers'
 import { isFileMissing } from '../../shared/errors/errno-code'
@@ -192,15 +190,11 @@ async function launchEntries(
 ): Promise<LaunchEntries> {
   // Read only: a launch never writes the list, even to give an entry edited outside Orca its id.
   const snapshot = await read(folder)
-  const builtin = await builtinMcpServerEntry()
-  const stored = botToolEntries(snapshot).filter(
-    ({ server }) => !isBuiltinMcpServerName(server.name)
-  )
-  const all = [builtin, ...stored]
+  const all = botToolEntries(snapshot)
   return {
     snapshot,
     all,
-    on: [builtin, ...stored.filter(({ extras }) => isOnForLaunch(extras, agent, workspace))]
+    on: all.filter(({ extras }) => isOnForLaunch(extras, agent, workspace))
   }
 }
 

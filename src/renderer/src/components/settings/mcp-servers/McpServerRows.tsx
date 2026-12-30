@@ -19,7 +19,6 @@ import {
 import type { McpRowStatus } from './mcp-server-words'
 import { mcpAgentLabel, mcpServerTitle } from './mcp-server-words'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { McpBuiltinBadge } from './McpBuiltinServerGroup'
 
 // The settings shell pads every row 9px; 42px inside makes the 60px row of a tool list.
 const ROW_BODY = 'flex min-h-[42px] w-full items-center gap-3'
@@ -68,7 +67,6 @@ export function McpServerListRow({
   line,
   status,
   summary,
-  builtin = false,
   onOpen,
   onSignIn,
   onEnterKey
@@ -78,13 +76,12 @@ export function McpServerListRow({
   line: string
   status: McpRowStatus | null
   summary: string
-  builtin?: boolean
   onOpen: () => void
   onSignIn?: () => void
   onEnterKey?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const title = mcpServerTitle(name, t)
+  const title = mcpServerTitle(name)
   const action = onSignIn
     ? { label: t('settings.mcpServers.signIn', 'Sign in'), onClick: onSignIn }
     : onEnterKey
@@ -95,11 +92,8 @@ export function McpServerListRow({
       <button type="button" onClick={onOpen} className={cn(ROW, 'min-w-0 flex-1')}>
         <BotToolLogo name={name} detail={detail} />
         <span className="min-w-0 flex-1">
-          <span className="flex min-w-0 items-center gap-1.5">
-            <span className="block truncate text-sm leading-5 font-medium" title={title}>
-              {title}
-            </span>
-            {builtin ? <McpBuiltinBadge /> : null}
+          <span className="block truncate text-sm leading-5 font-medium" title={title}>
+            {title}
           </span>
           <McpStatusLine line={line} status={status} />
         </span>

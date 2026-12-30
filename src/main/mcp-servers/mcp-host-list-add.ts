@@ -2,7 +2,6 @@
 import { randomUUID } from 'node:crypto'
 import { BotToolAddressError } from '#shared/bot-tool-sign-in'
 import { freeBotToolName, type BotToolServer } from '../../shared/bot-tools'
-import { BUILTIN_MCP_SERVER_NAME } from '../../shared/mcp-servers/builtin-mcp-servers'
 import type { McpServer, McpServerWorkspaces } from '../../shared/mcp-servers/mcp-servers'
 import { errorMessage } from '../../shared/errors/error-message'
 import { classifyAddedBotTool } from '../bots/tool-oauth/bot-tool-owned-sign-in'
@@ -37,10 +36,7 @@ export async function addMcpServers(
 ): Promise<McpServer[]> {
   signal?.throwIfAborted()
   if (nameGiven && given.length > 0) {
-    const taken = new Set([
-      BUILTIN_MCP_SERVER_NAME,
-      ...(await readHostEntries(folder)).entries.map((entry) => entry.server.name)
-    ])
+    const taken = new Set((await readHostEntries(folder)).entries.map((entry) => entry.server.name))
     for (const server of given) {
       if (taken.has(server.name)) {
         throw nameTaken(server.name)
@@ -77,10 +73,7 @@ export async function addMcpServers(
     await changeHostEntries(
       folder,
       (entries) => {
-        const taken = new Set([
-          BUILTIN_MCP_SERVER_NAME,
-          ...entries.map((entry) => entry.server.name)
-        ])
+        const taken = new Set(entries.map((entry) => entry.server.name))
         const added = sorted.map(({ server }, i): HostEntry => {
           if (nameGiven && taken.has(server.name)) {
             throw nameTaken(server.name)

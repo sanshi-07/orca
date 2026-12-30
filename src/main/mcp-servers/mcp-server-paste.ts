@@ -3,7 +3,6 @@
 // server throws in words the client shows, as bots.tools.add's paste does.
 import { parseMcpServersPaste } from '../../shared/bot-tool-paste'
 import { freeBotToolName, type BotToolServer } from '../../shared/bot-tools'
-import { BUILTIN_MCP_SERVER_NAME } from '../../shared/mcp-servers/builtin-mcp-servers'
 import { redactedBotToolDetail } from '../bots/tools/bot-tool-redaction'
 
 /** The servers a paste names; a single one takes the name the client gave it. */
@@ -23,7 +22,7 @@ export function previewMcpServersPaste(
   source: string,
   takenNames: Iterable<string>
 ): PreviewedMcpServer[] {
-  const taken = new Set([BUILTIN_MCP_SERVER_NAME, ...takenNames])
+  const taken = new Set(takenNames)
   return mcpServersOfPaste(source).map((server) => {
     const name = freeBotToolName(server.name, taken)
     taken.add(name)

@@ -4,6 +4,8 @@
 
 # Checks
 
+For end-to-end branch review and PR submission, use [review-and-submit](docs/agents-md-refs/review-and-submit/SKILL.md).
+
 CI runs everything on every push, and this machine is shared with other agents. Local checks only catch what you'd be embarrassed to push.
 
 - **Your own scripts count too.** Fuzzers, simulators, benchmarks and before/after comparisons use at most 2 workers and the smallest sample that answers the question. Never one worker per core.
@@ -29,12 +31,25 @@ This repo is a **slimmed fork of upstream Orca** (`upstream` remote = `stablyai/
 
 - **Merge in what we have not deleted.** Regularly pull upstream: `git fetch upstream && git merge upstream/main`. Any upstream feature that was not deliberately removed locally should land, not be dropped to avoid conflicts.
 - **Never resurrect local deletions.** Features deleted here (speech-to-text/ASR/dictation, removed mobile voice packages, crash-report/misc slimming, dropped locales, docs/site stubs, trimmed tests, etc.) stay deleted. If upstream modifies a file we deleted, resolve modify/delete in favor of deletion (`git rm`); do not restore the file just to make the merge quiet.
-- **Retained local integrations stay.** Agent-browser helper, HyperFrames studio + assets, video MCP + skills, bots and local build/runtime wiring must survive every merge; if upstream touches those files, take upstream's change and re-apply our edits.
+- **Retained local integrations stay.** Agent-browser helper, bots and local build/runtime wiring must survive every merge; if upstream touches those files, take upstream's change and re-apply our edits.
 - **Shared files:** for `package.json`, `electron-builder`, build plugins/scripts, runtime data paths and config baselines, take upstream where it is not feature-removal, then re-check local wiring (deleted scripts/deps must not be reintroduced).
 - **Trim in place, do not relocate** upstream files so future merges stay mechanical; prefer small local diffs over reformatting or moving code.
 - **Tests stay trimmed.** Upstream merge may add or expand test suites: keep only high-value tests per the Repo Rules below, and drop low-value/duplicative tests (especially UI wiring/mock/copy tests) instead of letting suites regrow.
 - After each merge, sanity-check that removed features stay absent and retained integrations still compile/wire up; verify with the targeted checks below rather than whole-suite runs.
 - **Scope:** only the areas under [Maintenance scope](#maintenance-scope-personal-slim-fork) are maintained locally; everything else belongs to upstream.
+
+## Upstream merge playbook
+
+- Commit local WIP first; keep the worktree clean before merging.
+- `git fetch upstream` (partial clone may be slow); `git merge upstream/main` preserving parentage — never rebase/squash away the upstream baseline.
+- Conflicts:
+  - modify/delete of deleted files -> `git rm`; `video/**` -> never resurrect (video stack moved to sibling `../orca-video/`)
+  - audio/speech/voice deletions (dictation, speech, mobile `/voice-settings`, voice settings UI) -> stay deleted
+  - `mobile/**` -> take upstream, then re-trim locally deleted routes/screens
+  - `package.json`/electron-builder -> take upstream, then recheck local wiring and re-apply deletions (agent-pack resources and `build:video-mcp`/`build:hyperframes` stay out)
+- Post-merge fallout: when upstream adds/modifies tests or configs referencing locally deleted helpers/modules (`bot.test-fixture`, `persistence-test-harness`, `@testing-library/react`, speech/onboarding/google-pdf/star-nag, etc.), trim/delete those tests and remove stale route/grant declarations or local wiring — never restore the deleted feature/helper/dependency just to satisfy upstream tests.
+- After removing skills, regenerate generated skill outputs via the bundle generators so they stay in sync.
+- Verify with targeted checks only (never the full suite).
 
 # Maintenance scope (personal slim fork)
 
@@ -49,10 +64,33 @@ We do **not** fork for features. Maintain only what is listed here; everything e
 ## Locally maintained (know these)
 
 - `AGENTS.md` rules (no STT/ASR/dictation, no compat/backups, keep upstream structure, slim-fork workflow, trimmed tests).
-- Built-in video stack: `src/packages/video-mcp`, `src/packages/hyperframes`, `src/shared/mcp-servers/builtin-mcp-servers.ts`, `src/main/mcp-servers/builtin-mcp-server.ts`, video skill guides / `bundled-skill-video-pack`, video bot template, and the video/hyperframes/skills build + verify scripts.
-- Build/packaging speed and binary slimming: `package.json` build:* extras, `config/scripts/build-windows.mjs` + desktop stage scripts, local hooks in `config/electron-builder.config.cjs` (electronDist reuse, afterPack cleanup, binary-slim, agent pack resources), `config/packaged-binary-slim.cjs`, minify/mobile verify fast paths, and data-path unification (dev + prod share `%APPDATA%\orca`).
+- Video stack: sibling `../orca-video/` workspace (`video-mcp/`, `hyperframes/`, video skills under `video-mcp/skills`); only the local MCP wiring in `src/shared/mcp-servers/builtin-mcp-servers.ts`, `src/main/mcp-servers/builtin-mcp-server.ts`, video bot template, and the video/hyperframes/skills verify scripts stay in this repo.
+- Build/packaging speed and binary slimming: `package.json` build:* extras, `config/scripts/build-windows.mjs` + desktop stage scripts, local hooks in `config/electron-builder.config.cjs` (electronDist reuse, afterPack cleanup, binary-slim), `config/packaged-binary-slim.cjs`, minify/mobile verify fast paths, and data-path unification (dev + prod share `%APPDATA%\orca`).
+- Video MCP override (no Electron rebuild): `ORCA_VIDEO_MCP_DIR=<dir|mcp.mjs>` (e.g. the sibling `video-mcp` dir under `../orca-video/`) or external `<userData>/video` folder's `video-mcp/mcp.mjs` wins over the dev sibling fallback `../orca-video/video-mcp/mcp.mjs` (see `src/main/mcp-servers/builtin-mcp-server.ts`).
 - Deleted-feature trim list and upstream conflict policy: never merge removed features back, keep deleted files deleted, take upstream for retained features, restore the upstream file when a local fix would needlessly complicate it.
 - User runtime config outside git (Claude Code bots, automations, `~/.orca/bots`, `%APPDATA%\orca` profile) — not repo code.
+
+## Video stack (sibling `../orca-video/`)
+
+- The entire video MCP / HyperFrames / skills stack lives in the sibling `../orca-video/` workspace (outside this repo); build and test it there with its own scripts. Orca does not build or package the video agent packs.
+- Point Orca at the sibling workspace via `ORCA_VIDEO_MCP_DIR` (or `<userData>/video/video-mcp/mcp.mjs`); in dev Orca also falls back to `../orca-video/video-mcp/mcp.mjs` when no override is set.
+- Keep it off upstream-owned paths; do not relocate it back into `src/packages` (upstream does not own it).
+
+## Deleted features — never resurrect
+
+- Local removals: speech-to-text/ASR/dictation, mobile voice packages, crash-report/misc slimming, dropped locales, docs/site stubs, trimmed tests, and telemetry startup disable.
+- Merges keep them deleted and never add compat/backups for them.
+
+### Never merge back (local deletions)
+
+- **Video MCP / HyperFrames pack + video skills**: `video/**` removed from repo (canonical stack is sibling `../orca-video/`). Never re-add `skills/{art-styles,hyperframes,hyperframes-cli,media-use}`, `src/cli/skills/guides/{art-styles,hyperframes,hyperframes-cli,media-use}*`, `src/cli/skills/stubs/hyperframes.md`, `bundled-skill-video-pack.ts`, `config/scripts/agent-packs/**`, `verify-packaged-video-mcp.cjs`, `verify-packaged-hyperframes.cjs`, `package.json` `build:video-mcp`/`build:hyperframes`, or `agentPackResources` in electron-builder.
+- **Speech-to-text/ASR/dictation & voice**: desktop dictation/speech modules, mobile web `/voice-settings` route/screen mapping, voice settings UI.
+- **Other local removals**: crash-report/feedback/telemetry that local removed or disabled, dropped locales, docs/site stubs, trimmed tests/test fixtures.
+
+## Do not delete (upstream core)
+
+- `mobile/**` native app (keep upstream-aligned), CLI, bots core, relay, providers/integrations, browser/connectors.
+- Future slimming only touches local-owned features — deletions add merge cost.
 
 ## Do not maintain locally
 
@@ -129,4 +167,8 @@ Every change must consider these areas:
 
 If changing code around `git`, `gh`, source-control, or review behavior read [`docs/agents-md-refs/git-workflow.md`](./docs/agents-md-refs/git-workflow.md).
 
+In a shared clone, fetch just the ref you need with `git fetch --no-tags origin <ref>`. A fetch with `--depth` can cut off history and slow down pushes in every worktree. Use a separate clone for shallow history.
+
 To find lines matching any of several literal names in one commit, search once with `git grep -nF -e parsePaneKey -e getWorkspaceSession HEAD -- src/main/`. For a longer list, `git grep -nF -f - HEAD -- src/main/` reads one name per line from stdin.
+
+To list files whose contents match a pattern across local commits, try `git rev-list --max-count=6 HEAD | pnpm -s history:grep 'runtime-electron-ratchet' config/scripts`. It reads one full commit ID per line and prints one JSON result per commit, reusing matches in unchanged files.

@@ -24,11 +24,7 @@ const CANONICAL_GUIDE_NAMES = [
   'orca-linear',
   'orca-per-workspace-env',
   'orca-plugin-authoring',
-  'orchestration',
-  'hyperframes',
-  'art-styles',
-  'media-use',
-  'hyperframes-cli'
+  'orchestration'
 ]
 
 // Aliases preserve renamed discovery stubs; append ledger entries, never remove them.
@@ -43,11 +39,7 @@ const GUIDE_ALIASES = {
   'orca-linear': [],
   'orca-per-workspace-env': [],
   'orca-plugin-authoring': [],
-  orchestration: [],
-  hyperframes: [],
-  'art-styles': [],
-  'media-use': [],
-  'hyperframes-cli': []
+  orchestration: []
 }
 
 // Stubbed topics install thin projections but skills get serves full version-matched guides.
@@ -63,8 +55,7 @@ const STUB_TOPICS = [
   'orca-linear',
   'orca-per-workspace-env',
   'orca-plugin-authoring',
-  'orchestration',
-  'hyperframes'
+  'orchestration'
 ]
 
 function normalizeMarkdown(markdown) {

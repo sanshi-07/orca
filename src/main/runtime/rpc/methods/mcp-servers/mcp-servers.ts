@@ -38,8 +38,6 @@ import { addMcpServers } from '../../../../mcp-servers/mcp-host-list-add'
 import { mcpHostListFolder } from '../../../../mcp-servers/mcp-host-list-folder'
 import { withMcpAgentProblems } from '../../../../mcp-servers/mcp-agent-problems'
 import { mcpServerConnection } from '../../../../mcp-servers/mcp-server-connection'
-import { builtinMcpServer } from '../../../../mcp-servers/builtin-mcp-server'
-import { BUILTIN_MCP_SERVER_ID } from '#shared/mcp-servers/builtin-mcp-servers'
 import { sharedMcpProcesses } from '../../../../mcp-servers/shared-process/shared-mcp-processes'
 import { defineMethod, type RpcContext, notShared } from '../../core'
 import { MCP_STALE_SESSIONS_METHOD } from './mcp-stale-sessions'
@@ -195,14 +193,7 @@ export const MCP_SERVER_METHODS = [
               signInFolder: join(folder, '.orca', 'sign-in'),
               otherBotFolders: []
             })
-            const byName = await botToolProblems(home, {
-              remote,
-              signal,
-              only: names,
-              ...(only && !only.has(BUILTIN_MCP_SERVER_ID)
-                ? {}
-                : { extraServers: [await builtinMcpServer()] })
-            })
+            const byName = await botToolProblems(home, { remote, signal, only: names })
             return Object.fromEntries(
               Object.entries(byName).flatMap(([name, problem]) => {
                 const id = ids.get(name)

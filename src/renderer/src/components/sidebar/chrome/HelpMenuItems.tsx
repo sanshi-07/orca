@@ -3,7 +3,7 @@ import { ExternalLink, Github, Keyboard, RotateCw } from 'lucide-react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { openHelpLink } from './help-link-open'
-import type { HelpMenuDividers } from './help-menu-controller'
+import type { HelpMenuScope } from './help-menu-controller'
 import { appStoreActions } from '@/store/actions'
 
 const GITHUB_URL = 'https://github.com/stablyai/orca'
@@ -21,11 +21,11 @@ export function HelpExternalMenuItems(): React.JSX.Element {
 }
 
 export function HelpMenuItems({
-  dividers,
+  scope,
   isRestartingOrca,
   onRestartOrca
 }: {
-  dividers: HelpMenuDividers
+  scope: HelpMenuScope
   isRestartingOrca: boolean
   onRestartOrca: () => void
 }): React.JSX.Element {
@@ -38,8 +38,7 @@ export function HelpMenuItems({
     openSettingsPage()
   }
 
-  // Dividers that only the standalone Help menu shows.
-  const innerSeparator = dividers === 'default' ? <DropdownMenuSeparator /> : null
+  const showAll = scope === 'all'
 
   return (
     <>
@@ -47,9 +46,13 @@ export function HelpMenuItems({
         <Keyboard className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.e565171a7c', 'Keyboard Shortcuts')}
       </DropdownMenuItem>
-      {innerSeparator}
-      <HelpExternalMenuItems />
-      <DropdownMenuSeparator />
+      {showAll ? (
+        <>
+          <DropdownMenuSeparator />
+          <HelpExternalMenuItems />
+          <DropdownMenuSeparator />
+        </>
+      ) : null}
       <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
         <RotateCw className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Orca')}

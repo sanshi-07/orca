@@ -66,7 +66,7 @@ export const DeleteWorktreeDialog = lazy(
 )
 export const PreservedBranchBatchReviewModal = lazy(
   () =>
-    import('../../components/sidebar/workspace-actions/deletion/PreservedBranchBatchReviewModal')
+    import('../../components/sidebar/workspace-actions/deletion/preserved-branches/PreservedBranchBatchReviewModal')
 )
 export const SshPassphraseDialog = lazy(() =>
   import('../../components/ssh-authentication/SshPassphraseDialog').then((module) => ({

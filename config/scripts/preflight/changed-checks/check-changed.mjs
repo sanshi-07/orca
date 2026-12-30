@@ -14,6 +14,7 @@ import {
 import { isUnitTestFile, selectUnitTests } from './check-changed-direct-tests.mjs'
 import { cmdEscapedLength, runMobileTests } from './check-changed-mobile-tests.mjs'
 import { planChangedChecks } from './check-changed-selection.mjs'
+import { isCodeQualityInput, LINTABLE } from './code-quality-inputs.mjs'
 import {
   BUN_PREFERRED_RATCHETS,
   MAIN_BLOCKING_RATCHET_ENV,
@@ -37,7 +38,6 @@ const MAX_MOBILE_SHELL_PATH_CHARS = 6_000
 const DEFAULT_VITEST_MAX_WORKERS = '2'
 // One gate keeps about 8 cores busy; more at once only slow each other down.
 const CORES_PER_GATE = 8
-const LINTABLE = /\.[cm]?[jt]sx?$/
 
 function parseArgs(argv) {
   const options = {
@@ -267,7 +267,7 @@ export function buildTasks(root, plan, { files, mergeBase, maxWorkers, bun, tran
       groups
     })
   }
-  if (plan.staticAnalysis) {
+  if (plan.staticAnalysis && files.some(isCodeQualityInput)) {
     tasks.push({
       name: 'changed-code quality',
       steps: [
@@ -277,6 +277,8 @@ export function buildTasks(root, plan, { files, mergeBase, maxWorkers, bun, tran
         ])
       ]
     })
+  }
+  if (plan.staticAnalysis) {
     tasks.push({
       name: 'CI jobs of moved files',
       steps: [
@@ -488,7 +490,7 @@ function planChecks(root, mergeBase, files) {
   ])
 }
 
-// File formatting and the two diff checks need no build slot.
+// Formatting and diff checks need no build slot.
 async function metadataPlan(root, { options, mergeBase }, files) {
   const plan = planChecks(root, mergeBase, files)
   const { checks, typecheckProjects, unitTests } = plan

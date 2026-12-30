@@ -40,7 +40,6 @@ import { McpKeyMissingRow, McpStatusLine } from './McpServerRows'
 import { McpServerLaunchGroup } from './McpServerLaunchGroup'
 import { McpServerAgentsGroup } from './McpServerAgentsGroup'
 import { McpServerWorkspacesGroup } from './McpServerWorkspacesGroup'
-import { McpBuiltinBadge, McpBuiltinServerGroup } from './McpBuiltinServerGroup'
 import { McpServerSignInDialog, type McpSignInServer } from './McpServerSignInDialog'
 import { showMcpServerChangeToast } from './mcp-server-change-toast'
 
@@ -204,7 +203,10 @@ export function McpServerPage({
   const { list, problems, error, checkingProblems, reload, checkProblems, forgetProblem } =
     useMcpServers(target)
   const agents = useMcpServerAgents(target)
-  const workspaces = useMcpHostWorkspaces(target, list?.projectBoundBotHomeKeys)
+  const { workspaces, closedThreadKeys } = useMcpHostWorkspaces(
+    target,
+    list?.projectBoundBotHomeKeys
+  )
   const workspacesCatalog = useMcpHostWorkspacesCatalog(target)
   const retryPage = (): void => {
     reload()
@@ -218,7 +220,7 @@ export function McpServerPage({
   const mounted = useMountedRef()
   const removingRef = useRef(false)
   const server = list?.servers.find((entry) => entry.id === serverId)
-  const title = server ? mcpServerTitle(server.name, t) : null
+  const title = server ? mcpServerTitle(server.name) : null
   const fallbackTitle = t('settings.mcpServers.serverFallbackTitle', 'MCP server')
   useEffect(() => {
     onTitle(title ?? fallbackTitle)
@@ -260,7 +262,6 @@ export function McpServerPage({
     )
   }
   const plugin = server.plugin !== undefined
-  const builtin = server.builtin === true
   const remove = async (): Promise<void> => {
     if (removingRef.current) {
       return
@@ -299,11 +300,7 @@ export function McpServerPage({
         setRemoving(false)
       })
   }
-  const subtitle = plugin
-    ? (server.plugin?.name ?? '')
-    : builtin
-      ? t('settings.mcpServers.builtin.line', 'HyperFrames video tools · built into Orca')
-      : mcpServerLine(server)
+  const subtitle = plugin ? (server.plugin?.name ?? '') : mcpServerLine(server)
   const keyMissing = mcpServerKeyMissing(server)
 
   return (
@@ -331,15 +328,10 @@ export function McpServerPage({
             >
               {title}
             </h2>
-            {builtin ? <McpBuiltinBadge /> : null}
           </div>
           <p
-            className={
-              builtin
-                ? 'truncate text-xs text-muted-foreground'
-                : 'truncate font-mono text-xs text-muted-foreground'
-            }
-            title={plugin || builtin ? subtitle : server.detail}
+            className="truncate font-mono text-xs text-muted-foreground"
+            title={plugin ? subtitle : server.detail}
           >
             {subtitle}
           </p>
@@ -372,56 +364,51 @@ export function McpServerPage({
           }}
         />
       )}
-      {builtin ? (
-        <McpBuiltinServerGroup />
-      ) : (
-        <>
-          <McpServerLaunchGroup
-            target={target}
-            server={server}
-            platform={platform}
-            readOnly={plugin}
-            promptHeaderCount={headerPromptCount}
-            onSaved={(updated) => {
-              onTitle(mcpServerTitle(updated.name, t))
-              forgetProblem(updated.id)
-              setCheckedServer(null)
-            }}
-          />
-          {agents && agents.length > 0 ? (
-            <McpServerAgentsGroup
-              target={target}
-              server={server}
-              agents={agents}
-              agentFiles={list.agentFiles}
-              agentProblems={list.agentProblems}
-            />
-          ) : null}
-          <McpServerWorkspacesGroup
-            target={target}
-            server={server}
-            workspaces={workspaces}
-            loading={workspacesCatalog.loading}
-            retrying={workspacesCatalog.retrying}
-            onRetry={workspacesCatalog.canRetry ? workspacesCatalog.retry : undefined}
-          />
-          {plugin ? null : (
-            <div>
-              <Button
-                variant="ghost-destructive"
-                size="sm"
-                className="-ml-3"
-                disabled={removing}
-                onClick={() => void remove()}
-              >
-                <Trash2 />
-                {removing
-                  ? t('settings.mcpServers.remove.removing', 'Removing…')
-                  : t('settings.mcpServers.remove.button', 'Remove server')}
-              </Button>
-            </div>
-          )}
-        </>
+      <McpServerLaunchGroup
+        target={target}
+        server={server}
+        platform={platform}
+        readOnly={plugin}
+        promptHeaderCount={headerPromptCount}
+        onSaved={(updated) => {
+          onTitle(mcpServerTitle(updated.name))
+          forgetProblem(updated.id)
+          setCheckedServer(null)
+        }}
+      />
+      {agents && agents.length > 0 ? (
+        <McpServerAgentsGroup
+          target={target}
+          server={server}
+          agents={agents}
+          agentFiles={list.agentFiles}
+          agentProblems={list.agentProblems}
+        />
+      ) : null}
+      <McpServerWorkspacesGroup
+        target={target}
+        server={server}
+        workspaces={workspaces}
+        closedThreadKeys={closedThreadKeys}
+        loading={workspacesCatalog.loading}
+        retrying={workspacesCatalog.retrying}
+        onRetry={workspacesCatalog.canRetry ? workspacesCatalog.retry : undefined}
+      />
+      {plugin ? null : (
+        <div>
+          <Button
+            variant="ghost-destructive"
+            size="sm"
+            className="-ml-3"
+            disabled={removing}
+            onClick={() => void remove()}
+          >
+            <Trash2 />
+            {removing
+              ? t('settings.mcpServers.remove.removing', 'Removing…')
+              : t('settings.mcpServers.remove.button', 'Remove server')}
+          </Button>
+        </div>
       )}
       <McpServerSignInDialog
         target={target}

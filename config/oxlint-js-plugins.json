@@ -69,11 +69,5 @@
       }
     }
   ],
-  "ignorePatterns": [
-    "**/node_modules",
-    "**/dist",
-    "**/out",
-    "**/src/packages/hyperframes/**",
-    "**/src/packages/video-mcp/**"
-  ]
+  "ignorePatterns": ["**/node_modules", "**/dist", "**/out"]
 }

@@ -73,7 +73,7 @@ export function McpServersPane({
   const { list, discovered, problems, error, refreshing, checkingProblems, refresh } =
     useMcpServers(target, true)
   const agents = useMcpServerAgents(target)
-  const workspaces = useMcpHostWorkspaces(target, list?.projectBoundBotHomeKeys)
+  const { workspaces } = useMcpHostWorkspaces(target, list?.projectBoundBotHomeKeys)
   const [adding, setAdding] = useState(false)
   const [signingIn, setSigningIn] = useState<McpSignInServer | null>(null)
   const [moving, setMoving] = useState<ReadonlySet<string>>(new Set())
@@ -101,8 +101,7 @@ export function McpServersPane({
     )
   }
 
-  const builtin = list.servers.filter((server) => server.builtin === true)
-  const own = list.servers.filter((server) => !server.plugin && !server.builtin)
+  const own = list.servers.filter((server) => !server.plugin)
   const fromPlugins = list.servers.filter((server) => server.plugin)
   const summary = (server: McpServerView): string => {
     const agentWords = mcpAgentsSummary(server, agents, t)
@@ -112,7 +111,7 @@ export function McpServersPane({
       : `${agentWords} · ${mcpWorkspacesSummaryText(where, t)}`
   }
   const row = (server: McpServerView, line: string): React.JSX.Element => {
-    const title = mcpServerTitle(server.name, t)
+    const title = mcpServerTitle(server.name)
     return (
       <McpServerListRow
         key={server.id}
@@ -121,7 +120,6 @@ export function McpServersPane({
         line={line}
         status={mcpServerStatus(server, problems[server.id], hostName, t)}
         summary={summary(server)}
-        builtin={server.builtin === true}
         onOpen={() => onOpenServer(server.id, title)}
         onSignIn={
           mcpServerNeedsSignIn(server)
@@ -324,33 +322,9 @@ export function McpServersPane({
         </SettingsGroupScrollRows>
       </SettingsGroup>
     ) : null
-  const empty =
-    builtin.length === 0 && own.length === 0 && fromPlugins.length === 0 && discovered.length === 0
+  const empty = own.length === 0 && fromPlugins.length === 0 && discovered.length === 0
   const yoursTitle = t('settings.mcpServers.yours', 'Yours')
   const fromPluginsTitle = t('settings.mcpServers.fromPlugins', 'From plugins')
-  const builtinTitle = t('settings.mcpServers.builtin.sectionTitle', 'Built in')
-  const builtinGroup =
-    builtin.length > 0 ? (
-      <SettingsGroup title={builtinTitle}>
-        <SettingsGroupScrollRows preserveRowState rowCount={builtin.length} label={builtinTitle}>
-          {builtin.map((server) => (
-            <McpServerListRow
-              key={server.id}
-              builtin
-              name={server.name}
-              detail={server.detail}
-              line={t(
-                'settings.mcpServers.builtin.line',
-                'HyperFrames video tools · built into Orca'
-              )}
-              status={mcpServerStatus(server, problems[server.id], hostName, t)}
-              summary={t('settings.mcpServers.builtin.alwaysOnShort', 'Every agent & workspace')}
-              onOpen={() => onOpenServer(server.id, mcpServerTitle(server.name, t))}
-            />
-          ))}
-        </SettingsGroupScrollRows>
-      </SettingsGroup>
-    ) : null
 
   return (
     <>
@@ -385,7 +359,6 @@ export function McpServersPane({
           </span>
         </div>
       ) : null}
-      {builtinGroup}
       {empty ? (
         <McpEmptyHost
           target={target}
@@ -428,7 +401,7 @@ export function McpServersPane({
         open={adding}
         onOpenChange={setAdding}
         onSignIn={setSigningIn}
-        onManage={(server) => onOpenServer(server.id, mcpServerTitle(server.name, t))}
+        onManage={(server) => onOpenServer(server.id, mcpServerTitle(server.name))}
       />
       <McpServerSignInDialog
         target={target}

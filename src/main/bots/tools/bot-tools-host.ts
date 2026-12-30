@@ -4,7 +4,6 @@ import { BotFailureError } from '#shared/bots/core/bot-failure-copy'
 import { setTimeout as delay } from 'node:timers/promises'
 import { runProcess } from '@orca/process-host'
 import type { BotToolProblem, BotTools, BotToolServer, BotToolInput } from '#shared/bot-tools'
-import { isReservedMcpServerName } from '#shared/mcp-servers/builtin-mcp-servers'
 import { CODEX_SHORT_LIVED_PROBE_APP_SERVER_ARGS } from '../../codex-cli/codex-read-only-app-server-args'
 import { runCodexAppServerSession } from '../../codex/app-server/codex-app-server-session'
 import { formatAgentTypeLabel } from '#shared/agent-status/presentation/agent-type-label'
@@ -132,7 +131,10 @@ export async function botToolProblems(
   }
   const scoped = own.filter((server) => !remote || 'url' in server)
   // Codex runs the owner's stdio server of a taken name instead, even for a tool Orca signs in to.
-  const ownerStdioNames = cli.agent === 'codex' ? await codexStdioToolNames(cli) : new Set<string>()
+  const ownerStdioNames =
+    hasBotToolsCli(cli) && cli.agent === 'codex'
+      ? await codexStdioToolNames(cli)
+      : new Set<string>()
   // A tool Orca signs in to has its state from Orca's own store; checking it would start it. One
   // whose saved login is lost is known without a check, which would only meet the relay's refusal.
   signal?.throwIfAborted()
@@ -218,9 +220,6 @@ export async function botToolNameTaken(
   name: string,
   editingName?: string
 ): Promise<BotFailureError | null> {
-  if (isReservedMcpServerName(name)) {
-    return new BotFailureError('toolNameTaken', { name })
-  }
   const [servers, owner] = await Promise.all([readBotToolServers(cli.folder), ownerServers(cli)])
   if (servers.some((server) => server.name === name && server.name !== editingName)) {
     return new BotFailureError('toolNameTaken', { name })
