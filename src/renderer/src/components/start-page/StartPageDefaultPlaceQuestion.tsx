@@ -81,7 +81,7 @@ export function StartPageDefaultPlaceQuestion({
               onDone()
             }}
           >
-            {t('components.settings.voice.keepLoaded.always', 'Always')}
+            {t('startPage.always', 'Always')}
           </Button>
         </div>
       </div>

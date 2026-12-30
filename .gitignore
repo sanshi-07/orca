@@ -33,6 +33,7 @@ out/
 release/
 !config/scripts/release/
 !src/main/runtime/orchestration/terminal-authority/release/
+!src/main/runtime/rpc/methods/orchestration/worker/release/
 native/**/.build/
 native/windows-cli-launcher/target/
 native/windows-agent-hook/target/
@@ -155,10 +156,6 @@ playwright-report/
 validation-screenshots/
 
 src/renderer/src/i18n/locales/.zh-catalog-cache.json
-src/renderer/src/i18n/locales/.ko-catalog-cache.json
-src/renderer/src/i18n/locales/.ja-catalog-cache.json
-src/renderer/src/i18n/locales/.es-catalog-cache.json
-src/renderer/src/i18n/locales/.fr-catalog-cache.json
 
 tests/tools/benchmarks/results/terminal-pipeline-*.json
 

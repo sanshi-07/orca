@@ -6,7 +6,6 @@ type AppRailIntroAudienceState = Pick<
   | 'persistedUIReady'
   | 'appRailIntroSeen'
   | 'appRailIntroStage'
-  | 'activeContextualTourId'
   | 'settings'
   | 'repos'
   | 'agentStatusByPaneKey'
@@ -24,7 +23,6 @@ export function isAppRailIntroAudience(state: AppRailIntroAudienceState): boolea
     !state.persistedUIReady ||
     state.appRailIntroSeen ||
     state.appRailIntroStage !== null ||
-    state.activeContextualTourId !== null ||
     state.settings?.experimentalAppRail !== false
   ) {
     return false

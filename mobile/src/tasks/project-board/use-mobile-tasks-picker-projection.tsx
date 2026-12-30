@@ -28,7 +28,6 @@ import {
 } from '../item-detail/mobile-tasks-reviewer-linear'
 import { stylesSheet } from '../mobile-tasks-legacy-styles'
 import { PROVIDER_LABELS } from '../task-list/mobile-task-view-options'
-import { jiraSiteLabel } from '../providers/jira/jira-mobile-connection'
 import type { Translate } from '../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { findMatchingTwinGitHubSources } from '../workspace-creation/create-repo-github-sources'
@@ -114,7 +113,7 @@ export function useMobileTasksPickerProjection(model: DetailCommentRenderersMode
       { value: 'all', label: t('tasks.pickerProjection.allSites', 'All sites') },
       ...jiraConnection.sites.map((site) => ({
         value: site.id,
-        label: jiraSiteLabel(site),
+        label: site.displayName.trim() || site.siteUrl,
         subtitle: site.siteUrl
       }))
     ],

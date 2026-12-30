@@ -241,21 +241,17 @@ export function LazyBotGroupMembersDialog(
 }
 
 export function LazyAddConnectorDialog(
-  props: Omit<
-    ComponentProps<typeof AddConnectorDialogBody>,
-    'step' | 'setStep' | 'googleStep' | 'setGoogleStep'
-  >
+  props: Omit<ComponentProps<typeof AddConnectorDialogBody>, 'step' | 'setStep'>
 ): React.JSX.Element {
   const t = useTranslate()
   const [step, setStep] = useState<BotAppsStep | null>(null)
-  const [googleStep, setGoogleStep] = useState(false)
   const title = t('bots.apps.addAppsTitle', 'Add apps to {{bot}}', { bot: props.bot.name })
   return (
     <BotDialogShell
       size="flush"
       aria-describedby={undefined}
       showCloseButton={false}
-      data-step={step !== null || googleStep}
+      data-step={step !== null}
       className="flex h-175 max-h-[calc(100vh-4rem)] flex-col overflow-hidden sm:max-w-[min(57.5rem,calc(100vw-4rem))] data-[step=true]:h-auto data-[step=true]:sm:max-w-115"
       onClose={() => props.onOpenChange(false)}
     >
@@ -265,8 +261,6 @@ export function LazyAddConnectorDialog(
           fallback={<PendingBody title={title} />}
           step={step}
           setStep={setStep}
-          googleStep={googleStep}
-          setGoogleStep={setGoogleStep}
         />
       )}
     </BotDialogShell>

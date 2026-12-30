@@ -166,20 +166,17 @@ export function MobileTasksItemDetailContent({
   const {
     actionItem,
     addHostedItemComment,
-    addLinearComment,
     commentSendNotice,
     detailCommentGroups,
     detailError,
     detailLoading,
     detailPayload,
     itemCommentDraft,
-    linearCommentDraft,
     mutatingStatus,
     renderCommentComposer,
     renderDetailCommentGroup,
     requestDetailRefresh,
-    setItemCommentDraft,
-    setLinearCommentDraft
+    setItemCommentDraft
   } = model
   if (!actionItem) {
     return null
@@ -209,8 +206,7 @@ export function MobileTasksItemDetailContent({
     (!isPullRequest &&
       detailPayload.provider === 'github' &&
       detailPayload.bodyUnavailable === true) ||
-    ((detailPayload.provider === 'jira' || detailPayload.provider === 'linear') &&
-      detailPayload.commentsLoaded === false)
+    (detailPayload.provider !== 'gitlab' && detailPayload.commentsLoaded === false)
   const facts = factRows(detailPayload, isPullRequest, openSubpage, t, colors)
   return (
     <>
@@ -263,14 +259,6 @@ export function MobileTasksItemDetailContent({
               onChangeText: setItemCommentDraft,
               disabled: mutatingStatus,
               onSubmit: () => void addHostedItemComment(actionItem)
-            })
-          : null}
-        {detailPayload.provider === 'linear' && actionItem.provider === 'linear'
-          ? renderCommentComposer({
-              value: linearCommentDraft,
-              onChangeText: setLinearCommentDraft,
-              disabled: mutatingStatus,
-              onSubmit: () => void addLinearComment(actionItem)
             })
           : null}
       </View>

@@ -12,18 +12,9 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
     watches: 'The incident channel you pick, and its threads',
     does: 'Keeps a timestamped timeline, then drafts a blameless write-up.',
     reports: 'Here, during and after an incident',
-    connectors: ['slack'],
+    connectors: [],
     schedules: [],
-    events: [
-      {
-        id: 'incident-posted',
-        name: 'When someone posts in an incident channel: add it to the timeline',
-        source: 'slack',
-        event: 'message',
-        prompt:
-          'Someone posted in the incident channel. Add what matters to the timeline with the incident-timeline skill, and read the thread it starts too. Post only when the timeline changes.'
-      }
-    ],
+    events: [],
     skills: ['incident-timeline'],
     example: [
       '14:02 alert fired; 14:09 rollback started; 14:21 errors back to normal.',
@@ -41,7 +32,7 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
     watches: 'Your alert channel and incident issues',
     does: 'Summarizes the week’s alerts and incidents, and lists open follow-ups.',
     reports: 'Here, Fridays at 4 PM',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-handoff',
@@ -74,7 +65,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Slack threads and Linear comments',
     does: 'Finds questions to you with no reply, and things you said you’d do.',
     reports: 'Here, daily at 4 PM',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-owed',
@@ -103,7 +94,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your workspaces, pull requests and issues',
     does: 'Writes yesterday’s notes and today’s plan.',
     reports: 'Here, weekdays at 9 AM',
-    connectors: ['github', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-notes',
@@ -132,7 +123,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your inbox',
     does: 'Lists emails that need a reply from you, newest first. Never sends email.',
     reports: 'Here, weekdays at 9 AM and 2 PM',
-    connectors: ['google'],
+    connectors: [],
     schedules: [
       {
         id: 'morning',
@@ -168,18 +159,9 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your calendar',
     does: 'Before each meeting, lists the issues, pull requests and docs it is about.',
     reports: 'Here, before each meeting',
-    connectors: ['google', 'github', 'linear'],
+    connectors: [],
     schedules: [],
-    events: [
-      {
-        id: 'meeting-soon',
-        name: '15 minutes before a meeting: prep note',
-        source: 'calendar',
-        event: 'starting_soon',
-        prompt:
-          'A meeting starts in 15 minutes. Write a short prep note: who is in it, and the issues, pull requests and docs it is about, with links.'
-      }
-    ],
+    events: [],
     skills: [],
     example: [
       'Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.',

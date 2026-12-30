@@ -11,11 +11,10 @@ import type { TopLevelView } from '../../../../shared/ui-chrome/ui-chrome-types'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { CodexSharedSettingsNoticeCard } from '../../components/terminal-pane/provider-notices/codex-settings/CodexSharedSettingsNoticeCard'
 import { AppRailIntroHost } from '../../components/app-rail/intro/AppRailIntroHost'
-import { BotWorkIntroHost } from '../../components/bot-work-intro/BotWorkIntroHost'
 import { SidebarSectionsIntroHost } from '../../components/sidebar/sections-intro/SidebarSectionsIntroHost'
+import { UnifiedSidebarIntroHost } from '../../components/sidebar/unified-intro/UnifiedSidebarIntroHost'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { NotificationCardStack } from '../../components/notifications/NotificationCardStack'
-import { StarNagCard } from '../../components/star-nag/StarNagCard'
 import { WorkspaceCleanupRunCard } from '../../components/workspace-cleanup/removal/run/WorkspaceCleanupRunCard'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { OverlayBoundary } from './app-root-surface-boundaries'
@@ -33,11 +32,6 @@ const AgentCliAutoUpdateCard = lazy(() =>
   }))
 )
 
-const ChatUiHereCornerCard = lazy(() =>
-  import('../../components/feature-tips/ChatUiHereCornerCard').then((module) => ({
-    default: module.ChatUiHereCornerCard
-  }))
-)
 const UnexpectedSignoutCard = lazy(() =>
   import('../../components/unexpected-signout/UnexpectedSignoutCard').then((module) => ({
     default: module.UnexpectedSignoutCard
@@ -64,22 +58,21 @@ function agentCliUpdateRunning({ agentCliUpdates }: Pick<AppState, 'agentCliUpda
 }
 
 /** Whether the default-on card is due, and whether it has had its pause. */
-function useAgentCliAutoUpdateCard(onboardingClosed: boolean) {
+function useAgentCliAutoUpdateCard() {
   const available = isMainWindow() && !isPairedWebClientWindow() && !!window.api?.agentCliAutoUpdate
   const firstDay = useAppStoreKey(
     'settings',
     (settings) => available && pendingAgentCliAutoUpdateDefault(settings) !== undefined
   )
-  // Closing onboarding can end an overdue first day; checking on load covers a missed close.
   useEffect(() => {
-    if (onboardingClosed && firstDay) {
+    if (firstDay) {
       void window.api.agentCliAutoUpdate.evaluate()
     }
-  }, [onboardingClosed, firstDay])
+  }, [firstDay])
 
   const [answered, setAnswered] = useState(false)
   const due = useAppStoreFieldsWhen(
-    available && onboardingClosed && !answered,
+    available && !answered,
     ['settings', 'orcaProfileAuthStatus'],
     (s) =>
       isAgentCliAutoUpdateByDefault(s.settings) &&
@@ -99,19 +92,12 @@ function useAgentCliAutoUpdateCard(onboardingClosed: boolean) {
 
 /** The bottom-right notification stack and every card that shares it. */
 export function AppNotificationCards({
-  activeView,
-  chatUiHereCornerCardOpen,
-  onChatUiHereCornerCardClose,
-  onboardingClosedAt
+  activeView
 }: {
   activeView: TopLevelView
-  chatUiHereCornerCardOpen: boolean
-  onChatUiHereCornerCardClose: () => void
-  /** Undefined until onboarding state loads; null while onboarding is still open. */
-  onboardingClosedAt: number | null | undefined
 }): JSX.Element {
   const mainWindow = isMainWindow()
-  const autoUpdate = useAgentCliAutoUpdateCard(typeof onboardingClosedAt === 'number')
+  const autoUpdate = useAgentCliAutoUpdateCard()
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   // Keep the lazy card chunk unloaded until the main window has CLI update state.
   const mountCliCard = useAppStoreFieldsWhen(
@@ -140,15 +126,13 @@ export function AppNotificationCards({
           <SidebarSectionsIntroHost />
         </OverlayBoundary>
       ) : null}
+      {mainWindow ? (
+        <OverlayBoundary boundaryId="overlay.unified-sidebar-intro" resetKey={activeView}>
+          <UnifiedSidebarIntroHost />
+        </OverlayBoundary>
+      ) : null}
       <NotificationCardStack>
         {stackIntro ? intro : null}
-        {mainWindow && chatUiHereCornerCardOpen ? (
-          <Suspense fallback={null}>
-            <OverlayBoundary boundaryId="overlay.chat-ui-here-corner-card" resetKey={activeView}>
-              <ChatUiHereCornerCard onClose={onChatUiHereCornerCardClose} />
-            </OverlayBoundary>
-          </Suspense>
-        ) : null}
         {autoUpdate.due && autoUpdate.ready ? (
           <Suspense fallback={null}>
             <OverlayBoundary boundaryId="overlay.agent-cli-auto-update-card" resetKey={activeView}>
@@ -174,21 +158,8 @@ export function AppNotificationCards({
           <WorkspaceCleanupRunCard />
         </OverlayBoundary>
         {mainWindow ? (
-          <OverlayBoundary boundaryId="overlay.star-nag" resetKey={activeView}>
-            <StarNagCard />
-          </OverlayBoundary>
-        ) : null}
-        {mainWindow ? (
           <OverlayBoundary boundaryId="overlay.codex-shared-settings-notice" resetKey={activeView}>
             <CodexSharedSettingsNoticeCard />
-          </OverlayBoundary>
-        ) : null}
-        {mainWindow ? (
-          <OverlayBoundary boundaryId="overlay.bot-work-intro" resetKey={activeView}>
-            <BotWorkIntroHost
-              onboarded={typeof onboardingClosedAt === 'number'}
-              noticeDue={chatUiHereCornerCardOpen || autoUpdate.due}
-            />
           </OverlayBoundary>
         ) : null}
       </NotificationCardStack>

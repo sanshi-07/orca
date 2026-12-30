@@ -1,9 +1,7 @@
-// "Connect Linear" / "Connect GitHub" and Google's sign-in from the phone, as the desktop does for a paired
-// server: the host runs the trip (Linear and GitHub as its own Orca account), its page opens in Orca's browser
-// on the host (in the bot's workspace, so the 127.0.0.1 return reaches the host), and the phone waits there.
-// The trip lives with the bot's workspace screen, so it keeps waiting while the panel closes to show that page.
-// Where nothing can show it (a host with no browser of its own, and no paired computer showing it here), the page
-// opens in this phone's browser instead: Linear's and GitHub's come back through "Open Orca", Google's by paste.
+// "Connect GitHub" from the phone, as the desktop does for a paired server: the host runs the trip as its
+// own Orca account, its page opens in Orca's browser on the host (in the bot's workspace, so the
+// 127.0.0.1 return reaches the host), and the phone waits there. Where nothing can show it, the page
+// opens in this phone's browser instead and comes back through "Open Orca".
 import {
   createContext,
   useCallback,
@@ -18,10 +16,9 @@ import { sessionBrowserTabCreate } from '../../browser/tab-navigation/mobile-ses
 import { openConnectorLink } from './connector-link'
 import { signInHere } from './connect-in-phone-browser'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import { connectCancel } from './bot-connector-account-operations'
+import { connectCancel } from './connector-host-operations'
 import {
   beginConnect,
-  beginGoogle,
   CANCELLED,
   EXPIRED,
   IDLE,
@@ -32,14 +29,12 @@ import {
   type HostTripCancel,
   type PhoneConnectTrip
 } from './connect-host-trip'
-import type { ConnectorPage, GoogleSignInAsk } from './connector-pages'
+import type { ConnectorPage } from './connector-pages'
 
-type ConnectSource = 'linear' | 'github' | 'google'
+type ConnectSource = 'github'
 
-/** What a sign-in asks: Linear's or GitHub's account picker, or Google's account and services. */
-export type ConnectAsk =
-  | { source: 'linear' | 'github'; switchAccount: boolean }
-  | ({ source: 'google' } & GoogleSignInAsk)
+/** What a sign-in asks: GitHub's account picker. */
+export type ConnectAsk = { source: 'github'; switchAccount: boolean }
 
 /** The page couldn't open in Orca's browser on the host. */
 export const CONNECT_NOT_ROUTED = 'not_routed'
@@ -56,16 +51,11 @@ type PhoneConnectTrips = {
   showSignIn: ((back: ConnectorPage) => void) | null
   /** Cancels the sign-in shown here and reopens its setup. */
   cancelSignIn: () => void
-  /** Google's sign-in in this phone's browser: the address it ended on, pasted. */
-  finish: ((address: string) => Promise<void>) | null
 }
 
 /** Where a cancelled sign-in returns: a page that opened on it would start it again, so its opener. */
 function beforeSignIn(back: ConnectorPage): ConnectorPage {
-  return back.kind === 'google-sign-in' ||
-    ((back.kind === 'linear-setup' || back.kind === 'github-setup') && back.signIn)
-    ? back.from
-    : back
+  return back.kind === 'github-setup' && back.signIn ? back.from : back
 }
 
 export const PhoneConnectTripContext = createContext<PhoneConnectTrips | null>(null)
@@ -84,12 +74,10 @@ export function usePhoneConnectTrips(
   const latest = useRef(0)
   // The current trip's side on the host, once it answered.
   const running = useRef<HostTripCancel | null>(null)
-  // The last Google start: the next waits for it, so it never resumes a flow that one is ending.
-  const googleStart = useRef<Promise<unknown>>(Promise.resolve())
   useEffect(
     () => () => {
       latest.current += 1
-      // A sign-in this phone owns (Google, or a phone-browser trip) ends with the screen.
+      // A sign-in this phone owns (a phone-browser trip) ends with the screen.
       if (running.current?.own) {
         running.current.cancel()
       }
@@ -97,7 +85,6 @@ export function usePhoneConnectTrips(
     []
   )
   const shown = useRef<PhoneConnectTrips['shown']['current']>(null)
-  const [finish, setFinish] = useState<PhoneConnectTrips['finish']>(null)
   const callbacks = useRef(signIn)
   useEffect(() => {
     callbacks.current = signIn
@@ -114,12 +101,11 @@ export function usePhoneConnectTrips(
       const request = ++latest.current
       const current = () => request === latest.current
       away.current = null
-      // A newer start ends any sign-in this phone owns (Google, or a phone-browser trip).
+      // A newer start ends any sign-in this phone owns.
       if (running.current?.own) {
         running.current.cancel()
       }
       running.current = null
-      setFinish(null)
       const since = Date.now()
       setCurrent({ source, trip: { status: 'waiting', since, page: null } })
       const end = (trip: PhoneConnectTrip) => {
@@ -137,18 +123,7 @@ export function usePhoneConnectTrips(
         }
       }
       void (async () => {
-        let started
-        if (ask.source === 'google') {
-          const begun = googleStart.current.then(() =>
-            beginGoogle(client, ask, current, (host) => {
-              running.current = host
-            })
-          )
-          googleStart.current = begun
-          started = await begun
-        } else {
-          started = await beginConnect(client, ask.source, ask.switchAccount)
-        }
+        const started = await beginConnect(client, ask.source, ask.switchAccount)
         if (!started.ok) {
           if (current()) {
             end(
@@ -179,7 +154,7 @@ export function usePhoneConnectTrips(
           if (!current()) {
             return
           }
-          const here = await signInHere(client, ask, host, current)
+          const here = await signInHere(client, ask, current)
           if (!current()) {
             return
           }
@@ -190,7 +165,6 @@ export function usePhoneConnectTrips(
           }
           host = here.trip
           running.current = host
-          setFinish(() => here.trip.finish ?? null)
           setCurrent({ source, trip: { status: 'waiting', since, page: null, here: host.url } })
         } else if (current()) {
           const page = { url, browserPageId: opened.browserPageId ?? null }
@@ -234,8 +208,7 @@ export function usePhoneConnectTrips(
       setCurrent(null)
       if (host) {
         host.cancel()
-      } else if (client && source !== 'google') {
-        // Before the host answered: Google's start ends its own flow once it answers.
+      } else if (client) {
         void connectCancel.request(client, { source }).catch(() => {})
       }
     },
@@ -263,7 +236,6 @@ export function usePhoneConnectTrips(
   const page = current?.trip.status === 'waiting' ? current.trip.page : null
   const here = current?.trip.status === 'waiting' ? current.trip.here : undefined
   const canShow = signIn.show !== null
-  const shownFinish = here ? finish : null
   return useMemo(() => {
     const showSignIn = here
       ? () => void openConnectorLink(here)
@@ -273,8 +245,8 @@ export function usePhoneConnectTrips(
             callbacks.current.show?.(page)
           }
         : null
-    return { current, start, cancel, release, shown, showSignIn, cancelSignIn, finish: shownFinish }
-  }, [canShow, cancel, cancelSignIn, current, here, page, release, shownFinish, start])
+    return { current, start, cancel, release, shown, showSignIn, cancelSignIn }
+  }, [canShow, cancel, cancelSignIn, current, here, page, release, shown, start])
 }
 
 /** One setup page's view of the screen's trip: idle while another source's runs. */
@@ -284,13 +256,12 @@ export function usePhoneConnectTrip(
   onLinked: () => Promise<unknown>
 ): {
   trip: PhoneConnectTrip
-  /** Linear's and GitHub's take whether to switch accounts; Google's, the account and services. */
-  start: (ask?: boolean | GoogleSignInAsk) => void
+  /** GitHub takes whether to switch accounts. */
+  start: (ask?: boolean) => void
   cancel: () => void
   showSignIn: ((back: ConnectorPage) => void) | null
-  /** The page is in this phone's browser (see PhoneConnectTrips.finish for Google's paste). */
+  /** The page is in this phone's browser. */
   here: boolean
-  finish: PhoneConnectTrips['finish']
 } {
   const trips = useContext(PhoneConnectTripContext)
   const shown = trips?.shown
@@ -308,16 +279,10 @@ export function usePhoneConnectTrip(
   const mine = trips?.current?.source === source ? trips.current.trip : IDLE
   return {
     trip: mine,
-    start: (ask) =>
-      trips?.start(
-        source === 'google'
-          ? { source, ...(typeof ask === 'object' ? ask : {}) }
-          : { source, switchAccount: ask === true }
-      ),
+    start: (ask) => trips?.start({ source, switchAccount: ask === true }),
     cancel: () => trips?.cancel(source),
     showSignIn: mine.status === 'waiting' ? (trips?.showSignIn ?? null) : null,
-    here: mine.status === 'waiting' && mine.here !== undefined,
-    finish: mine.status === 'waiting' ? (trips?.finish ?? null) : null
+    here: mine.status === 'waiting' && mine.here !== undefined
   }
 }
 

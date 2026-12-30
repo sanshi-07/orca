@@ -1,9 +1,5 @@
 import type { PickerOption } from '../../components/sheets/PickerModal'
-import {
-  resolveJiraAutoName,
-  resolveLinearAutoName,
-  resolveWorkItemAutoName
-} from '../../new-workspace/source-selection/composer-linked-work-item'
+import { resolveWorkItemAutoName } from '../../new-workspace/source-selection/composer-linked-work-item'
 import type { GitHubProjectSettings } from '../project-board/github-project-reference'
 import type { GitHubProjectSortDirection } from '../../../../src/shared/github/projects/project-types'
 import type { ProjectGroup } from '../../../../src/shared/github/projects/project-group-sort'
@@ -16,7 +12,7 @@ import type {
   TaskSort
 } from '../mobile-tasks-view-state-types'
 import type { ActionableTaskItem } from '../mobile-tasks-project-workspace-types'
-import type { LinearMobileIssue as LinearIssue } from '../providers/linear/linear-mobile-issue-read'
+import type { LinearMobileIssue as LinearIssue } from '../mobile-tasks-provider-detail-types'
 import type { Translate } from '../../i18n/mobile-i18n'
 
 export function linearFilterOptions(t: Translate): PickerOption<LinearFilter>[] {
@@ -66,26 +62,14 @@ function taskWorkspaceSeedName(item: ActionableTaskItem): string {
         provider: item.provider
       })
     case 'linear':
-      return resolveLinearAutoName(item.source)
+      return item.source.identifier
     case 'jira':
-      return resolveJiraAutoName(item.source)
+      return item.source.key
   }
 }
 
 export function taskWorkspaceSuggestedName(item: ActionableTaskItem): string {
   return taskWorkspaceSeedName(item) || taskWorkspaceFallback(item)
-}
-
-// Keep provider reaction content unchanged; this legacy emoji map does not match GitHub tokens or GitLab’s absent content.
-export const COMMENT_REACTION_EMOJI: Record<string, string> = {
-  thumbs_up: '+1',
-  thumbs_down: '-1',
-  laugh: 'laugh',
-  confused: 'confused',
-  heart: 'heart',
-  hooray: 'hooray',
-  rocket: 'rocket',
-  eyes: 'eyes'
 }
 
 export function linearGroupOptions(t: Translate): PickerOption<LinearGroupBy>[] {

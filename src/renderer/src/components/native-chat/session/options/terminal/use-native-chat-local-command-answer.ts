@@ -3,7 +3,6 @@ import type { AgentType } from '../../../../../../../shared/agent-status/contrac
 import { getNativeChatCommandReply } from '../../../../../../../shared/native-chat/input/commands/native-chat-agent-profiles'
 import { deriveNativeChatContextUsage } from '../../../../../../../shared/native-chat/native-chat-context-usage'
 import type { NativeChatMessage } from '../../../../../../../shared/native-chat/native-chat-types'
-import { ompModelSelector } from '../../../../../../../shared/agent-session/options/model-catalog/omp-model-list-probe'
 import {
   formatNativeChatContextUsageAnswer,
   formatNativeChatContextUsageUnreported
@@ -32,9 +31,7 @@ export function answerNativeChatLocalCommand(args: {
     return formatNativeChatContextUsageUnreported()
   }
   const usage = deriveNativeChatContextUsage(args.messages, (message) => {
-    // Providers may share bare model IDs; use the provider-qualified selector.
-    const selector = ompModelSelector(message.provider, message.model)
-    return selector ? args.contextWindowTokens(selector) : null
+    return message.model ? args.contextWindowTokens(message.model) : null
   })
   return formatNativeChatContextUsageAnswer(usage)
 }

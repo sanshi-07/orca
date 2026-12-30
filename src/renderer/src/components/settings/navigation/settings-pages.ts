@@ -74,11 +74,11 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['bots']
   },
   {
-    id: 'chat-voice',
+    id: 'chat',
     group: 'agents',
-    titleKey: 'settings.pages.chatVoice',
-    titleDefault: 'Chat & voice',
-    members: ['chat', 'voice']
+    titleKey: 'settings.pages.chat',
+    titleDefault: 'Chat',
+    members: ['chat']
   },
   {
     id: 'orchestration',
@@ -107,13 +107,6 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     titleKey: 'settings.pages.skillsMcp',
     titleDefault: 'Skills & MCP',
     members: ['share-skills', 'mcp-servers']
-  },
-  {
-    id: 'usage',
-    group: 'agents',
-    titleKey: 'auto.hooks.useSettingsNavigationMetadata.d72a58b5b9',
-    titleDefault: 'Stats & Usage',
-    members: ['stats']
   },
   {
     id: 'remote-hosts',
@@ -191,13 +184,6 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     titleKey: 'auto.hooks.useSettingsNavigationMetadata.225071c560',
     titleDefault: 'Experimental',
     members: ['experimental']
-  },
-  {
-    id: 'orca-account',
-    group: 'pinned',
-    titleKey: 'auto.components.settings.orcaAccount.title',
-    titleDefault: 'Orca Account',
-    members: ['orca-account']
   }
 ]
 

@@ -12,15 +12,6 @@ export const longPathErrors = defineFixture({
     <BrowserDataImportResultsCard
       historyMergedCount={null}
       results={{
-        passwords: {
-          status: 'error',
-          imported: 0,
-          duplicates: 0,
-          conflicts: 0,
-          invalid: 0,
-          undecryptable: 0,
-          error: `Could not read ${PROFILE_DIR}/Login Data: database is locked`
-        },
         cookies: {
           status: 'error',
           importedCookies: 0,

@@ -30,18 +30,15 @@ import {
 } from './hosted-review/mobile-tasks-hosted-review'
 import { renderMobileTasksChrome } from './screen/mobile-tasks-screen-chrome'
 import { renderMobileTasksListSurface } from './task-list/mobile-tasks-list-surface'
-import { renderMobileTasksJiraConnectDrawer } from './providers/jira/MobileTasksJiraConnectDrawer'
 import { renderMobileTasksSearchControl } from './screen/mobile-tasks-search-control'
 import { MobileTasksFilterSheet } from './screen/mobile-tasks-filter-sheet'
 import {
   renderMobileTasksGitHubProjectPicker,
   renderMobileTasksGitHubProjectViewPicker
 } from './project-board/mobile-tasks-github-project-pickers'
-import { renderMobileTasksLinearStatusPicker } from './providers/linear/mobile-tasks-linear-status-picker'
 import {
   renderMobileTasksCreateDrawer,
-  renderMobileTasksCreateTargetPicker,
-  renderMobileTasksLinearConnectDrawer
+  renderMobileTasksCreateTargetPicker
 } from './workspace-creation/mobile-tasks-create-drawers'
 import type { WorkspaceCreation } from './workspace-creation/use-workspace-creation'
 import { WorkspaceCreationSheets } from './workspace-creation/workspace-creation-sheets'
@@ -50,6 +47,7 @@ import type { ProjectRowOwner } from './project-board/project-row-sheet-model'
 import { renderMobileTasksProjectDetailDrawer } from './project-board/mobile-tasks-project-detail-drawer'
 import { renderMobileTasksProjectMissingRepoDrawer } from './project-board/mobile-tasks-missing-repo-drawer'
 import { MobileTasksItemDetailPush } from './item-detail/mobile-tasks-item-detail-push'
+import { resolveGitHubPRMergeMethods } from '../../../src/shared/github/pull-requests/merge/pull-request-merge-methods'
 import { useSendTaskToBot } from '../bots/send-to-bot/use-send-task-to-bot'
 import { useMobileTasksAddProject } from './project-board/use-mobile-tasks-add-project'
 
@@ -218,17 +216,11 @@ export function MobileTasksLegacySurface({
 
         {renderMobileTasksGitHubProjectViewPicker(boardScreen)}
 
-        {renderMobileTasksLinearStatusPicker(screen)}
-
         <MobileTasksFilterSheet model={boardScreen} />
 
         {renderMobileTasksCreateDrawer(screen)}
 
         {renderMobileTasksCreateTargetPicker(screen)}
-
-        {renderMobileTasksLinearConnectDrawer(screen)}
-
-        {renderMobileTasksJiraConnectDrawer(screen)}
 
         <WorkspaceCreationSheets
           screen={screen}
@@ -284,7 +276,8 @@ export function MobileTasksLegacySurface({
             mergeMethodTaskItem
               ? (mergeMethodTaskItem.item.provider === 'gitlab'
                   ? (['merge', 'squash', 'rebase'] as const)
-                  : (['squash', 'merge', 'rebase'] as const)
+                  : resolveGitHubPRMergeMethods(mergeMethodTaskItem.item.source.mergeMethodSettings)
+                      .methods
                 ).map((method) => ({
                   label:
                     mergeMethodTaskItem.item.provider === 'gitlab' && method === 'merge'

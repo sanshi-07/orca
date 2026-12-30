@@ -64,15 +64,6 @@ export const completeWithErrors = defineFixture({
       browserLabel: 'Google Chrome',
       profileLabel: 'Person 1',
       categories: {
-        passwords: {
-          status: 'error',
-          imported: 0,
-          duplicates: 0,
-          conflicts: 0,
-          invalid: 0,
-          undecryptable: 0,
-          error: "Passwords couldn't be imported"
-        },
         cookies: {
           status: 'success',
           importedCookies: 184,
@@ -111,7 +102,7 @@ export const completeWithErrors = defineFixture({
       onOpenChange={() => {}}
       profileId="default"
       detectedBrowsers={SEEDED_BROWSERS}
-      initialCategories={{ passwords: true, cookies: true, history: true, extensions: true }}
+      initialCategories={{ cookies: true, history: true, extensions: true }}
     />
   ),
   interact: async (frame) => {

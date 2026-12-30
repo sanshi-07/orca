@@ -1,9 +1,11 @@
 import { build } from 'esbuild'
+import { isAscii } from 'node:buffer'
 import { createHash } from 'node:crypto'
-import { readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createWriteStream, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { basename, dirname, join } from 'node:path'
+import { pipeline } from 'node:stream/promises'
 import { verifyProductionTestSeamsInTarget } from '../../desktop-build/output-contracts/verify-production-test-seams.mjs'
 
 const root = join(import.meta.dirname, '../../..', '..')
@@ -57,7 +59,6 @@ export const ORCAD_CHILD_ENTRY_POINTS = {
     'src/main/native-chat/transcript-filesystem/process/wsl-transcript-fs-process-entry.ts',
   workerThreadChildProcess:
     'src/main/worker-thread-child-process/worker-thread-child-process-entry.ts',
-  speechMigration: 'src/main/speech/speech-migration-worker-entry.ts',
   claudeProfileSetup:
     'src/main/claude-accounts/profiles/setup/claude-profile-setup-worker-entry.ts',
   codexHistoryDiskUsage:
@@ -72,9 +73,7 @@ export const ORCAD_CHILD_ENTRY_POINTS = {
   usageScanWorker: 'src/main/usage/scan-worker/usage-scan-worker-entry.ts',
   workspaceSpaceScanWorker:
     'src/main/workspaces/space-analysis/workspace-space-scan-worker-entry.ts',
-  sttWorker: 'src/main/speech/stt-worker.ts',
   computerSidecar: 'src/main/computer/computer-sidecar.ts',
-  googlePdfText: 'src/main/google/google-pdf-text-worker-entry.ts',
   cookieSourceSites:
     'src/main/browser/cookies/sources/source-sites/browser-cookie-source-sites-worker-entry.ts'
 }
@@ -196,7 +195,7 @@ export const ORCAD_BUNDLE_PLUGINS = [
   undiciDisableNodeSqliteProbe
 ]
 
-// One non-ASCII character makes V8 store the ~11MB bundle as ~21MB two-byte text; esbuild escapes strings but leaves regex/tagged-template literals.
+// A single wide character can force V8 to store the entire bundle as two-byte text.
 export function findNonAsciiSource(source) {
   let index = 0
   while (index < source.length && source.charCodeAt(index) < 0x80) {
@@ -249,11 +248,26 @@ async function nonAsciiModule(outfile) {
   }
 }
 
+async function prepareAsciiBundle(outfile) {
+  const bytes = readFileSync(outfile)
+  if (isAscii(bytes)) {
+    return null
+  }
+  const start = bytes.lastIndexOf(LEGAL_COMMENT_TAIL)
+  if (start === -1 || !isAscii(bytes.subarray(0, start))) {
+    const source = escapeLegalCommentTail(bytes.toString('utf8'))
+    writeFileSync(outfile, source)
+    return findNonAsciiSource(source)
+  }
+  // Escapes always grow the UTF-8 tail, so overwriting it needs no truncation.
+  const tail = escapeLegalCommentTail(bytes.toString('utf8', start))
+  await pipeline([tail], createWriteStream(outfile, { flags: 'r+', start }))
+  return null
+}
+
 export async function buildOrcadEntry(outfile) {
   const result = await buildOrcadEntryBundle(outfile, true)
-  const source = escapeLegalCommentTail(readFileSync(outfile, 'utf8'))
-  writeFileSync(outfile, source)
-  const nonAscii = findNonAsciiSource(source)
+  const nonAscii = await prepareAsciiBundle(outfile)
   if (nonAscii) {
     const module = await nonAsciiModule(outfile)
     throw new Error(

@@ -7,15 +7,12 @@ import type { MobileNativeChatSessionOptionPickersProps } from '../input/session
 import type { PendingNativeChatImage } from './attachments/mobile-native-chat-image-attachment'
 import type { MobilePastedImages } from './attachments/mobile-native-chat-composer-paste'
 import type { MobileNativeChatSendIntent } from './delivery/mobile-native-chat-send'
-import type { MobileNativeChatMicProps } from './dictation/MobileNativeChatComposerMic'
 import type { MobileNativeChatStructuredComposer } from './commands/mobile-native-chat-structured-composer'
 import type { MobileNativeChatSteerHead } from './menus/use-mobile-native-chat-composer-tray'
 import type { MobileNativeChatImageSource } from '../visual/mobile-native-chat-image-preview'
 
-export type MobileNativeChatComposerProps = MobileNativeChatMicProps & {
+export type MobileNativeChatComposerProps = {
   roomReplies?: React.ReactNode
-  // Applies dictation's edit to the draft this composer shows; false when it can no longer take it.
-  insertDictation?: (insert: (draft: string) => string) => boolean | void
   draftScopeKey?: string | null
   editSession?: {
     cancel: () => void
@@ -53,9 +50,9 @@ export type MobileNativeChatComposerProps = MobileNativeChatMicProps & {
   isAttaching?: boolean
   disabled?: boolean
   readOnly?: boolean
-  /** The desktop is out: typing and Send (which queues) still work; attaching and dictation can't. */
+  /** The desktop is out: typing and Send (which queues) still work; attaching can't. */
   offline?: boolean
-  /** Only Send is unavailable; typing, dictation and attachments still edit the draft. */
+  /** Only Send is unavailable; typing and attachments still edit the draft. */
   sendDisabled?: boolean
   placeholder?: string
   /** Suggested next message shown as ghost text when empty; swipe left-to-right accepts it into the draft. */

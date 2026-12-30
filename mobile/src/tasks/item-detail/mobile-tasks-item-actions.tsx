@@ -13,7 +13,6 @@ export function mobileTasksItemMenuActions(
     actionItem,
     detailPayload,
     mutatingStatus,
-    setLinearStatusPickerItem,
     setMergeMethodTaskItem,
     setPendingHostedStateChange,
     t
@@ -86,14 +85,6 @@ export function mobileTasksItemMenuActions(
       disabled: mutatingStatus || !head,
       hint: head ? undefined : mergeWaitsHint,
       onPress: () => (head ? setMergeMethodTaskItem({ item: actionItem, ...head }) : undefined)
-    })
-  }
-  if (actionItem.provider === 'linear') {
-    actions.push({
-      label: t('tasks.itemActions.changeStatus', 'Change status'),
-      icon: GitBranch,
-      disabled: mutatingStatus,
-      onPress: () => setLinearStatusPickerItem(actionItem)
     })
   }
   return actions

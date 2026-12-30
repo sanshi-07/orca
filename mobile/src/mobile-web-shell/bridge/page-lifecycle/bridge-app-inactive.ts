@@ -35,7 +35,7 @@ export function hasPendingInactiveWork(): boolean {
   return false
 }
 
-// Dictation and restored sends can change a draft without a DOM input event.
+// Restored sends can change a draft without a DOM input event.
 const starts = createListenerSet()
 
 export const onPendingInactiveWork = starts.subscribe

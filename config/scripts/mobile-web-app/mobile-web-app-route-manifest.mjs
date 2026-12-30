@@ -17,7 +17,6 @@ export const MOBILE_WEB_APP_SCREENS = new Map([
   ['./terminal-font-settings.tsx', 'src/settings/screens/terminal-font-settings.tsx'],
   ['./terminal-keys.tsx', 'src/settings/screens/terminal-keys.tsx'],
   ['./notifications.tsx', 'src/settings/screens/notifications.tsx'],
-  ['./voice-settings.tsx', 'src/settings/screens/voice-settings.tsx'],
   ['./about.tsx', 'src/settings/screens/about.tsx']
 ])
 

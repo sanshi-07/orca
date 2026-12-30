@@ -31,7 +31,6 @@ export function MobileNativeChatComposerPromptSuggestionSurface({
   fieldPlaceholder,
   promptSuggestion: rawPromptSuggestion,
   onAcceptSuggestion,
-  dictationPreview,
   ...fieldProps
 }: Props) {
   const colors = useMobileColors()
@@ -39,8 +38,7 @@ export function MobileNativeChatComposerPromptSuggestionSurface({
   const promptSuggestion =
     rawPromptSuggestion &&
     rawPromptSuggestion.trim() !== '' &&
-    fieldProps.value === '' &&
-    !dictationPreview
+    fieldProps.value === ''
       ? rawPromptSuggestion
       : undefined
   const [measuredHeight, setMeasuredHeight] = useState<number | undefined>(undefined)
@@ -67,7 +65,7 @@ export function MobileNativeChatComposerPromptSuggestionSurface({
     onAccept: onAcceptSuggestion
   })
 
-  const showsPillPlaceholder = collapsed && !dictationPreview && !showsGhost
+  const showsPillPlaceholder = collapsed && !showsGhost
 
   return (
     <GestureHandlerRootView style={styles.root}>
@@ -80,7 +78,6 @@ export function MobileNativeChatComposerPromptSuggestionSurface({
         <View style={styles.surface}>
           <MobileNativeChatComposerField
             {...fieldProps}
-            dictationPreview={dictationPreview}
             // The pill or ghost overlay draws its own prompt; an empty field sizes to its placeholder.
             placeholder={collapsed || showsGhost ? undefined : fieldPlaceholder}
             minHeight={ghostHeight}

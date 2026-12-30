@@ -68,8 +68,6 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   // Why: PATH detection describes this viewer, not the remote host whose bars are shown.
   const detectedAgentIds = remoteOwned ? null : localDetectedAgentIds
   const { ensureDetectedAgents, toggleStatusBarItem, refreshDetectedAgents } = appStoreActions
-  // Why: pet segment is driven purely by experimentalPet, not statusBarItems, to avoid double-toggling the surface.
-  const petEnabled = useAppStoreKey('settings', (settings) => settings?.experimentalPet === true)
   const usageEmptyStateDismissed = useAppStoreKey('usageEmptyStateDismissed')
   const mountedRef = useRef(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -220,14 +218,6 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
       }
     )
   }
-  const handleUsageDetails = (): void => {
-    if (!hostScope) {
-      return
-    }
-    setUsageMenuOpen(false)
-    openSettingsTarget({ pane: 'stats', repoId: null, hostScope })
-    openSettingsPage()
-  }
   const handleOpenProviderAccounts = (provider: ProviderRateLimits['provider'] | null): void => {
     if (!hostScope) {
       return
@@ -270,7 +260,6 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     handleOpenProviderAccounts,
     handleRefresh,
     handleRefreshProvider,
-    handleUsageDetails,
     handleUsageMenuOpenChange,
     hasVisibleUsageMeters,
     isEmptyUsageState: usageSurface === 'empty',
@@ -280,7 +269,6 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     menuPoint,
     ownerUsage,
     pendingUsageProviders,
-    petEnabled,
     recordFeatureInteraction,
     remoteOwner,
     rosterProviders,

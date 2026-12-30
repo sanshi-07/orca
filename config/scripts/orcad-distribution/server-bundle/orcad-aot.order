@@ -1426,9 +1426,7 @@ M 627 src/shared/status-bar/status-bar-defaults.ts
 F 627 0 b0 - 1:1
 F 627 3 e0 - 45:35
 F 627 3 b0 - 45:35
-M 628 src/shared/speech/models/dictation-language.ts
 F 628 0 b0 - 1:1
-M 629 src/shared/speech/models/voice-model-unload.ts
 F 629 0 b0 - 1:1
 M 630 src/shared/workspace/status/workspace-status-defaults.ts
 F 630 0 b0 - 1:1
@@ -1561,19 +1559,14 @@ M 690 src/main/orcad/credentials/orcad-legacy-keyring-key.ts
 F 690 0 b0 - 1:1
 M 691 src/main/orcad/credentials/orcad-secret-protection-gap.ts
 F 691 0 b0 - 1:1
-M 692 src/main/speech/speech-runtime-service.ts
 F 692 0 b0 - 1:1
-M 693 src/main/speech/model-download-catalog.ts
 F 693 0 b0 - 1:1
 F 693 6 e0 - 10:20
 F 693 6 b0 - 10:20
 F 693 3 o1 - 242:38
 F 693 3 b0 - 242:38
-M 694 src/main/speech/speech-model-gguf-downloads.ts
 F 694 0 b0 - 1:1
-M 695 src/main/speech/speech-model-error-rates.ts
 F 695 0 b0 - 1:1
-M 696 src/main/speech/model-catalog.ts
 F 696 0 b0 - 1:1
 F 694 1 b0 - 66:1
 F 693 1 b0 - 245:1
@@ -1581,23 +1574,19 @@ F 693 4 b0 - 253:30
 F 693 5 o1 - 254:37
 F 693 5 b0 - 254:37
 F 695 2 b0 - 72:39
-M 697 src/main/speech/speech-vad-model.ts
 F 697 0 b0 - 1:1
 M 698 src/shared/secure-storage/windows-credential-file-io.ts
 F 698 0 b0 - 1:1
 M 699 src/main/credentials/credential-file-io.ts
 F 699 0 b0 - 1:1
-M 700 src/main/speech/openai-api-key-store.ts
 F 700 0 b0 - 1:1
 M 701 src/main/credentials/api-key-file-unreadable-error.ts
 F 701 0 b0 - 1:1
-M 702 src/main/speech/openai-compatible-speech-provider-store.ts
 F 702 0 b0 - 1:1
 M 703 src/main/credentials/encrypted-api-key-file-store.ts
 F 703 0 b0 - 27:1
 M 704 src/shared/orca-profiles/orca-cloud-team-policy.ts
 F 704 0 b0 - 1:1
-M 705 src/shared/speech/dictation/host-dictation-error-messages.ts
 F 705 0 b0 - 1:1
 M 706 src/shared/orca-profiles/orca-managed-policy.ts
 F 706 0 b0 - 1:1
@@ -1613,55 +1602,37 @@ M 711 src/main/orca-profiles/managed-policy/managed-policy-state.ts
 F 711 0 b0 - 1:1
 M 712 src/main/orca-profiles/cloud-auth/active-team-capabilities.ts
 F 712 0 b0 - 1:1
-M 713 src/main/speech/cloud-transcription-target.ts
 F 713 0 b0 - 1:1
-M 714 src/shared/speech/native-recognizer/transcribe-cpp-packages.json
 F 714 0 b0 - 1:1
 M 715 src/shared/concurrency/priority-semaphore.ts
 F 715 0 b0 - 1:1
-M 716 src/main/speech/speech-model-files.ts
 F 716 0 b0 - 1:1
 F 715 1 o1 - 22:14
 F 715 1 b0 - 22:14
-M 717 src/shared/speech/native-recognizer/speech-recognizer-package.ts
 F 717 0 b0 - 1:1
-M 718 src/main/speech/stt-worker-paths.ts
 F 718 0 b0 - 1:1
-M 719 src/main/speech/stt-gpu-failure-marker.ts
 F 719 0 b0 - 1:1
-M 720 src/main/speech/speech-model-download-response.ts
 F 720 0 b0 - 1:1
 M 721 src/main/network/transient-download-error.ts
 F 721 0 b0 - 1:1
-M 722 src/main/speech/speech-model-http-download.ts
 F 722 0 b0 - 1:1
-M 723 src/main/speech/speech-model-download-transport.ts
 F 723 0 b0 - 1:1
 M 724 src/shared/concurrency/in-flight-promise-dedupe.ts
 F 724 0 b0 - 1:1
-M 725 src/main/speech/speech-model-dir-swap.ts
 F 725 0 b0 - 1:1
-M 726 src/main/speech/model-manager.ts
 F 726 0 b0 - 1:1
-M 727 src/main/speech/node-speech-download-request.ts
 F 727 0 b0 - 1:1
-M 728 src/shared/speech/dictation/dictation-dictionary.ts
 F 728 0 b0 - 1:1
-M 729 src/shared/speech/dictation/dictation-near-miss.ts
 F 729 0 b0 - 1:1
-M 730 src/shared/speech/dictation/dictation-term-spelling.ts
 F 730 0 b0 - 1:1
 F 730 9 e0 - 31:29
 F 730 9 b0 - 31:29
 F 730 10 e0 - 33:67
 F 730 10 b0 - 33:67
-M 731 src/shared/speech/dictation/dictation-filler-words.ts
 F 731 0 b0 - 1:1
 M 732 src/shared/i18n/ui-locale.ts
 F 732 0 b0 - 1:1
-M 733 src/main/speech/dictation-traditional-chinese.ts
 F 733 0 b0 - 1:1
-M 734 src/shared/speech/models/speech-model-retirement.ts
 F 734 0 b0 - 1:1
 M 735 src/shared/network/network-proxy.ts
 F 735 0 b0 - 1:1
@@ -1683,24 +1654,14 @@ M 743 src/main/network/node-env-proxy-fetch.ts
 F 743 0 b0 - 1:1
 M 744 src/main/network/http-client.ts
 F 744 0 b0 - 1:1
-M 745 src/shared/speech/dictation/dictation-finish-deadlines.ts
 F 745 0 b0 - 1:1
-M 746 src/main/speech/openai-transcription-client.ts
 F 746 0 b0 - 1:1
-M 747 src/main/speech/stt-session-state.ts
 F 747 0 b0 - 1:1
-M 748 src/main/speech/stt-worker-process.ts
 F 748 0 b0 - 1:1
-M 749 src/main/speech/stt-session-stop.ts
 F 749 0 b0 - 1:1
-M 750 src/main/speech/stt-service.ts
 F 750 0 b0 - 1:1
-M 751 src/main/speech/stt-offline-audio-chunker.ts
 F 751 0 b0 - 1:1
-M 752 src/main/speech/stt-worker-cpu-fallback.ts
 F 752 0 b0 - 1:1
-M 753 src/main/orcad/host-runtime/orcad-speech-services.ts
-F 753 0 b0 - 1:1
 M 754 src/main/orcad/host-runtime/orcad-host-adapters.ts
 F 754 0 b0 - 1:1
 M 755 src/main/provider-relay/provider-relay-listing-epochs.ts
@@ -2036,7 +1997,6 @@ F 911 1 b0 - 178:65
 M 912 src/shared/feature-education/interactions/feature-interaction-usage-buckets.ts
 F 912 0 b0 - 1:1
 F 912 4 b0 - 34:41
-M 913 src/shared/telemetry/star-nag-telemetry.ts
 F 913 0 b0 - 1:1
 M 914 src/shared/telemetry/nested-repo-telemetry.ts
 F 914 0 b0 - 1:1
@@ -7380,8 +7340,6 @@ M 3447 src/cli/specs/agent-conversations.ts
 F 3447 0 b0 - 1:1
 M 3448 src/cli/specs/diagnostics.ts
 F 3448 0 b0 - 1:1
-M 3449 src/cli/specs/speech.ts
-F 3449 0 b0 - 1:1
 M 3450 src/cli/specs/terminal-daemon.ts
 F 3450 0 b0 - 1:1
 M 3451 src/cli/specs/emulator.ts

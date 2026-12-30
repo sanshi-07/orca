@@ -58,10 +58,7 @@ export function useTaskStreams(model: ProviderLoadActionsModel) {
     sources: shownSources,
     searchText,
     selectedRepoIds: model.selectedRepoIds,
-    gitlabInbox: model.selectedGitLabTodoRepoId,
-    jiraSite: model.jiraConnection.selection,
-    linearWorkspace: model.selectedLinearWorkspaceId,
-    selectedLinearTeamIds: model.selectedLinearTeamIds
+    gitlabInbox: model.selectedGitLabTodoRepoId
   })
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the key is these same plain rows, written just above.
   const streams = useMemo(() => JSON.parse(streamsKey) as TaskStream[], [streamsKey])

@@ -196,7 +196,7 @@ const ACTION_KEY_LIST = [
   'setCombinedDiffFileTreeWidth setCommitMessageGenerationRecord setConflictOperation',
   'setContextualToursAutoEligible setContextualToursBlockingSurfaceVisible',
   'setContextualToursOnboardingVisible setCsvPreviewOnly setDefaultBrowserSessionProfileId',
-  'setDeferredSshReconnectTargets setDetectedPorts setDictationState setEditorCursorLine',
+  'setDeferredSshReconnectTargets setDetectedPorts setEditorCursorLine',
   'setEditorDraft setEditorFontZoomLevel setEditorViewMode setEnvironmentRemovedSshTargetLabels',
   'setEnvironmentSshConnectionState setEnvironmentSshTargetsMetadata',
   'setEphemeralVmWorkspaceWaking setExplorerDisplayRootForWorktree setExternalMutation',

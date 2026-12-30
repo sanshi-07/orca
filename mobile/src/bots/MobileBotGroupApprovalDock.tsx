@@ -45,7 +45,6 @@ export function MobileBotGroupApprovalDock({
   composer?: {
     draftKey: string | null
     photos: { images: readonly unknown[]; uploading: boolean }
-    mic: { micActive?: boolean; micStarting?: boolean; micProcessing?: boolean }
   }
   onShownSession?: (sessionId: string | null) => void
 }) {
@@ -56,13 +55,7 @@ export function MobileBotGroupApprovalDock({
   const draftKey = composer?.draftKey ?? null
   const composerFocused = useMobileComposerFocused(draftKey)
   const composerHasDraft = useMobileNativeChatDraftHasText(draftKey)
-  const composerBusy = Boolean(
-    composer?.photos.images.length ||
-    composer?.photos.uploading ||
-    composer?.mic.micActive ||
-    composer?.mic.micStarting ||
-    composer?.mic.micProcessing
-  )
+  const composerBusy = Boolean(composer?.photos.images.length || composer?.photos.uploading)
   const waiting = group.members.filter((member) => {
     const session = sessions.get(member.sessionId)
     return session?.permission || session?.question

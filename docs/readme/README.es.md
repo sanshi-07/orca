@@ -236,7 +236,6 @@ Temas, editores, idiomas y paneles de la comunidad, que se instalan con un clic.
 - **[Cambio de cuenta y seguimiento de uso](https://orca.dev/docs/agents/usage-tracking)** — Consulta el uso de Claude y Codex y los reinicios de límites de uso, y cambia de cuenta al instante sin volver a iniciar sesión.
 - **[Previews ricos del repo](https://orca.dev/docs/editing/markdown)** — Previsualiza Markdown, imágenes, PDFs y documentos del repo en el workspace.
 - **[Emulador móvil](https://orca.dev/docs/cli/overview#mobile-emulator)** — Ejecuta un simulador de iOS o un emulador de Android junto a tu agente, y deja que toque, escriba y compruebe su propio trabajo.
-- **[Dictado](https://orca.dev/docs/settings#voice)** — Pulsa un atajo y habla. Orca escribe lo que dices en el prompt del agente o en la terminal.
 - **[Automatizaciones](https://orca.dev/docs/cli/automations)** — Programa prompts para ejecutarlos en cualquier repo: actualizaciones de dependencias cada noche, triaje semanal o búsqueda de tests inestables.
 - **[Computer Use](https://orca.dev/docs/cli/computer-use)** — Deja que los agentes manejen apps de escritorio y UI visible cuando un flujo de trabajo necesita interacción real.
 - **[Notificaciones y estado de no leído](https://orca.dev/docs/notifications)** — Entérate cuando un agente termine o necesite tu atención, y marca hilos como no leídos para retomarlos después.

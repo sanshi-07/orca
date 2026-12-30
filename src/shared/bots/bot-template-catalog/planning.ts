@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     watches: 'Linear projects and GitHub repos',
     does: 'Writes what changed, what’s blocked and what needs a decision.',
     reports: 'Here, Fridays at 3 PM',
-    connectors: ['github', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-brief',
@@ -41,7 +41,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     watches: 'Merged pull requests and the docs in the repos you pick',
     does: 'Lists docs pages that no longer match what merged, with the line that is now wrong.',
     reports: 'Here, Wednesdays at 10 AM',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-docs',
@@ -70,7 +70,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     watches: 'Slack threads and docs you hand it',
     does: 'Drafts a one-page spec: problem, decision, scope, open questions.',
     reports: 'Here, when you ask',
-    connectors: ['slack', 'google'],
+    connectors: [],
     schedules: [],
     events: [],
     skills: ['spec-format'],
@@ -90,7 +90,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     watches: 'Linear issues for the team you pick',
     does: 'Lists stale issues, likely duplicates and issues with no owner.',
     reports: 'Here, on the 1st of each month',
-    connectors: ['linear'],
+    connectors: [],
     schedules: [
       {
         id: 'monthly-list',

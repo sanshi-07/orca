@@ -44,11 +44,9 @@ const {
   normalizeElectronArchitecture,
   prunePackagedRuntimeNodeModules,
   prunePackagedUnusedSharedFiles,
-  readPackage,
   verifyPackagedMainRuntimeDeps
 } = require('./packaged-runtime-node-modules.cjs')
 const { minifyPackagedRuntimeNodeModules } = require('./minify-packaged-runtime-node-modules.cjs')
-const { copyPackagedTranscribeCpp } = require('./packaged-transcribe-cpp.cjs')
 const {
   assertNoWindowsExecutablesInRuntimeNodeModules
 } = require('./packaged-windows-only-runtime-files.cjs')
@@ -164,6 +162,7 @@ const {
   thinMacFatResourceBinaries
 } = require('./scripts/desktop-distribution/macos/thin-macos-fat-binaries.cjs')
 const { generateNodeCompileCache } = require('./scripts/generate-node-compile-cache.cjs')
+const { prunePackagedBinarySlim } = require('./packaged-binary-slim.cjs')
 
 // Accept both the current SignPath certificate and Azure Artifact Signing so every release is a valid bridge.
 const WINDOWS_RELEASE_PUBLISHER_NAMES = ['SignPath Foundation', 'Lovecast Inc. d/b/a Stably AI']
@@ -475,7 +474,6 @@ module.exports = {
     '!{.env,.env.*,.npmrc,pnpm-lock.yaml}',
     '!tsconfig.json',
     // Only the READMEs show this media.
-    '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
@@ -489,7 +487,6 @@ module.exports = {
     '!resources/linux{,/**/*}',
     '!resources/licenses/ripgrep{,/**/*}',
     // Renderer-only assets bundled into out/renderer/assets by Vite (?url) and icon source scripts.
-    '!resources/{gremlin,opencode,claude}.webp',
     '!resources/ghostty.svg',
     '!resources/openclaude-logo.png',
     '!resources/icon-source{,/**/*}'
@@ -540,7 +537,6 @@ module.exports = {
     'out/main/wsl-transcript-fs-process-entry.js',
     'out/main/foreign-sqlite-reader-entry.js',
     'out/main/agent-identity-worker-entry.js',
-    'out/main/imessage-worker-entry.js',
     'out/main/bots-db-worker-entry.js',
     'out/main/orchestration-reader-entry.js',
     'out/main/session-search-worker-entry.js',
@@ -766,13 +762,6 @@ module.exports = {
       writeMacBuildCompatibility(resourcesDir, { version, commit, architecture })
     }
     stampPackagedCliVersion(resourcesDir, context.packager.appInfo.version)
-    // Before the prune, which drops the copied packages' type declarations too.
-    copyPackagedTranscribeCpp(
-      readPackage,
-      resourcesDir,
-      context.electronPlatformName,
-      normalizeElectronArchitecture(context.arch)
-    )
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch)
     await minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
@@ -872,6 +861,12 @@ module.exports = {
     assertPackagedWebClient(resourcesDir)
     assertPackagedServeSelectionEntry(resourcesDir)
     finalizePackagedRipgrep(resourcesDir)
+    prunePackagedBinarySlim({
+      appOutDir: context.appOutDir,
+      resourcesDir,
+      platform: context.electronPlatformName,
+      arch: normalizeElectronArchitecture(context.arch)
+    })
     const agentBrowserDrivers = readdirSync(resourcesDir).filter((filename) =>
       filename.startsWith('agent-browser-')
     )
@@ -1081,8 +1076,7 @@ module.exports = {
         rank: 'Alternate'
       }))
     ],
-    // Set for ONNX Runtime (#22690, #39135), now gone; transcribe-cpp needs 11.0, Electron 12.0. Not lowered
-    // since. The update-manifest gate reads this from Info.plist.
+    // Electron 12.0; the update-manifest gate reads this from Info.plist.
     minimumSystemVersion: '13.4',
     icon: 'resources/build/icon.icns',
     entitlements: 'resources/build/entitlements.mac.plist',
@@ -1183,8 +1177,8 @@ module.exports = {
     background: 'resources/build/dmg-background.png',
     iconSize: 96,
     contents: [
-      { x: 132, y: 133 },
-      { x: 388, y: 133, type: 'link', path: '/Applications' }
+      { x: 144, y: 149 },
+      { x: 456, y: 149, type: 'link', path: '/Applications' }
     ]
   },
   linux: {

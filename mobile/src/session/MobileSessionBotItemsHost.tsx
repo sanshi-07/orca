@@ -23,10 +23,6 @@ import {
   usePublishBotItemsPage,
   type BotItemsPageHost
 } from '../bots/items/bot-items-page-host'
-import { MobileDictationLiveContext } from '../dictation/mobile-dictation-live-context'
-import { useMobileDictationLive } from '../dictation/use-mobile-dictation-live'
-import { MobileNativeChatDictationPreviewContext } from './native-chat/composer/dictation/mobile-native-chat-dictation-preview-context'
-import { BotItemCommentMicContext } from '../bots/items/bot-item-comment-mic'
 import { openBotItemFile, type OpenBotItemFileOptions } from '../bots/items/bot-item-file-open'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useWorkspaceRouteHandoff } from '../navigation/workspace-route-handoff'
@@ -70,7 +66,6 @@ export function MobileSessionBotItemsHost({
   const { sessionTabs, activeSessionTabId } = controller.tabState
   const { switchSessionTab } = controller.tabSwitching
   const { openNativeSession } = controller.nativeSessions
-  const { dictation, chatDictationPreview } = controller.dictationControls
   const { botItemsPageSlot } = controller.sheets
   const server = useContext(WorkspaceServerContext)
   const router = useWorkspaceRouteHandoff()
@@ -79,37 +74,6 @@ export function MobileSessionBotItemsHost({
   const executionHost = useWorkspaceExecutionHost()
   const openMobileSession = useOpenMobileSession()
   const openMobileAutomations = useOpenMobileAutomations()
-  // An item's comment box dictates with this screen's one dictation, as its chat composers do.
-  const dictationLive = useMobileDictationLive(
-    dictation,
-    controller.dictationControls.cancelDictation,
-    hostId ?? ''
-  )
-  const { dictationEnabled, dictationMode } = controller.dictationSettings
-  const { handleDictationToggle } = controller.dictationControls
-  const { handleDictationPressIn, handleDictationPressOut } = controller.dictationControls
-  const { isStarting, isRecording, isProcessing } = dictation
-  const mic = useMemo(
-    () => ({
-      onMicPress: dictationEnabled ? handleDictationToggle : undefined,
-      micActive: isStarting || isRecording,
-      micStarting: isStarting,
-      micProcessing: isProcessing,
-      dictationMode,
-      onMicPressIn: handleDictationPressIn,
-      onMicPressOut: handleDictationPressOut
-    }),
-    [
-      dictationEnabled,
-      dictationMode,
-      handleDictationPressIn,
-      handleDictationPressOut,
-      handleDictationToggle,
-      isProcessing,
-      isRecording,
-      isStarting
-    ]
-  )
   const homeChatId = routeBot?.bot.chatSessionId
   const homeTab = homeChatId
     ? sessionTabs.find((tab) => tab.type === 'agent-session' && tab.sessionId === homeChatId)
@@ -341,7 +305,7 @@ export function MobileSessionBotItemsHost({
   const hostName =
     (server ? server.name : controllerHostName) || t('bots.items.thisComputer', 'The computer')
   const hostKey = hostId ? hostBotsKey(hostId, executionHost) : ''
-  // Drawn by the page, inside this session's dictation and Connect trips; memoized so unrelated session renders do not republish.
+  // Drawn by the page, inside this session's Connect trips; memoized so unrelated session renders do not republish.
   const page = useMemo<BotItemsPageHost | null>(() => {
     if (!routeBot || !itemsOnPhone || !hostId) {
       return null
@@ -379,17 +343,10 @@ export function MobileSessionBotItemsHost({
           />
         </PhoneConnectTripContext.Provider>
       )
-      // Pushed or docked, the session stays mounted, and its mic serves an item's comment.
       return (
-        <MobileDictationLiveContext.Provider value={dictationLive}>
-          <MobileNativeChatDictationPreviewContext.Provider value={chatDictationPreview}>
-            <BotItemCommentMicContext.Provider value={mic}>
-              <BotDraftBackContext.Provider value={docked ? botDraftBack : null}>
-                {panel}
-              </BotDraftBackContext.Provider>
-            </BotItemCommentMicContext.Provider>
-          </MobileNativeChatDictationPreviewContext.Provider>
-        </MobileDictationLiveContext.Provider>
+        <BotDraftBackContext.Provider value={docked ? botDraftBack : null}>
+          {panel}
+        </BotDraftBackContext.Provider>
       )
     }
   }, [
@@ -412,16 +369,13 @@ export function MobileSessionBotItemsHost({
     startSuggestion,
     newAutomation,
     home,
-    viewRuns,
-    dictationLive,
-    chatDictationPreview,
-    mic
+    viewRuns
   ])
   usePublishBotItemsPage(pageKey, page)
   return (
     <MobileConnectSignInSheet
       tab={signInTab}
-      source={signInTrip?.source ?? 'linear'}
+      source={signInTrip?.source ?? 'github'}
       client={client}
       worktreeId={worktreeId}
       screencastSupported={controller.hostFeatures.browserScreencastSupported}

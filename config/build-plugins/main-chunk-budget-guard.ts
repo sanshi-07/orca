@@ -89,12 +89,6 @@ const LIGHTWEIGHT_WORKER_CLOSURE_BUDGETS: Readonly<
   'cdp-screenshot-stitch-worker-entry': 256 * 1024
 }
 
-const WATCHDOG_WORKER_CLOSURE_BUDGETS: Readonly<
-  Record<(typeof WATCHDOG_WORKER_ENTRY_NAMES)[number], number>
-> = {
-  'main-thread-hang-watchdog-entry': 96 * 1024
-}
-
 const SESSION_SCANNER_CLOSURE_BUDGETS: Readonly<
   Record<
     | (typeof SESSION_SCANNER_WORKER_ENTRY_NAMES)[number]
@@ -104,7 +98,6 @@ const SESSION_SCANNER_CLOSURE_BUDGETS: Readonly<
 > = {
   'session-scanner-service-entry': 1024 * 1024,
   'session-search-worker-entry': 1024 * 1024,
-  'imessage-worker-entry': 1024 * 1024,
   'agent-identity-worker-entry': 1024 * 1024,
   'orchestration-reader-entry': 1024 * 1024,
   'worktree-catalog-worker-entry': 1024 * 1024,
@@ -120,9 +113,6 @@ const SESSION_SCANNER_CLOSURE_BUDGETS: Readonly<
   'github-cache-writer-worker-entry': 1024 * 1024,
   'parcel-watcher-process-entry': 1024 * 1024,
   'wsl-transcript-fs-process-entry': 1024 * 1024,
-  // Own packed-worker-stt bucket (~38 KB closure); keep it off the shared zod-free bucket.
-  'stt-worker': 128 * 1024,
-  'speech-migration-worker-entry': 128 * 1024,
   'warp-theme-parser-worker': 512 * 1024
 }
 
@@ -306,13 +296,13 @@ export function createMainChunkBudgetGuardPlugin(): Plugin {
       }
 
       if (options.minify !== 'dce-only') {
-        for (const [workerName, budgetBytes] of [
+        const closureBudgets: readonly (readonly [string, number])[] = [
           ...Object.entries(LIGHTWEIGHT_WORKER_CLOSURE_BUDGETS),
-          ...Object.entries(WATCHDOG_WORKER_CLOSURE_BUDGETS),
           ...Object.entries(SESSION_SCANNER_CLOSURE_BUDGETS),
           ...Object.entries(ZOD_ISOLATED_CLOSURE_BUDGETS),
           ...Object.entries(PACKED_WORKER_CLOSURE_BUDGETS)
-        ]) {
+        ]
+        for (const [workerName, budgetBytes] of closureBudgets) {
           const workerEntry = entryByName.get(workerName)
           if (!workerEntry) {
             continue

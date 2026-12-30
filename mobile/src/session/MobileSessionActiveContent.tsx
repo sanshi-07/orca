@@ -17,7 +17,6 @@ import { useMobileSessionNativeChatHostOutage } from './native-chat/status/mobil
 import { MobileAgentMessageProvider } from './native-chat/transcript/agent-messages/MobileAgentMessageProvider'
 import { MobileNativeChatForkProvider } from './MobileNativeChatForkProvider'
 import { useMobileAgentMessageNavigation } from './use-mobile-agent-message-navigation'
-import { MobileNativeChatDictationPreviewContext } from './native-chat/composer/dictation/mobile-native-chat-dictation-preview-context'
 import { resolveMobileNativeChatSessionId } from './native-chat/conversation/mobile-native-chat-eligibility'
 import { useThemedStyles } from '../theme/themed-styles'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
@@ -79,19 +78,11 @@ export function MobileSessionActiveContent(props: {
     sendingDiffCommentIds
   } = controller.diffNoteActions
   const { createError, openingLinkPageId: openingPage } = controller.creation
-  const { dictationMode, dictationEnabled } = controller.dictationSettings
   const { toast: toastContent } = controller.toastState
   const { browserScreencastSupported } = controller.hostFeatures
   const { showToast } = controller.feedback
   const { nativeChatSendError, nativeChatOverlayInputLockReason, nativeChatController } =
     controller.nativeChat
-  const {
-    dictation,
-    chatDictationPreview,
-    handleDictationToggle,
-    handleDictationPressIn,
-    handleDictationPressOut
-  } = controller.dictationControls
   const { releaseTerminalDocument } = controller.subscriptions
   const { notifyTerminalCellBoxChange } = controller.keyboardState
   const { handleFileTap, handleNativeChatFileTap } = controller.fileActions
@@ -320,8 +311,7 @@ export function MobileSessionActiveContent(props: {
             />
           )}
         </MountedTerminalPanes>
-        <MobileNativeChatDictationPreviewContext.Provider value={chatDictationPreview}>
-          <MobileAgentMessageProvider
+        <MobileAgentMessageProvider
             key={JSON.stringify([hostId, executionHost, worktreeId])}
             {...{ hostId, executionHost, worktreeId, open: openSender }}
             tabs={controller.tabState.sessionTabs}
@@ -343,13 +333,6 @@ export function MobileSessionActiveContent(props: {
                     onOpenFile={handleNativeChatFileTap}
                     images={nativeChatImages}
                     structuredComposer={nativeChatStructuredComposer}
-                    onMicPress={dictationEnabled ? handleDictationToggle : undefined}
-                    micActive={dictation.isStarting || dictation.isRecording}
-                    micStarting={dictation.isStarting}
-                    micProcessing={dictation.isProcessing}
-                    dictationMode={dictationMode}
-                    onMicPressIn={handleDictationPressIn}
-                    onMicPressOut={handleDictationPressOut}
                     inputLockReason={nativeChatOverlayInputLockReason}
                     sendErrorMessage={nativeChatSendError.message}
                     onClearSendError={nativeChatSendError.clear}
@@ -373,7 +356,6 @@ export function MobileSessionActiveContent(props: {
               </MobileBotCardHostProvider>
             </MobileNativeChatForkProvider>
           </MobileAgentMessageProvider>
-        </MobileNativeChatDictationPreviewContext.Provider>
         {terminalLinks.terminalLinkSheet}
         {chatAccounts.sheet}
         {toast}

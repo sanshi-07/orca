@@ -44,7 +44,6 @@ import {
   type FloatingWorkspacePanelState
 } from './components/floating-terminal/workspace/use-floating-workspace-panel'
 import { useGlobalKeybindings } from '@/app-shell/app-commands/use-global-keybindings'
-import { useOnboardingAndFeatureTips } from './app-shell/startup/use-onboarding-and-feature-tips'
 import { usePersistedUIWriter } from './app-shell/storage/use-persisted-ui-writer'
 import { useRuntimeGraphSync } from './runtime/sync-runtime-graph/use-runtime-graph-sync'
 import { useWindowVisibilityEffects } from './app-shell/chrome/use-window-visibility-effects'
@@ -120,7 +119,6 @@ function App(): React.JSX.Element {
     ...(frameTint && { '--shell-frame-tint': frameTint })
   }
   const floatingWorkspace = useFloatingWorkspacePanel()
-  const onboardingGate = useOnboardingAndFeatureTips()
 
   useEffect(() => {
     recordRendererCrashBreadcrumb('renderer_app_mounted')
@@ -132,7 +130,7 @@ function App(): React.JSX.Element {
   useEffect(() => void runWslMoveRendererStoreRewrites(), [])
   // A Windows-drive conversion's own stores, after the restart that converted the project.
   useEffect(() => void runWslDriveUncRendererStoreRewrites(), [])
-  useAppStartupHydration(onboardingGate.applyStartupOnboardingState)
+  useAppStartupHydration()
   useAppSessionPersistence()
   useRuntimeGraphSync()
   useDocumentAppearance()
@@ -207,10 +205,7 @@ function App(): React.JSX.Element {
                 {nativeControls.active && (
                   <TitleBarOverlaySync layout={layout} nativeControls={nativeControls} />
                 )}
-                <AppRootSurfaces
-                  floatingWorkspace={floatingWorkspace}
-                  onboardingGate={onboardingGate}
-                />
+                <AppRootSurfaces floatingWorkspace={floatingWorkspace} />
                 {desktop && <BrowserWebAuthnAccountDialog />}
                 {desktop && <BrowserExtensionInstallDialog />}
               </LinkRoutingPreferenceDialogProvider>

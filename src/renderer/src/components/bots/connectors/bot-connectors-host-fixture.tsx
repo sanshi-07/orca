@@ -5,9 +5,7 @@ import React from 'react'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
 import { publishBots } from '@/lib/bot-catalog-snapshot'
 import { refreshBotGitHub } from '@/lib/bot-github-state'
-import { refreshBotLinear } from '@/lib/bot-linear-state'
 import { emitBotsChangedWindowEvent } from '@/lib/bots-changed-window-event'
-import { resetComposioClientForTest } from '../composio/composio-client'
 import { resetBotToolSignInsForTest } from '../tools/bot-tools-client'
 import { retryBotToolCheck } from '@/lib/bots/settings/bot-tools-revision'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -120,8 +118,6 @@ export function stub(options: StubOptions): void {
   const bots = options.bots ?? [base, empty, slackOnly, switchedToCodex, twoOfEach]
   publishBots(bots)
   retryBotToolCheck()
-  // The page stays warm between fixtures; each starts from no Composio read.
-  resetComposioClientForTest()
   resetBotToolSignInsForTest()
   if (options.host) {
     Reflect.set(window, '__ORCA_WEB_CLIENT__', true)
@@ -403,7 +399,6 @@ export function stub(options: StubOptions): void {
   // The page stays warm between fixtures, so account-wide state is read again for each.
   withBotConnectorRuntime(window.api)
 
-  void refreshBotLinear('local')
   void refreshBotGitHub('local')
 }
 

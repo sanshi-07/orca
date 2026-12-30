@@ -5,11 +5,13 @@ import {
   type MessageBoxOptions,
   type MessageBoxReturnValue
 } from 'electron'
+import type { UpdateCheckOptions } from '../../../shared/updater/update-status-types'
 import type { AppMenuQuitHandlers } from '../../menu/app-menu-quit-item'
 import { recordCrashBreadcrumb } from '../../crash-reporting/breadcrumbs/crash-breadcrumb-store'
 import {
   isNativeUpdateInstallUnderWay,
-  isQuittingForUpdate
+  isQuittingForUpdate,
+  loadUpdaterService
 } from '../../updater/updater-service-slot'
 import {
   createSystemTray,
@@ -263,6 +265,16 @@ export async function quitAfterRendererStoppedAllSessions(
   return true
 }
 
+export function runUserInitiatedUpdateCheck(options?: UpdateCheckOptions): void {
+  void import('../../updater/lifecycle/main-window-updater')
+    .then(({ ensureAutoUpdaterConfigured }) => ensureAutoUpdaterConfigured())
+    .then(() => loadUpdaterService())
+    .then((updaterService) => updaterService.checkForUpdatesFromMenu(options))
+    .catch((error: unknown) => {
+      console.warn('[updater] menu update check failed:', error)
+    })
+}
+
 export function getSystemTrayOptions(): SystemTrayOptions | null {
   const store = state.store
   if (!store) {
@@ -275,6 +287,13 @@ export function getSystemTrayOptions(): SystemTrayOptions | null {
     installId: store.getSettings().telemetry?.installId ?? null,
     onOpen: openMainWindowFromTray,
     onOpenSettings: openSettingsFromSystemMenu,
+    onCheckForUpdates: () => {
+      if (isWindowRevealBlocked()) {
+        return
+      }
+      showMainWindowFromTray()
+      runUserInitiatedUpdateCheck()
+    },
     onQuit: quitFromSystemTray,
     ...(state.isServeMode
       ? {}

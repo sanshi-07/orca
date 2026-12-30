@@ -1,5 +1,4 @@
 import { worktreeRemovalReplyTimeoutMs } from '../../../../src/shared/worktree/removal/archive-hook-removal-gate'
-import { RECIPE_REMOVAL_REPLY_TIMEOUT_MS } from '../../../../src/shared/remote-runtime/ephemeral-vm-recipes/recipe-host-removal'
 import { parseWorkspaceKey } from '../../../../src/shared/workspace/identity/workspace-scope'
 import type { Worktree } from '../../worktree/workspace-list/workspace-list-types'
 import type { keptCheckoutCertainty } from '../../../../src/shared/worktree/create-types'
@@ -20,14 +19,13 @@ type WorktreeRemoveRequest =
     }
   | {
       kind: 'worktree'
-      params: WorktreeRemoveHooks & { worktree: string; force: true; destroyHost?: true }
+      params: WorktreeRemoveHooks & { worktree: string; force: true }
       timeoutMs: number
     }
 
-/** The phone's delete: a folder row leaves Orca as desktop's Remove Workspace does (git cannot select it); a row
- *  the desktop tagged with its recipe environment also asks for that environment's destroy, which the delete sheet named. */
+/** The phone's delete: a folder row leaves Orca as desktop's Remove Workspace does (git cannot select it). */
 function buildWorktreeRemoveRequest(
-  item: Pick<Worktree, 'worktreeId' | 'recipeEnvironment'>,
+  item: Pick<Worktree, 'worktreeId'>,
   hooks: WorktreeRemoveHooks
 ): WorktreeRemoveRequest {
   const scope = parseWorkspaceKey(item.worktreeId)
@@ -39,19 +37,15 @@ function buildWorktreeRemoveRequest(
       timeoutMs: worktreeRemovalReplyTimeoutMs(hooks.runHooks)
     }
   }
-  const destroysEnvironment = item.recipeEnvironment !== undefined
   return {
     kind: 'worktree',
     params: {
       worktree: `id:${item.worktreeId}`,
       force: true,
-      ...hooks,
-      ...(destroysEnvironment ? { destroyHost: true } : {})
+      ...hooks
     },
-    // The host runs the archive hook, and here the recipe's destroy step, before it replies (#19334).
-    timeoutMs: destroysEnvironment
-      ? RECIPE_REMOVAL_REPLY_TIMEOUT_MS
-      : worktreeRemovalReplyTimeoutMs(hooks.runHooks)
+    // The host runs the archive hook before it replies (#19334).
+    timeoutMs: worktreeRemovalReplyTimeoutMs(hooks.runHooks)
   }
 }
 
@@ -69,7 +63,7 @@ type WorktreeRemoveOutcome =
 /** Sends the delete to the row's host; a refusal carries the host's code and message. */
 export async function requestWorktreeRemove(
   client: RpcClient,
-  item: Pick<Worktree, 'worktreeId' | 'recipeEnvironment'>,
+  item: Pick<Worktree, 'worktreeId'>,
   hooks: WorktreeRemoveHooks,
   beforeSend: () => void
 ): Promise<WorktreeRemoveOutcome> {

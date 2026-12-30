@@ -12,9 +12,6 @@ import { useImeEnterGestureOwnership } from '@/lib/text-input/ime/ime-compositio
 import { useMacHangulSendChord } from '@/lib/text-input/ime/mac-hangul-send-chord'
 import { NativeChatComposerPrimaryButton } from '../../../native-chat/composer/controls/NativeChatComposerPrimaryButton'
 import { NativeChatAttachButton } from '../../../native-chat/composer/controls/NativeChatAttachButton'
-import { NativeChatDictationButton } from '../../../native-chat/composer/controls/NativeChatDictationButton'
-import { useSendAfterDictation } from '../../../dictation/use-dictation-queued-send'
-import { useNativeChatDictation } from '../../../native-chat/composer/editor/use-native-chat-dictation'
 import { NativeChatComposerNotices } from '../../../native-chat/composer/controls/NativeChatComposerNotices'
 import { useNativeChatComposerNotice } from '../../../native-chat/composer/controls/use-native-chat-composer-notice'
 import { NativeChatPromptEditor } from '../../../native-chat/composer/editor/NativeChatPromptEditor'
@@ -138,7 +135,6 @@ function BotItemCommentField({
   const input = useRef<NativeChatComposerInput | null>(null)
   const composer = useRef<NativeChatComposerHandle | null>(null)
   useKeepFloatingTerminalTriggerClear(box)
-  const dictation = useNativeChatDictation(input, false)
   const [activeSuggestion, setActiveSuggestion] = useState(0)
   const { picker, mentions, commentSkills } = useBotItemCommentPickers({
     bot,
@@ -249,11 +245,9 @@ function BotItemCommentField({
   const holdEscape = reply.selected || !empty || mentions.autocomplete.mode !== 'none'
   const caretToEnd = useBotItemCommentBoxHandle(ref, {
     scopeKey,
-    box,
     input: () => input.current,
     field,
     composer,
-    isComposing: ime.isComposing,
     reply,
     setDraft,
     holdEscape
@@ -297,7 +291,7 @@ function BotItemCommentField({
     }
     setNotice(null)
   }
-  const send = useSendAfterDictation(box, sendComment, scopeKey)
+  const send = sendComment
   // Stable identities let the memoized editor skip the per-keystroke render, as in chat.
   const editorChange = useLatestHandler((node: NativeChatComposerInput) => {
     shown.current = node.value
@@ -445,16 +439,6 @@ function BotItemCommentField({
               {nav}
             </div>
           ) : null}
-          <span className="ml-auto flex shrink-0">
-            <NativeChatDictationButton
-              disabled={dictation.dictationDisabled}
-              isDictating={dictation.isDictating}
-              isHoldMode={dictation.isDictationHoldMode}
-              onToggle={dictation.toggleDictation}
-              onHoldStart={dictation.startHoldDictation}
-              onHoldEnd={dictation.stopHoldDictation}
-            />
-          </span>
           <NativeChatComposerPrimaryButton
             aria-label={t('bots.items.comment.submit', 'Comment')}
             disabled={sendDisabled}

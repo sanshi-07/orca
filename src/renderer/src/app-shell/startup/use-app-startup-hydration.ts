@@ -1,7 +1,7 @@
 import { preloadWorktreeList } from '@/components/sidebar/worktree-list/listing/worktree-list-chunks'
 import { FileExplorer } from '@/components/right-sidebar/right-sidebar-panel-loaders'
 import { restoreStructuredLaunchSurfaces } from '@/lib/agent-session/launch/structured-agent-session-launch-surface'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { restoreLocalStructuredChatsAtStartup } from '@/runtime/native-chat/local-sessions/local-structured-chats'
 import { syncZoomCSSVar } from '@/app-shell/chrome/ui-zoom'
 import { recoverStrandedEditorDrafts } from '@/components/editor/model-lifetime/retention/stranded-editor-draft-recovery'
@@ -43,17 +43,11 @@ import {
   finishStartupWorktreeHydration,
   refreshStartupWorktrees
 } from '../../startup/startup-worktree-refresh'
-import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import { primeTerminalWebglForRestoredSession } from '../../lib/pane-manager/terminal-rendering/terminal-webgl-chunk-prime'
 
 /** Hydrate settings/UI/catalog/session, reconnect and restore terminals before unlocking saves. Failure boots in degraded no-save mode to protect disk state. */
-export function useAppStartupHydration(onOnboardingLoaded: (state: OnboardingState) => void): void {
+export function useAppStartupHydration(): void {
   const actions = useStartupActions()
-  // Keep callback identity from restarting boot. Sync in the preceding effect so discarded renders cannot publish a callback.
-  const onOnboardingLoadedRef = useRef(onOnboardingLoaded)
-  useEffect(() => {
-    onOnboardingLoadedRef.current = onOnboardingLoaded
-  }, [onOnboardingLoaded])
 
   useEffect(() => installCodexDetachedPaneRestartExecutor(), [])
 
@@ -87,11 +81,6 @@ export function useAppStartupHydration(onOnboardingLoaded: (state: OnboardingSta
         // Publish composed terminal appearance before panes mount so hidden startup PTYs can answer queries.
         const settings = useAppStore.getState().settings
         publishTerminalViewAttributesAtAppStart(settings, getSystemPrefersDark())
-        // Overlap onboarding with scans. Delay browser profiles until runtime connection, since failed reads clear them.
-        const onboardingPromise = timeRendererStartupStep('onboarding-get', () =>
-          window.api.onboarding.get()
-        )
-        onboardingPromise.catch(() => {})
         // Hydrate saved view settings before catalog/session work so first paint reflects them.
         const persistedUIPromise = timeRendererStartupStep('ui-get', () => window.api.ui.get())
         // Runtime session hosts need no UI or repo state; overlap their IPC and handle rejection until the later await.
@@ -110,7 +99,9 @@ export function useAppStartupHydration(onOnboardingLoaded: (state: OnboardingSta
         )
         // Before the session read: a moved project's local rows must leave before the host's merge in.
         // Started before the repo list too; this startup load does not prune, so it need not wait.
-        const wslMovedProjectsPromise = useAppStore.getState().fetchWslMovedProjects()
+        const wslMovedProjectsPromise = useAppStore
+          .getState()
+          .fetchWslMovedProjects({ beforeSessionRead: true })
         // Desktop-only read; must land before the first live host catalog so that answer can drop deleted projects.
         const hostCatalogSeedPromise = timeRendererStartupStep('seed-host-repo-catalogs', () =>
           useAppStore.getState().seedReposFromHostCatalogSnapshots()
@@ -230,11 +221,6 @@ export function useAppStartupHydration(onOnboardingLoaded: (state: OnboardingSta
           ).catch(() => {})
           // Why: local and SSH tabs use this desktop's profiles even when Settings shows a paired server.
           void actions.fetchBrowserSessionProfiles(LOCAL_EXECUTION_HOST_ID)
-          const onboardingState = await onboardingPromise
-          if (!cancelled) {
-            onOnboardingLoadedRef.current(onboardingState)
-          }
-
           // Reconnect SSH before PTY attach; defer passphrase targets to focus. Never dial runtime-owned targets here: ssh.connect would dispose the runtime’s relay.
           const connectionIds = (sessionRead.session.activeConnectionIdsAtShutdown ?? []).filter(
             (targetId) => !isOwnedSshTargetId(targetId)

@@ -94,9 +94,6 @@ function ComposerDetailsPreview(): React.JSX.Element {
           isWorking={false}
           hasDraft={false}
           attachDisabled={false}
-          dictationDisabled={false}
-          isDictating={false}
-          isDictationHoldMode={false}
           imeEnterGesture={ime}
           onDraftChange={noop}
           onTextareaSelect={noop}
@@ -109,9 +106,6 @@ function ComposerDetailsPreview(): React.JSX.Element {
           onChooseMentionFile={noop}
           onRemoveImageAttachment={noop}
           onAttach={noop}
-          onDictationToggle={noop}
-          onDictationHoldStart={noop}
-          onDictationHoldEnd={noop}
           onSend={noop}
           sessionOptionsSurface={null}
           sessionOptionsSnapshot={[]}

@@ -16,7 +16,6 @@ import type { GitPushTarget as WorkspaceCreateGitPushTarget } from '../../../../
 import type { RpcSendParams } from '../../../../src/shared/rpc-contract/rpc-send-params'
 import {
   buildGitLabWorkspaceSource,
-  buildJiraWorkspaceSource,
   getWorkspaceSourceName
 } from '../../../../src/shared/new-workspace/workspace-source'
 import { resolveWorkspaceCreateName } from '../../../../src/shared/workspace/naming/workspace-name'
@@ -46,31 +45,7 @@ type WorkspaceCreateGitLabItem = {
   }
 }
 
-type WorkspaceCreateLinearItem = {
-  provider: 'linear'
-  source: {
-    identifier: string
-    title: string
-    url: string
-    workspaceId?: string
-    organizationUrlKey?: string
-  }
-}
-
-type WorkspaceCreateJiraItem = {
-  provider: 'jira'
-  source: {
-    key: string
-    title: string
-    url: string
-  }
-}
-
-export type WorkspaceCreateTaskItem =
-  | WorkspaceCreateGitHubItem
-  | WorkspaceCreateGitLabItem
-  | WorkspaceCreateLinearItem
-  | WorkspaceCreateJiraItem
+export type WorkspaceCreateTaskItem = WorkspaceCreateGitHubItem | WorkspaceCreateGitLabItem
 
 export type WorkspaceCreateParams = RpcSendParams<'worktree.create'>
 export type RepoChoices = Pick<WorkspaceCreateParams, 'selectedGitMemberIds' | 'memberBaseBranches'>
@@ -157,19 +132,7 @@ export function buildTaskWorkspaceCreateParams(args: {
   const createdWithAgent = shouldLaunchAgent ? (agent as TuiAgent) : undefined
   const comment = note?.trim()
   // Retain provenance so the host distinguishes deliberate names from generated titles.
-  const sourceName =
-    item.provider === 'linear'
-      ? getWorkspaceSourceName({
-          provider: 'linear',
-          type: 'issue',
-          number: 0,
-          title: item.source.title,
-          url: item.source.url,
-          linearIdentifier: item.source.identifier
-        })
-      : item.provider === 'jira'
-        ? getWorkspaceSourceName(buildJiraWorkspaceSource(item.source))
-        : getWorkspaceSourceName({ provider: item.provider, ...item.source })
+  const sourceName = getWorkspaceSourceName({ provider: item.provider, ...item.source })
   const displayName = nameIsAutoManaged
     ? { displayName: sourceName.displayName, displayNameKind: 'generated' as const }
     : workspaceName?.trim()
@@ -201,56 +164,26 @@ export function buildTaskWorkspaceCreateParams(args: {
     }
   }
 
-  if (item.provider === 'gitlab') {
-    const { type, number, title, url, repoId } = item.source
-    const fallback = `${type}-${number}`
-    return {
-      repo: `id:${repoId}`,
-      name: resolveWorkspaceCreateName({ draft: workspaceName, fallback }),
-      ...displayName,
-      ...common,
-      ...(type === 'issue' ? { linkedGitLabIssue: number } : { linkedGitLabMR: number }),
-      // The number alone names no project. Hosts reject an item with a blank title or URL.
-      ...(type === 'issue' && title.trim() && url?.trim()
-        ? {
-            ...gitLabIssueSource(item.source, targetRepo),
-            linkedWorkItem: buildGitLabWorkspaceSource({
-              type,
-              number,
-              title,
-              url,
-              repoId: hostRepoId(repoId)
-            })
-          }
-        : {})
-    }
-  }
-
-  if (item.provider === 'jira') {
-    return {
-      repo: `id:${targetRepo.id}`,
-      name: resolveWorkspaceCreateName({
-        draft: workspaceName,
-        fallback: item.source.key.toLowerCase()
-      }),
-      ...displayName,
-      linkedWorkItem: buildJiraWorkspaceSource(item.source),
-      ...common
-    }
-  }
-
+  const { type, number, title, url, repoId } = item.source
+  const fallback = `${type}-${number}`
   return {
-    repo: `id:${targetRepo.id}`,
-    name: resolveWorkspaceCreateName({
-      draft: workspaceName,
-      fallback: item.source.identifier.toLowerCase()
-    }),
+    repo: `id:${repoId}`,
+    name: resolveWorkspaceCreateName({ draft: workspaceName, fallback }),
     ...displayName,
-    linkedLinearIssue: item.source.identifier,
-    ...(item.source.workspaceId ? { linkedLinearIssueWorkspaceId: item.source.workspaceId } : {}),
-    ...(item.source.organizationUrlKey
-      ? { linkedLinearIssueOrganizationUrlKey: item.source.organizationUrlKey }
-      : {}),
-    ...common
+    ...common,
+    ...(type === 'issue' ? { linkedGitLabIssue: number } : { linkedGitLabMR: number }),
+    // The number alone names no project. Hosts reject an item with a blank title or URL.
+    ...(type === 'issue' && title.trim() && url?.trim()
+      ? {
+          ...gitLabIssueSource(item.source, targetRepo),
+          linkedWorkItem: buildGitLabWorkspaceSource({
+            type,
+            number,
+            title,
+            url,
+            repoId: hostRepoId(repoId)
+          })
+        }
+      : {})
   }
 }

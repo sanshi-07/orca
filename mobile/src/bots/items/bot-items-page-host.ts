@@ -119,14 +119,14 @@ export function useBotItemsPagePublished(key: string | null): boolean {
   return useSyncExternalStore(subscribe, () => (key ? hosts.has(key) : false))
 }
 
-// Pushed pages in front, per key: the session's dictation hears an item's comment while one is.
+// Pushed pages in front, per key: the session keeps its page state while one is.
 const inFront = new Map<string, number>()
 
 export function isBotItemsPageInFront(key: string): boolean {
   return inFront.has(key)
 }
 
-/** A pushed page's side: in front of its session, so the session's mic serves its comment box. */
+/** A pushed page's side: in front of its session. */
 export function useShowBotItemsPage(key: string | null, shown: boolean) {
   useEffect(() => {
     if (!key || !shown) {

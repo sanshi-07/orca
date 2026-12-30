@@ -2,10 +2,9 @@ import { translate } from '../../i18n/mobile-i18n'
 import { triggerError } from '../../platform/haptics/haptics'
 import { describeLoadError } from '../../components/feedback/load-error-description'
 import { isWriteUnconfirmed, sendRememberedWrite } from '../../transport/rpc/remembered-write'
-import type { LinearItemActionsModel } from '../providers/linear/use-mobile-tasks-linear-item-actions'
+import type { GithubReplyMergeActionsModel } from '../item-detail/use-mobile-tasks-github-reply-merge-actions'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { RepoSummary } from '../mobile-tasks-provider-detail-types'
-import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 import {
   createGitHubTask,
   createGitLabTask,
@@ -20,7 +19,7 @@ import { readGitHubListsFresh } from './github-work-item-client-slots'
 import { taskRepoPreferenceWrite } from './mobile-task-list-operations'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
-export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
+export function useMobileTasksTaskCreateActions(model: GithubReplyMergeActionsModel) {
   const colors = useMobileColors()
   const {
     client,
@@ -161,8 +160,9 @@ export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
             team,
             labels: [],
             priority: 0,
-            updatedAt: new Date().toISOString()
-          }) as Extract<TaskItem, { provider: 'linear' }>
+            // A phone timestamp would make the first provider read look stale.
+            updatedAt: ''
+          })
         )
       }
       setShowCreateTask(false)

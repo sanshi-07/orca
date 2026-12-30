@@ -37,7 +37,7 @@ type PendingMultilineReview = {
   readonly handle: string | null
 }
 
-/** Past dictation and sent chat messages; a tap sends one to the terminal as a paste. */
+/** Past sent chat messages; a tap sends one to the terminal as a paste. */
 export function MobileTerminalHistorySheet({
   visible,
   activeHandle,
@@ -145,10 +145,7 @@ function HistoryContent({
   // Ages are read once per opening; the content remounts each time.
   const [now] = useState(() => Date.now())
   const meta = (entry: TerminalInputHistoryEntry) => {
-    const source =
-      entry.source === 'dictation'
-        ? t('session.terminalHistory.dictation', 'Dictation')
-        : t('session.terminalHistory.chat', 'Chat')
+    const source = t('session.terminalHistory.chat', 'Chat')
     const when = commentRelativeTime(new Date(entry.at).toISOString(), now, t)
     return when ? `${source} · ${when}` : source
   }
@@ -177,7 +174,7 @@ function HistoryContent({
               title={t('session.terminalHistory.emptyTitle', 'No history yet')}
               message={t(
                 'session.terminalHistory.emptyMessage',
-                'Dictation and sent chat messages will appear here.'
+                'Sent chat messages will appear here.'
               )}
             />
           ) : (

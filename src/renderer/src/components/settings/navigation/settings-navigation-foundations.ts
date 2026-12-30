@@ -1,9 +1,7 @@
 import type { MutableRefObject } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import type { SpeechModelState } from '../../../../../shared/speech/speech-types'
 import type { SourceControlAiSettings } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 import { normalizeSourceControlAiSettings } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings'
-import { getDefaultVoiceSettings } from '../../../../../shared/orca-profiles/constants'
 import type {
   SettingsNavSection,
   SettingsNavTarget
@@ -38,20 +36,6 @@ export function getFallbackVisibleSection(
   sections: SettingsNavSection[]
 ): SettingsNavSection | undefined {
   return sections.at(0)
-}
-
-export function hasReadyVoiceModel(
-  settings: GlobalSettings,
-  modelStates: readonly SpeechModelState[]
-): boolean {
-  const voiceSettings = settings.voice ?? getDefaultVoiceSettings()
-  if (
-    voiceSettings.sttModel !== '' &&
-    modelStates.some((state) => state.id === voiceSettings.sttModel && state.status === 'ready')
-  ) {
-    return true
-  }
-  return modelStates.some((state) => state.status === 'ready')
 }
 
 export function getSettingsScrollTarget(

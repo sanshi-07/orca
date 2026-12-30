@@ -5,7 +5,6 @@ import { Button } from '../../ui/button'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { cn } from '@/lib/class-names'
-import type { SettingsSetupGuideProgress } from '../setup-guide/settings-setup-guide-progress'
 
 import { useTranslate } from '@/i18n/use-translate'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
@@ -18,9 +17,7 @@ import {
 import { scrollActiveSettingsNavItemIntoView } from './settings-navigation-foundations'
 import { SettingsSearchField, SettingsSearchResultsList } from './SettingsSidebarSearch'
 import type { SettingsProjectNavSection } from './SettingsProjectNavRow'
-import { SettingsSidebarAccountRow } from './SettingsSidebarAccountRow'
 import { SettingsSidebarProjectsHeading } from './SettingsSidebarProjectsHeading'
-import { SettingsSidebarSetupGuideRow } from './SettingsSidebarSetupGuideRow'
 import {
   SettingsProjectGroupNav,
   useSettingsProjectGroupCollapse,
@@ -49,7 +46,6 @@ type SettingsSidebarProps = {
   searchCandidates: readonly SettingsSearchResult[]
   searchInputRef?: RefObject<HTMLInputElement | null>
   searchAutoFocus?: boolean
-  setupGuideProgress?: SettingsSetupGuideProgress
   inSheet?: boolean
   onSkipToContent?: () => void
   onBack: () => void
@@ -70,7 +66,6 @@ export function SettingsSidebar({
   searchCandidates,
   searchInputRef,
   searchAutoFocus = false,
-  setupGuideProgress,
   inSheet,
   onSkipToContent,
   onBack,
@@ -175,8 +170,6 @@ export function SettingsSidebar({
     setSelectedResultKey(results[nextIndex].key)
   }
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
-  const showSetupGuide =
-    setupGuideProgress?.ready && setupGuideProgress.doneCount < setupGuideProgress.total
   const resolvedActiveCheckout =
     activeCheckout ?? repoSectionById.get(activeSectionId)?.activeCheckout
   useEffect(() => {
@@ -193,7 +186,6 @@ export function SettingsSidebar({
     resolvedActiveCheckout,
     revealRequestTick,
     isSearching,
-    showSetupGuide,
     repoSections.length,
     projectTree.length
   ])
@@ -291,11 +283,7 @@ export function SettingsSidebar({
           <div className="space-y-5 ps-3 pe-[max(0px,calc(0.75rem_-_100cqi_+_100%))]">
             <SettingsSidebarPageGroups
               groups={pageGroups}
-              topGroupEnd={
-                showSetupGuide ? (
-                  <SettingsSidebarSetupGuideRow progress={setupGuideProgress} {...pageNav} />
-                ) : null
-              }
+              topGroupEnd={null}
               {...pageNav}
             />
 
@@ -329,13 +317,9 @@ export function SettingsSidebar({
       )}
       {isSearching || pinnedPages.length === 0 ? null : (
         <div className="shrink-0 px-2 pb-2">
-          {pinnedPages.map((page) =>
-            page.id === 'orca-account' ? (
-              <SettingsSidebarAccountRow key={page.id} page={page} {...pageNav} />
-            ) : (
-              <SettingsSidebarPageItem key={page.id} page={page} {...pageNav} />
-            )
-          )}
+          {pinnedPages.map((page) => (
+            <SettingsSidebarPageItem key={page.id} page={page} {...pageNav} />
+          ))}
         </div>
       )}
     </aside>

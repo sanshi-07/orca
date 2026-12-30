@@ -74,17 +74,6 @@ jobs:
         with:
           native-runtime: ${{ inputs.dev_build && 'none' || 'node' }}
 
-      # Overlap WebKit apt/browser install with mobile deps and the JS release build.
-      - name: Install WebKit
-        id: webkit-install
-        background: true
-        if: steps.source.outputs.supported == 'true' && !inputs.dev_build && hashFiles('.github/actions/check-mobile-web-session/action.yml') != ''
-        uses: nick-fields/retry@v4
-        with:
-          timeout_minutes: 5
-          max_attempts: 3
-          command: bash .github/scripts/prepare-ubuntu-apt.sh && pnpm exec playwright install --with-deps webkit
-
       - uses: ./.github/actions/install-mobile-dependencies
         if: steps.source.outputs.supported == 'true'
 
@@ -110,8 +99,6 @@ jobs:
           ORCA_DIAGNOSTICS_TOKEN_URL: https://orca.dev/diagnostics/token
           ORCA_POSTHOG_WRITE_KEY: ${{ !inputs.dev_build && secrets.ORCA_POSTHOG_WRITE_KEY || '' }}
         run: pnpm run '${{ steps.source.outputs.build }}'
-
-      - wait: webkit-install
 
       - uses: ./.github/actions/check-windows-titlebar
         id: windows-titlebar

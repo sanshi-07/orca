@@ -26,22 +26,20 @@ import { nativeChatHostStatusCopy } from '../notices/native-chat-notice-copy'
 import { useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 
-/** A user message's text as Prose draws it: a Slack message's drawn form in place of the readable
- *  text the message keeps for copy, without attachment tokens already shown as actions. */
+/** A user message's text as Prose draws it: the message's readable text, without attachment tokens already shown as actions. */
 export function userProseText(
   message: Pick<NativeChatMessage, 'drawnMarkdown'>,
   text: string
-): { text: string; slackMentions?: true } {
+): { text: string } {
   return message.drawnMarkdown === undefined
     ? { text: stripNativeChatAttachmentTokens(text) }
-    : { text: stripNativeChatAttachmentTokens(message.drawnMarkdown), slackMentions: true }
+    : { text: stripNativeChatAttachmentTokens(message.drawnMarkdown) }
 }
 
 export function Prose({
   rowKey,
   block,
   text,
-  slackMentions = false,
   userMessage,
   fontScale,
   onLongPress,
@@ -53,8 +51,6 @@ export function Prose({
   rowKey?: string
   block: NativeChatBlock
   text: string
-  /** `text` is a Slack message's drawn form: its mention links draw as mentions. */
-  slackMentions?: boolean
   userMessage?: boolean
   fontScale: number
   /** Assistant prose of a structured chat only. */
@@ -125,7 +121,6 @@ export function Prose({
         <MobileNativeChatMarkdown
           content={text}
           tone="userMessage"
-          slackMentions={slackMentions}
           // Where text selection is inline, long-press opens the message's menu instead, so it can't select.
           rangeSelectable={!(INLINE_TEXT_SELECTION && onLongPress)}
           {...prose}

@@ -17,7 +17,6 @@ import { BotItemQuickReplyOption } from './BotItemQuickReplyOption'
 import { BotItemQuickReplyOtherField } from './BotItemQuickReplyOtherField'
 import { BotItemQuickReplySubmitButton } from './BotItemQuickReplySubmitButton'
 import { useQuickReplyPaneKeys } from './bot-item-quick-reply-nav'
-import { useBotItemOtherDictation } from './use-bot-item-other-dictation'
 
 const EMPTY_CHECKS: ReadonlySet<string> = new Set()
 
@@ -90,13 +89,6 @@ export function BotItemQuickReplyRows({
   const recommended = replies.find((reply) => reply.recommended) ?? null
   const otherKey = replies.length + 1
   const canSubmitMulti = checked.size > 0 || other.trim().length > 0
-  const otherDictation = useBotItemOtherDictation({
-    rowRef: otherRow,
-    fieldRef: field,
-    value: other,
-    onChange: setOther,
-    active: replies.length > 0
-  })
 
   const multiAnswer = (extra?: string): string => {
     const selected = extra && !checked.has(extra) ? new Set([...checked, extra]) : checked
@@ -237,7 +229,6 @@ export function BotItemQuickReplyRows({
             keyLabel={String(otherKey)}
             value={other}
             onChange={setOther}
-            dictation={otherDictation}
             multi={multi}
             sendDisabled={sendDisabled}
             onSend={sendOther}

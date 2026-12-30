@@ -110,9 +110,9 @@ export function MobileTerminalToolbar({
   pressProps: (key: TerminalAccessoryKey) => PressableProps
   shortcutsOpen: boolean
   onShortcuts: () => void
-  /** The mic and keyboard keys. */
+  /** The keyboard key. */
   trailing: ReactNode
-  /** Dictation or upload status, shown over the items while `statusShown`. */
+  /** Upload status, shown over the items while `statusShown`. */
   status: ReactNode
   statusShown: boolean
   /** The dock's width, for the D-pad's bounds. */

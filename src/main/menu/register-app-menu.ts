@@ -1,7 +1,9 @@
 import { BrowserWindow, Menu, app } from 'electron'
 import { getEffectiveKeybindingsForAction } from '../../shared/keybindings/effective'
 import type { KeybindingActionId, KeybindingOverrides } from '../../shared/keybindings/types'
+import type { UpdateCheckOptions } from '../../shared/updater/update-status-types'
 import { translateMain } from '../i18n/main-i18n'
+import { pendingUpdaterSetupRegistration } from '../updater/lifecycle/updater-setup-registration'
 import {
   createAppMenuHistoryItems,
   createAppMenuSelectionItem,
@@ -13,6 +15,8 @@ import { appMenuShortcutHint } from './app-menu-shortcut-hint'
 import { labeledAppMenuRole } from './labeled-app-menu-role'
 import { sendAppMenuPasteRequest } from '../window/editing/app-menu-paste-request'
 import { createAppWindowMenu, type AppWindowMenuState } from './app-menu-window'
+
+const CHECK_FOR_UPDATES_ID = 'check-for-updates'
 
 export type AppearanceMenuState = {
   showTasksButton: boolean
@@ -34,6 +38,7 @@ type RegisterAppMenuOptions = AppMenuQuitHandlers & {
   onOpenSetupGuide: (window?: Electron.BaseWindow | null) => void
   onOpenFeatureTour: (window?: Electron.BaseWindow | null) => void
   onOpenCrashReport: (window?: Electron.BaseWindow | null) => void
+  onCheckForUpdates: (options: UpdateCheckOptions) => void
   onBeforeReload?: (options: { ignoreCache: boolean; webContentsId: number }) => void
   onZoomIn: () => void
   onZoomOut: () => void
@@ -77,6 +82,25 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
   const shortcutHint = (label: string, actionId: KeybindingActionId) =>
     appMenuShortcutHint(label, actionBindings(actionId), process.platform)
 
+  // Share modifier-click release-channel routing across platform-specific update menu locations.
+  const checkForUpdatesItem: Electron.MenuItemConstructorOptions = {
+    id: CHECK_FOR_UPDATES_ID,
+    enabled: !pendingUpdaterSetupRegistration(),
+    label: translateMain('menu.checkForUpdates', 'Check for Updates...'),
+    click: (_menuItem, _window, event) => {
+      const modifierClick = !event.triggeredByAccelerator
+      const localBuild = isMac && modifierClick && event.altKey === true
+      const includePerfPrerelease =
+        !localBuild && modifierClick && (isMac ? event.metaKey === true : event.ctrlKey === true)
+      const includePrerelease = !localBuild && modifierClick && event.shiftKey === true
+      options.onCheckForUpdates({
+        includePrerelease,
+        includePerfPrerelease,
+        ...(localBuild ? { localBuild: true } : {})
+      })
+    }
+  }
+
   const settingsItem: Electron.MenuItemConstructorOptions = {
     ...shortcutHint(translateMain('menu.settings', 'Settings'), 'app.settings'),
     click: () => onOpenSettings()
@@ -101,6 +125,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
     label: options.appMenuLabel ?? app.name,
     submenu: [
       labeledAppMenuRole('about', 'menu.about', 'About Orca'),
+      checkForUpdatesItem,
       settingsItem,
       { type: 'separator' },
       labeledAppMenuRole('services', 'menu.services', 'Services'),
@@ -266,7 +291,8 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         ? []
         : ([
             { type: 'separator' },
-            labeledAppMenuRole('about', 'menu.about', 'About Orca')
+            labeledAppMenuRole('about', 'menu.about', 'About Orca'),
+            checkForUpdatesItem
           ] satisfies Electron.MenuItemConstructorOptions[]))
     ]
   }
@@ -288,6 +314,12 @@ let lastRegisterOptions: RegisterAppMenuOptions | null = null
 export function registerAppMenu(options: RegisterAppMenuOptions): void {
   lastRegisterOptions = options
   buildAndApplyMenu(options)
+  void pendingUpdaterSetupRegistration()?.then(() => {
+    const item = Menu.getApplicationMenu()?.getMenuItemById(CHECK_FOR_UPDATES_ID)
+    if (item) {
+      item.enabled = true
+    }
+  })
 }
 
 /** Rebuild from the latest options because Electron does not reactively update checked state. */

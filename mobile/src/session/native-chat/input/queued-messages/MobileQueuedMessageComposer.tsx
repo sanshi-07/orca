@@ -119,7 +119,6 @@ export function MobileQueuedMessageComposer({
       <MobileNativeChatComposer
         inputRef={inputRef}
         draftScopeKey={editor.scopeKey}
-        insertDictation={editor.insertDictation}
         agent={editor.agent ?? context?.agent}
         value={editor.text}
         onChangeText={editor.change}
@@ -177,13 +176,6 @@ export function MobileQueuedMessageComposer({
           editor.imagesCapable && canUpload ? (paste) => void images.attachImage(paste) : undefined
         }
         isAttaching={images.isAttaching}
-        onMicPress={context?.onMicPress}
-        micActive={context?.micActive}
-        micStarting={context?.micStarting}
-        micProcessing={context?.micProcessing}
-        dictationMode={context?.dictationMode}
-        onMicPressIn={context?.onMicPressIn}
-        onMicPressOut={context?.onMicPressOut}
       />
     </View>
   )

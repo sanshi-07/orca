@@ -3,6 +3,14 @@
 // Builder owns declarations and manifest checks MobileWebBundleRouteSchema. Haptics census derives required token from every reachable seam.
 // Every route offers the device store; without it (an older shell) the page keeps its data in memory only.
 const DEVICE_STORE_GRANT = 'native.store.rows'
+// Home and folder creation can open the launcher inside their current page.
+const LAUNCHER_DICTATION_GRANTS = [
+  'native.audio.start',
+  'native.audio.read',
+  'native.audio.stop',
+  'native.speech.act',
+  'native.a11y.announce'
+]
 // Every route lists relayed servers; with this a page hides those the phone pairs with directly.
 const DIRECT_PAIRINGS_GRANT = 'native.pairings.installations'
 
@@ -15,7 +23,12 @@ const DECLARED_PAGE_ROUTES = [
   {
     pathname: '/h/[hostId]',
     grants: ['navigate', 'storage', 'externalLink', 'haptics'],
-    optionalGrants: [DEVICE_STORE_GRANT, 'native.clipboard.write', 'native.clipboard.read'],
+    optionalGrants: [
+      DEVICE_STORE_GRANT,
+      'native.clipboard.write',
+      'native.clipboard.read',
+      ...LAUNCHER_DICTATION_GRANTS
+    ],
     canOwnHostArea: true,
     canOwnHostAreaAcrossLayouts: true
   },
@@ -51,11 +64,19 @@ const DECLARED_PAGE_ROUTES = [
     grants: ['navigate', 'storage', 'externalLink', 'haptics'],
     optionalGrants: [DEVICE_STORE_GRANT, 'native.clipboard.write']
   },
-  // Create Workspace overlay needs navigate to close/open session; shared form/layout supply other grants.
+  // Create Workspace overlay needs navigate to close/open session; shared form/layout supply other grants. Its mic dictates as a chat's.
   {
     pathname: '/h/[hostId]/new-workspace',
-    grants: ['navigate', 'storage', 'externalLink', 'haptics'],
-    optionalGrants: [DEVICE_STORE_GRANT]
+    grants: [
+      'navigate',
+      'storage',
+      'externalLink',
+      'haptics',
+      'native.audio.start',
+      'native.audio.read',
+      'native.audio.stop'
+    ],
+    optionalGrants: ['native.speech.act', 'native.a11y.announce', DEVICE_STORE_GRANT]
   },
   // Explorer grants cover preview too so push stays in document under opening session’s grants; uncovered target hands off and reopens under its own.
   // externalLink serves layout wall/in-document Markdown preview; clipboard.write serves preview Source Copy. Census checks relation.
@@ -93,7 +114,7 @@ const DECLARED_PAGE_ROUTES = [
   {
     pathname: '/h/[hostId]/source-control/[worktreeId]',
     grants: ['navigate', 'storage', 'externalLink', 'haptics', 'native.clipboard.write'],
-    optionalGrants: [DEVICE_STORE_GRANT]
+    optionalGrants: [DEVICE_STORE_GRANT, ...LAUNCHER_DICTATION_GRANTS]
   },
   // Review grants cover Back/native-session navigation, shared layout, PR links and copy-notes.
   // Match hub grants so both directions stay in-document under opening session’s capabilities; census detects future mismatch.
@@ -109,8 +130,8 @@ const DECLARED_PAGE_ROUTES = [
     grants: ['navigate', 'storage', 'externalLink', 'haptics', 'native.clipboard.write'],
     optionalGrants: [DEVICE_STORE_GRANT]
   },
-  // A group room: Back and its item hops navigate, Copy writes the clipboard, + picks photos and the mic dictates (all three media and audio verbs, as a chat's).
-  // The mic's optional grants match the session's: without native.speech.act the computer transcribes, without native.a11y.announce the page's live region speaks.
+  // A group room: Back and its item hops navigate, Copy writes the clipboard, + picks photos (all three media verbs, as a chat's).
+  // Without native.a11y.announce the page's live region speaks.
   {
     pathname: '/h/[hostId]/group/[groupId]',
     grants: [
@@ -121,24 +142,19 @@ const DECLARED_PAGE_ROUTES = [
       'native.clipboard.write',
       'native.media.pick',
       'native.media.read',
-      'native.media.release',
-      'native.audio.start',
-      'native.audio.read',
-      'native.audio.stop'
+      'native.media.release'
     ],
     optionalGrants: [
       'externalNavigation',
       'native.media.skipped',
       'native.image.act',
-      'native.speech.act',
       'native.a11y.announce',
       DEVICE_STORE_GRANT
     ]
   },
   // A shared agent's page and its chats run on the phone's own link to the agent's host, which only a
   // shell that serves its watch and Send again (the shared-agents verb) can give them. Its chats take
-  // photos and dictation as a chat's do (audio all-or-none, the phone's recognizer optional); New chat
-  // and Back navigate, and Copy writes the clipboard.
+  // photos as a chat's do; New chat and Back navigate, and Copy writes the clipboard.
   {
     pathname: '/h/[hostId]/shared/[environmentId]',
     grants: ['navigate', 'storage', 'externalLink', 'haptics', 'native.sharedagents.act'],
@@ -155,21 +171,17 @@ const DECLARED_PAGE_ROUTES = [
       'native.media.pick',
       'native.media.read',
       'native.media.release',
-      'native.audio.start',
-      'native.audio.read',
-      'native.audio.stop',
       'native.sharedagents.act'
     ],
     optionalGrants: [
       'externalNavigation',
       'native.media.skipped',
       'native.image.act',
-      'native.speech.act',
       DEVICE_STORE_GRANT
     ]
   },
-  // Session alone needs media/audio/screencast grants: native clipboard read/write, navigation/storage/external links/haptics come from actual closure callers.
-  // Media pick/read/release are all-or-none; partial set can start handle upload it cannot finish. Audio start/read/stop likewise must permit closing mic; device owns wake lock.
+  // Session alone needs media/screencast grants: native clipboard read/write, navigation/storage/external links/haptics come from actual closure callers.
+  // Media pick/read/release are all-or-none; partial set can start handle upload it cannot finish.
   // screencastBinary lets the pane request wantsBinary from shells that encode frames.
   // Keep externalNavigation optional: older shells still render complete artifact with links inert, rather than sending entire session native. Grant/closure censuses pin callers.
   {
@@ -184,12 +196,9 @@ const DECLARED_PAGE_ROUTES = [
       'native.clipboard.read',
       'native.media.pick',
       'native.media.read',
-      'native.media.release',
-      'native.audio.start',
-      'native.audio.read',
-      'native.audio.stop'
+      'native.media.release'
     ],
-    // Optional media.name falls back to the file type; terminalKeyRail falls back to the page's row; the image viewer drops its actions without native.image.act; the docked Files has no Share without native.file.share; dictation uses the computer without native.speech.act; without native.a11y.announce only the page's live region speaks; without native.link.open a link counts as opened once the shell takes it.
+    // Optional media.name falls back to the file type; terminalKeyRail falls back to the page's row; the image viewer drops its actions without native.image.act; the docked Files has no Share without native.file.share; without native.a11y.announce only the page's live region speaks; without native.link.open a link counts as opened once the shell takes it.
     optionalGrants: [
       'externalNavigation',
       'native.media.name',
@@ -199,7 +208,6 @@ const DECLARED_PAGE_ROUTES = [
       'native.file.share',
       'native.video.save',
       'native.image.act',
-      'native.speech.act',
       'native.a11y.announce',
       'native.link.open',
       'terminalKeyRail',

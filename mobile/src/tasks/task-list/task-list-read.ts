@@ -1,29 +1,18 @@
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import { fetchJiraTaskIssues } from '../providers/jira/mobile-jira-task-source'
-import { joinSentences } from '../../../../src/shared/text/sentence-joining'
 import { translate } from '../../i18n/mobile-i18n'
 import { gitlabTodoListRead } from './mobile-task-list-operations'
-import {
-  gitlabWorkItemSearchRead,
-  linearAssignedIssueListRead,
-  linearIssueSearchRead
-} from '../providers/mobile-task-source-search-operations'
-import { GITHUB_REPO_CONCURRENCY, GITLAB_PER_PAGE, LINEAR_LIMIT } from './mobile-tasks-options'
+import { gitlabWorkItemSearchRead } from '../providers/mobile-task-source-search-operations'
+import { GITHUB_REPO_CONCURRENCY, GITLAB_PER_PAGE } from './mobile-tasks-options'
 import type { GitLabWorkItem, RepoSummary } from '../mobile-tasks-provider-detail-types'
-import { LINEAR_ISSUE_LIST_MAX_TEAM_IDS } from '../../../../src/shared/linear/issue-attribute-filter'
-import type { JiraIssueFilter } from '../../../../src/shared/jira/jira-types'
-import type { GitLabFilter, GitLabView, LinearFilter } from '../mobile-tasks-view-state-types'
+import type { GitLabFilter, GitLabView } from '../mobile-tasks-view-state-types'
 import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 import { buildPartialRepositoryNotice } from '../repositories/mobile-tasks-repository-presentation'
 import {
   createGitLabTask,
   createGitLabTodoTask,
-  createJiraTask,
-  createLinearTask,
   mapWithConcurrency,
   taskTime
 } from '../item-detail/mobile-tasks-item-mapping'
-import { sortLinearIssues } from '../item-detail/mobile-tasks-reviewer-linear'
 import type { TaskListSnapshot } from '../screen-state/task-queries'
 import { initialGitHubStreamPagination } from './task-stream-pagination'
 import {
@@ -34,59 +23,14 @@ import {
 
 export type TaskListReadInput = Pick<
   ProviderLoadActionsModel,
-  | 'appliedQuery'
-  | 'fetchGitHubItemsPage'
-  | 'jiraConnection'
-  | 'linearOrderBy'
-  | 'linearTeams'
-  | 'provider'
-  | 'selectedLinearTeamIds'
-  | 'selectedLinearWorkspaceId'
+  'appliedQuery' | 'fetchGitHubItemsPage' | 'provider'
 > & {
   client: RpcClient
   gitlabFilter?: GitLabFilter
   gitlabView?: GitLabView
-  jiraFilter?: JiraIssueFilter
-  linearFilter: LinearFilter | 'open'
   // GitHub and GitLab only: the hosted repos the filter covers, already resolved.
   repos: RepoSummary[]
   wakeWslDistro?: TasksWslWake
-}
-
-/** Undefined without a narrowing the host can apply; the phone still drops other teams' rows. */
-function linearTeamIdsForHost(input: TaskListReadInput): string[] | undefined {
-  const { linearTeams, selectedLinearTeamIds: selected } = input
-  if (selected.size === 0 || selected.size > LINEAR_ISSUE_LIST_MAX_TEAM_IDS) {
-    return undefined
-  }
-  const allTeams = linearTeams.length > 0 && linearTeams.every((team) => selected.has(team.id))
-  return allTeams ? undefined : [...selected]
-}
-
-async function readLinearIssueList(input: TaskListReadInput, signal: AbortSignal) {
-  const { client, linearFilter, selectedLinearWorkspaceId } = input
-  const params = {
-    filter: linearFilter,
-    limit: LINEAR_LIMIT,
-    workspaceId: selectedLinearWorkspaceId ?? undefined
-  }
-  const teamIds = linearTeamIdsForHost(input)
-  const reply = await linearAssignedIssueListRead.request(client, {
-    ...params,
-    ...(teamIds ? { teamIds } : {})
-  })
-  const isOpen = linearFilter === 'open'
-  if ((isOpen || teamIds) && !reply.ok && reply.error.code === 'invalid_argument') {
-    // Older hosts reject the open preset and team ids before querying Linear.
-    signal.throwIfAborted()
-    return linearAssignedIssueListRead.interpret(
-      await linearAssignedIssueListRead.request(client, {
-        ...params,
-        filter: isOpen ? 'all' : linearFilter
-      })
-    )
-  }
-  return linearAssignedIssueListRead.interpret(reply)
 }
 
 /** One list read for the current filter. Stops before the next repo once `signal` aborts (a newer read replaced it). */
@@ -96,58 +40,6 @@ export async function readTaskListRows(
 ): Promise<TaskListSnapshot> {
   const { appliedQuery, client, provider, repos } = input
   const live = () => !signal.aborted
-  if (provider === 'jira') {
-    const { issues, jqlRejection } = await fetchJiraTaskIssues(client, {
-      query: appliedQuery,
-      filter: input.jiraFilter ?? 'assigned',
-      siteId: input.jiraConnection.selection
-    })
-    const reason = jqlRejection?.reason ? [jqlRejection.reason] : []
-    if (jqlRejection && issues.length === 0) {
-      // Why: nothing matched as text either, so Jira's JQL error is the answer, not an empty list.
-      throw new Error(
-        joinSentences([
-          translate(
-            'auto.components.taskPageJiraLoadState.jqlFailed',
-            "Jira couldn't run this JQL query. Check the syntax and try again."
-          ),
-          ...reason
-        ])
-      )
-    }
-    return {
-      items: issues.map(createJiraTask),
-      notice: jqlRejection
-        ? joinSentences([
-            translate(
-              'auto.components.TaskPage.jiraTextMatchesNotice',
-              "Showing text matches. Jira couldn't run this search as JQL."
-            ),
-            ...reason
-          ])
-        : ''
-    }
-  }
-  if (provider === 'linear') {
-    const normalizedQuery = appliedQuery.trim()
-    const workspaceId = input.selectedLinearWorkspaceId ?? undefined
-    const teamIds = linearTeamIdsForHost(input)
-    const filter = input.linearFilter
-    const issues = normalizedQuery
-      ? linearIssueSearchRead.interpret(
-          await linearIssueSearchRead.request(client, {
-            query: normalizedQuery,
-            limit: LINEAR_LIMIT,
-            ...(filter === 'open' || filter === 'completed' ? { filter } : {}),
-            ...(teamIds ? { teamIds } : {}),
-            workspaceId
-          })
-        )
-      : await readLinearIssueList(input, signal)
-    const teams = input.selectedLinearTeamIds
-    const filtered = teams.size > 0 ? issues.filter((issue) => teams.has(issue.team.id)) : issues
-    return { items: sortLinearIssues(filtered, input.linearOrderBy).map(createLinearTask) }
-  }
   if (provider === 'github') {
     const page = await input.fetchGitHubItemsPage(
       client,

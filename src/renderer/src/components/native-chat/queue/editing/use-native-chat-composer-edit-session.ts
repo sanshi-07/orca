@@ -1,6 +1,5 @@
 import { readNativeChatComposerDraft } from '@/store/native-chat/drafts/native-chat-composer-draft-store'
 import type { NativeChatSendClassification } from '../../../../../../shared/native-chat/input/commands/native-chat-slash-commands'
-import { captureNativeChatEditDraftDestination } from '@/store/native-chat/drafts/native-chat-composer-draft-memory'
 import { useNativeChatPickerCommandDispatch } from '../../composer/pickers/use-native-chat-picker-command-dispatch'
 import {
   useCallback,
@@ -15,11 +14,6 @@ import type { AgentType } from '../../../../../../shared/agent-status/contracts/
 import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
 import { prepareQueuedMessageEditText } from '../../../../../../shared/native-chat/input/queued-messages/queued-message-edit-command'
 import { translate } from '@/i18n/i18n'
-import { registerDictationComposerTarget } from '../../../dictation/dictation-insertion-target'
-import { useSendAfterDictation } from '../../../dictation/use-dictation-queued-send'
-import { insertNativeChatComposerDraftText } from '@/store/native-chat/drafts/native-chat-composer-draft-insertion'
-import { structuredAgentSessionDraftScopeKey } from '@/store/native-chat/drafts/native-chat-draft-scope'
-import { sendUnshownChatDraft } from '../../composer/submit/send-unshown-chat-draft'
 import { registerNativeChatComposerDestination } from '@/store/native-chat/mounted-composers/native-chat-composer-destination'
 import {
   textAfterPickedCommand,
@@ -96,32 +90,6 @@ export function useNativeChatComposerEditSession({
     return undefined
   }, [isEditing, root, handle, draftScopeKey])
 
-  useLayoutEffect(() => {
-    const element = root.current
-    if (!element) {
-      return
-    }
-    const destination = captureNativeChatEditDraftDestination(draftScopeKey)
-    return registerDictationComposerTarget(
-      element,
-      (text, movedScopeKey) => {
-        if (destination?.active === false) {
-          return false
-        }
-        const focused = element.ownerDocument.activeElement
-        const scope = destination?.scopeKey ?? movedScopeKey ?? draftScopeKey
-        insertNativeChatComposerDraftText(scope, text, {
-          // The mounted editor takes focus; don't pull it from a field the user moved to mid-dictation.
-          draftOnly:
-            !!focused && focused !== element.ownerDocument.body && !element.contains(focused),
-          dictated: true
-        })
-        return true
-      },
-      draftScopeKey
-    )
-  }, [draftScopeKey, root])
-
   const refuseEditCommand = useCallback(
     (text: string): boolean => {
       if (!editSession || acceptsText(text)) {
@@ -137,15 +105,7 @@ export function useNativeChatComposerEditSession({
     },
     [editSession, setNotice, acceptsText]
   )
-  const sendUnshown = async (intent?: NativeChatComposerSendIntent): Promise<boolean> =>
-    structuredTransport !== undefined &&
-    structuredTransport.sendBlockedReason === undefined &&
-    draftScopeKey === structuredAgentSessionDraftScopeKey(structuredTransport.sessionId) &&
-    !disabled &&
-    !submission.goalActive &&
-    !intent?.alternate &&
-    sendUnshownChatDraft(agent, structuredTransport)
-  const sendOrQueue = useSendAfterDictation(root, submission.send, draftScopeKey, sendUnshown)
+  const sendOrQueue = submission.send
   const send = useCallback(
     (intent?: NativeChatComposerSendIntent) => {
       if (!editSession) {

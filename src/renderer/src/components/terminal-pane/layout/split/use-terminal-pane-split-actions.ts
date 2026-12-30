@@ -8,7 +8,6 @@ import {
   type RequestActiveTerminalPaneSplitDetail
 } from '@/constants/terminal'
 import { splitTerminalPaneWithInheritedCwd } from './terminal-pane-split-with-inherited-cwd'
-import { useAppStore } from '@/store/index'
 
 type UseTerminalPaneSplitActionsDeps = {
   managerRef: React.RefObject<PaneManager | null>
@@ -103,7 +102,5 @@ export function useTerminalPaneSplitActions({
 }
 
 function getRequestedSplitTelemetrySource(): 'contextual_tour' | 'context_menu' {
-  return useAppStore.getState().activeContextualTourId === 'workspace-agent-sessions'
-    ? 'contextual_tour'
-    : 'context_menu'
+  return 'context_menu'
 }

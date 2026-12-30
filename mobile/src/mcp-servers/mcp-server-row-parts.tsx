@@ -1,9 +1,8 @@
 // Small pieces every MCP server screen draws: a server's mark, the tray's status dot, and a
 // label-over-value row for a command, its arguments and its secrets.
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { Globe, Lock, SquareTerminal } from 'lucide-react-native'
 import type { BotToolDetails } from '../../../src/shared/bot-tools'
-import { composioLogoUrl } from '../../../src/shared/composio/composio-apps'
 import { MobileConnectorLogo } from '../bots/connectors/MobileConnectorSourceIcon'
 import { LIST_ROW_PADDING } from '../components/list/ListGroup'
 import type { Translate } from '../i18n/mobile-i18n'
@@ -31,12 +30,11 @@ export function McpServerMark({
 }
 
 export function McpAppLogo({ slug }: { slug: string }) {
-  const styles = useThemedStyles(stylesSheet)
-  // Orca's own marks follow the theme; Composio's GitHub logo is black on the dark page.
-  if (slug === 'github' || slug === 'linear') {
-    return <MobileConnectorLogo source={slug} size={LOGO} />
+  const colors = useMobileColors()
+  if (slug === 'github') {
+    return <MobileConnectorLogo source="github" size={LOGO} />
   }
-  return <Image source={{ uri: composioLogoUrl(slug) }} style={styles.logo} />
+  return <Globe size={LOGO} color={colors.textSecondary} />
 }
 
 /** The tray's 7 pt status dot before a line: amber needs the user, red is a failure. */

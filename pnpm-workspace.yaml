@@ -64,14 +64,6 @@ addMissingPeerTypes: true
 # Published declarations import undeclared deps; hoisting hid missing types/jest-dom augmentation,
 # but the global virtual store requires explicit package dependencies.
 packageExtensions:
-  '@testing-library/jest-dom':
-    dependencies:
-      '@types/aria-query': ^5.0.1
-    peerDependencies:
-      vitest: '*'
-    peerDependenciesMeta:
-      vitest:
-        optional: true
   '@tiptap/extension-list':
     dependencies:
       prosemirror-model: ^1.0.0
@@ -79,18 +71,6 @@ packageExtensions:
   electron-vite:
     peerDependencies:
       electron: '*'
-  electron-updater:
-    peerDependencies:
-      electron: '*'
-    peerDependenciesMeta:
-      electron:
-        optional: true
-  playwright-core:
-    peerDependencies:
-      electron: '*'
-    peerDependenciesMeta:
-      electron:
-        optional: true
   remark-parse:
     dependencies:
       vfile: ^6.0.0
@@ -129,12 +109,10 @@ patchedDependencies:
   lint-staged@16.4.0: config/patches/lint-staged@16.4.0.patch
   '@vscode/windows-process-tree@0.8.0': config/patches/@vscode__windows-process-tree@0.8.0.patch
   monaco-editor@0.55.1: config/patches/monaco-editor@0.55.1.patch
-  vitest@5.1.2: config/patches/vitest@5.1.2.patch
   pdfjs-dist@6.3.289: config/patches/pdfjs-dist@6.3.289.patch
   '@radix-ui/react-menu@2.1.24': config/patches/@radix-ui__react-menu@2.1.24.patch
   serve-sim@0.1.50: config/patches/serve-sim@0.1.50.patch
   ssh2@1.17.0: config/patches/ssh2@1.17.0.patch
-  electron-updater@6.8.12: config/patches/electron-updater@6.8.12.patch
   marked@17.0.6: config/patches/marked@17.0.6.patch
   micromark@4.0.2: config/patches/micromark@4.0.2.patch
   micromark-core-commonmark@2.0.4: config/patches/micromark-core-commonmark@2.0.4.patch

@@ -29,7 +29,6 @@ export type SettingsNavigationBuildOptions = {
   isDev: boolean
   /** Opt-in-only experiments stay searchable only while the user has them on. */
   optInOnlyExperiments: OptInOnlyExperimentVisibility
-  isLinearConnected: boolean
   /** Signed-in desktop with the server's `account.selfDelete` capability flag. */
   accountSelfDeleteAvailable?: boolean
   /** This computer or the default host serves `mcpServers.*`. */
@@ -40,6 +39,8 @@ export type SettingsNavigationBuildOptions = {
   promptCacheTimerEnabled?: boolean
   /** Desktop client viewing local accounts, where ZCode CLI setup is rendered. */
   showZcodeCliSetup?: boolean
+  /** False on a WSL host, whose Accounts page has no automatic switching row. */
+  showAutomaticAccountSwitching?: boolean
   /** Desktop client viewing local notifications, where NotificationsPane replaces ServerNotificationsPane. */
   showLocalNotifications?: boolean
   showLocalBrowserSettings?: boolean

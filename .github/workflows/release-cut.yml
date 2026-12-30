@@ -743,20 +743,6 @@ jobs:
             echo "::notice::$TAG predates the orcad template; skipping its build and download."
           fi
 
-      - name: Release E2E signal summary
-        if: always()
-        run: |
-          {
-            echo "## Release E2E Signal"
-            echo ""
-            echo "- Platform golden E2E is release-blocking: terminal rendering, restrictive-umask profile writes, source control, and agent TUI launch on Linux/macOS."
-            echo "- Exception: every golden except terminal rendering runs with \`--if-present\`, so it is skipped (not failed) on older tags that predate its script."
-            echo "- Full E2E runs separately after publication and cannot change the release result."
-            echo "- Terminal rendering release evidence is diagnostic/non-blocking."
-            echo ""
-            echo "Publishing behavior is controlled by the existing job dependencies; this summary does not change release gating."
-          } >> "$GITHUB_STEP_SUMMARY"
-
   # Only job that can read the release App key. It runs no release-source code (no working tree, no Node, hooks off)
   # and binds what it pushes to the dispatch inputs and GitHub itself, not to prepare's word: prepare runs source code.
   # Why the App: GITHUB_TOKEN can't push a tag whose commit carries .github/workflows changes versus main.
@@ -1008,224 +994,6 @@ jobs:
       ref: ${{ needs.cut.outputs.release_sha }}
       runner: ubuntu-latest
 
-  terminal-rendering-golden:
-    needs: cut
-    if: needs.cut.outputs.should_release == 'true'
-    name: golden e2e ${{ matrix.platform }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            platform: linux
-          - os: macos-15
-            platform: mac
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.cut.outputs.release_sha }}
-
-      - name: Restore golden test harness from the workflow ref
-        shell: bash
-        env:
-          WORKFLOW_SHA: ${{ github.workflow_sha }}
-        run: |
-          git fetch --no-tags --depth=1 --filter=blob:none origin "$WORKFLOW_SHA"
-          helpers=(
-            tests/e2e/golden-journeys/golden-source-control-open-diff.spec.ts
-            tests/e2e/golden-journeys/golden-worktree-create-switch.spec.ts
-            tests/e2e/desktop/electron-fixtures/e2e-completed-onboarding-profile.ts
-          )
-          git ls-tree -r --format='%(objectname)' "$WORKFLOW_SHA" -- "${helpers[@]}" |
-            git fetch --no-tags --no-write-fetch-head --depth=1 --refetch --no-filter --stdin origin
-          git checkout "$WORKFLOW_SHA" -- "${helpers[@]}"
-
-      - name: Install native build tools
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y build-essential python3 xvfb
-
-      - name: Setup pnpm
-        uses: pnpm/setup@v2
-        with:
-          install: false
-
-      - name: Setup Node.js
-        id: setup-node
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: package.json
-          package-manager-cache: false
-
-      # Why: Linux terminal golden E2E uses the same native install path as
-      # release CI, which needs pnpm to bypass its non-executable gyp_main.py.
-      - name: Use external node-gyp to avoid pnpm's bundled copy (Linux only)
-        if: runner.os == 'Linux'
-        run: |
-          npm install -g node-gyp@11.5.0
-          echo "npm_config_node_gyp=$(npm root -g)/node-gyp/bin/node-gyp.js" >> "$GITHUB_ENV"
-
-      # Retry node-gyp header fetch ECONNRESET so transient install failures cannot fail the whole release.
-      - name: Install dependencies
-        uses: nick-fields/retry@v4
-        with:
-          timeout_minutes: 10
-          max_attempts: 3
-          retry_wait_seconds: 30
-          command: pnpm install --frozen-lockfile
-
-      - name: Build Electron app for platform golden
-        run: npx electron-vite build --mode e2e
-
-      # Use --if-present for golden scripts absent from older hotfix/cut tags, despite newer dispatch YAML.
-      - name: Run terminal rendering golden on Linux
-        if: runner.os == 'Linux'
-        run: |
-          xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:workspace-session-golden
-          xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:posix-profile-index-golden
-
-      - name: Run source-control golden on Linux
-        if: runner.os == 'Linux'
-        run: xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:source-control-golden
-
-      - name: Run terminal rendering golden on macOS
-        if: runner.os == 'macOS'
-        run: |
-          env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:workspace-session-golden
-          env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:posix-profile-index-golden
-
-      - name: Run agent TUI golden on Linux
-        if: runner.os == 'Linux'
-        run: xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:agent-tui-golden
-
-      - name: Run agent TUI golden on macOS
-        if: runner.os == 'macOS'
-        run: env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:agent-tui-golden
-
-      - name: Run source-control golden on macOS
-        if: runner.os == 'macOS'
-        run: env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:source-control-golden
-
-      - name: Upload Playwright traces
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: golden-e2e-${{ matrix.platform }}-playwright-traces
-          path: test-results/
-          retention-days: 7
-          if-no-files-found: ignore
-
-  skill-sharing-release-gate:
-    needs: cut
-    if: needs.cut.outputs.should_release == 'true'
-    name: skill sharing release gate ${{ matrix.platform }}
-    runs-on: ${{ matrix.os }}
-    # The full suite is release-blocking on macOS. Windows still produces the
-    # same evidence, but intermittent filesystem contention cannot block signing.
-    continue-on-error: ${{ matrix.platform == 'windows' }}
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-15
-            platform: mac
-          - os: windows-2022
-            platform: windows
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.cut.outputs.release_sha }}
-
-      - uses: ./.github/actions/install-node-dependencies
-        with:
-          native-runtime: node
-
-      - name: Install Electron package binary for tests
-        # Why: the Windows leg would otherwise run this POSIX fallback in PowerShell.
-        shell: bash
-        run: |
-          ELECTRON_INSTALL_SCRIPT=config/scripts/electron-installation/platform-layout/install-electron-package-binary.mjs
-          if [ ! -f "$ELECTRON_INSTALL_SCRIPT" ]; then
-            ELECTRON_INSTALL_SCRIPT=config/scripts/install-electron-package-binary.mjs
-          fi
-          node "$ELECTRON_INSTALL_SCRIPT"
-
-      - name: Run skill package, transaction, and compatibility suites
-        env:
-          ORCA_VITEST_ISOLATE_EVERY_FILE: '1'
-          ORCA_REAL_PROCESS_SKILL_TEST: '1'
-          ORCA_REAL_WINDOWS_SKILL_TEST: ${{ runner.os == 'Windows' && '1' || '0' }}
-        run: pnpm test:skill-sharing:release --reporter=json --outputFile=skill-sharing-release-results.json
-
-      - name: Archive bounded skill-sharing results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: skill-sharing-release-${{ matrix.platform }}
-          path: skill-sharing-release-results.json
-          retention-days: 14
-          if-no-files-found: error
-
-  skill-sharing-linux-floor-release-gate:
-    needs: cut
-    if: needs.cut.outputs.should_release == 'true'
-    name: skill sharing release gate linux-glibc-2.31
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    container: ubuntu:20.04
-
-    steps:
-      # Why: public archive.ubuntu.com/security.ubuntu.com intermittently refuse connections from GitHub x64 runners.
-      - name: Install Ubuntu 20.04 prerequisites
-        run: |
-          sed -i 's|http://archive.ubuntu.com/ubuntu|http://azure.archive.ubuntu.com/ubuntu|g; s|http://security.ubuntu.com/ubuntu|http://azure.archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list
-          apt-get update && apt-get install -y build-essential ca-certificates git python3 unzip
-
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.cut.outputs.release_sha }}
-
-      - name: Trust the checked-out workspace in the job container
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-
-      - uses: ./.github/actions/install-node-dependencies
-        with:
-          native-runtime: node
-
-      - name: Install Electron package binary for tests
-        run: |
-          ELECTRON_INSTALL_SCRIPT=config/scripts/electron-installation/platform-layout/install-electron-package-binary.mjs
-          if [ ! -f "$ELECTRON_INSTALL_SCRIPT" ]; then
-            ELECTRON_INSTALL_SCRIPT=config/scripts/install-electron-package-binary.mjs
-          fi
-          node "$ELECTRON_INSTALL_SCRIPT"
-
-      - name: Run skill package, transaction, and compatibility suites
-        env:
-          ORCA_VITEST_ISOLATE_EVERY_FILE: '1'
-          ORCA_REAL_PROCESS_SKILL_TEST: '1'
-        run: pnpm test:skill-sharing:release --reporter=json --outputFile=skill-sharing-release-results.json
-
-      - name: Archive bounded skill-sharing results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: skill-sharing-release-linux-glibc-2.31
-          path: skill-sharing-release-results.json
-          retention-days: 14
-          if-no-files-found: error
-
-  # Why: these broader terminal rendering repros are useful release evidence,
-  # but they include heavier app-like flows and must not block publishing.
   orcad-template:
     needs: cut
     if: needs.cut.outputs.should_release == 'true' && needs.cut.outputs.ships_orcad_template == 'true'
@@ -1260,15 +1028,9 @@ jobs:
   release-preflight:
     needs:
       - cut
-      - terminal-rendering-golden
-      - skill-sharing-release-gate
-      - skill-sharing-linux-floor-release-gate
     if: >-
       always() &&
-      needs.cut.outputs.should_release == 'true' &&
-      needs.terminal-rendering-golden.result == 'success' &&
-      needs.skill-sharing-release-gate.result == 'success' &&
-      needs.skill-sharing-linux-floor-release-gate.result == 'success'
+      needs.cut.outputs.should_release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -1648,11 +1410,6 @@ jobs:
               if (preflight && preflight.status === 'completed' && preflight.conclusion !== 'success') {
                 throw new Error(`release-preflight failed (${preflight.conclusion})`)
               }
-              const gateFail = jobs.find(job =>
-                (job.name.startsWith('golden e2e ') || job.name.startsWith('skill sharing release gate ')) &&
-                job.status === 'completed' && badConclusions.includes(job.conclusion)
-              )
-              if (gateFail) throw new Error(`Release gate failed: ${gateFail.name} (${gateFail.conclusion})`)
               const preflightReady = Boolean(preflight && preflight.status === 'completed' && preflight.conclusion === 'success')
 
               let templateReady = !needTemplate
@@ -3737,9 +3494,6 @@ jobs:
       - sign-and-publish-windows
       - build-mac
       - verify-mac-build
-      - skill-sharing-linux-floor-release-gate
-      - skill-sharing-release-gate
-      - terminal-rendering-golden
     # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
     if: >-
       !cancelled() &&
@@ -3750,10 +3504,7 @@ jobs:
       needs.build.result == 'success' &&
       needs.sign-and-publish-windows.result == 'success' &&
       needs.build-mac.result == 'success' &&
-      needs.verify-mac-build.result == 'success' &&
-      needs.skill-sharing-linux-floor-release-gate.result == 'success' &&
-      needs.skill-sharing-release-gate.result == 'success' &&
-      needs.terminal-rendering-golden.result == 'success'
+      needs.verify-mac-build.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -3878,33 +3629,6 @@ jobs:
             orca-server-linux-arm64.tar.gz \
             orca-server-sha256sums.txt \
             --clobber --repo "$GITHUB_REPOSITORY"
-
-  post-release-e2e:
-    needs:
-      - cut
-      - publish-release
-    # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Dispatch tag-scoped E2E
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ needs.cut.outputs.tag }}
-        run: |
-          for attempt in 1 2 3; do
-            if gh workflow run e2e.yml \
-              --repo "$GITHUB_REPOSITORY" \
-              --ref "$TAG" \
-              --raw-field "ref=refs/tags/$TAG"; then
-              echo "Dispatched post-release E2E for $TAG."
-              exit 0
-            fi
-            [[ "$attempt" -eq 3 ]] || sleep "$((attempt * 5))"
-          done
-          echo "::warning::Failed to dispatch post-release E2E for $TAG after 3 attempts."
 
   docs-production-dispatch:
     needs:

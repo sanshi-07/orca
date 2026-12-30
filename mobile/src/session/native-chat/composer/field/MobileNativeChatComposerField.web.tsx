@@ -1,7 +1,7 @@
 import { Editor } from '@tiptap/core'
 import { NodeSelection, TextSelection } from '@tiptap/pm/state'
 import type { EditorView } from '@tiptap/pm/view'
-import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
 import { TextInput, useWindowDimensions, type TextInputInstance } from 'react-native'
 import { groupMentionSeparators } from '../../../../../../src/shared/native-chat/input/composer/dom/group-mention-separators'
@@ -17,7 +17,7 @@ import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import { mobileNativeChatPasteText } from '../attachments/mobile-native-chat-composer-paste'
 import { useMobileNativeChatComposerAllocation } from './MobileNativeChatComposerAllocation'
 import { MobilePromptPillPortals } from './MobileBotMentionPill.web'
-import { DictationCopy, FIELD_TEXT_STYLE } from './MobileNativeChatComposerDictationCopy.web'
+import * as S from '../../../../components/composer-input/composer-input-styles'
 import { createPromptComposition, flushDomObserver } from './mobile-prompt-composition.web'
 import * as promptDoc from './mobile-bot-prompt-document.web'
 import type { MobileNativeChatComposerFieldProps } from './mobile-native-chat-composer-field-skill'
@@ -26,6 +26,19 @@ import {
   PromptSuggestionSwipeOverflow,
   promptSuggestionSwipeStyle
 } from './PromptSuggestionSwipeOverflow'
+
+const FIELD_TEXT_STYLE: CSSProperties = {
+  boxSizing: 'border-box',
+  width: '100%',
+  margin: 0,
+  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  fontSize: S.COMPOSER_TEXT_SIZE,
+  lineHeight: `${S.COMPOSER_LINE_HEIGHT}px`,
+  padding: `${S.MESSAGE_PADDING_VERTICAL}px ${S.MESSAGE_PADDING_HORIZONTAL}px`,
+  whiteSpace: 'pre-wrap',
+  overflowWrap: 'break-word',
+  gridArea: '1 / 1'
+}
 
 const MAX_HEIGHT_SHARE = 0.35
 const DELETE_KEYS: Record<string, 'Backspace' | 'Delete'> = {
@@ -53,7 +66,7 @@ function clearUnfocusedCaret(field: HTMLElement): void {
 }
 
 export function MobileNativeChatComposerField(props: MobileNativeChatComposerFieldProps) {
-  const { value, skillToken, dictationPreview, placeholder, ref, mentionBots, draftScopeKey } =
+  const { value, skillToken, placeholder, ref, mentionBots, draftScopeKey } =
     props
   const { selection, editable, minHeight, maxHeight, placeholderTextColor, imageCount = 0 } = props
   const colors = useMobileColors()
@@ -346,7 +359,6 @@ export function MobileNativeChatComposerField(props: MobileNativeChatComposerFie
       outline: 'none',
       color: colors.textPrimary,
       caretColor: colors.textPrimary,
-      opacity: dictationPreview ? '0' : '',
       touchAction: props.onAcceptSuggestion !== undefined ? 'pan-y' : ''
     })
     field.style.setProperty('--mobile-skill-token', colors.skillToken)
@@ -381,7 +393,7 @@ export function MobileNativeChatComposerField(props: MobileNativeChatComposerFie
       }}
     >
       <div ref={mountRef} style={{ gridArea: '1 / 1', minWidth: 0 }} />
-      {placeholder && !dictationPreview ? (
+      {placeholder ? (
         <div
           aria-hidden
           style={{
@@ -396,15 +408,6 @@ export function MobileNativeChatComposerField(props: MobileNativeChatComposerFie
           {placeholder}
         </div>
       ) : null}
-      {dictationPreview && (
-        <DictationCopy
-          preview={dictationPreview}
-          skillToken={skillToken}
-          bots={mentionBots}
-          imageCount={imageCount}
-          maxHeight={resolvedMaxHeight}
-        />
-      )}
       <MobilePromptPillPortals pills={pills} bots={mentionBots} colors={colors} />
       {offersSuggestion && <PromptSuggestionSwipeOverflow />}
     </div>

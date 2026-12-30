@@ -14,10 +14,6 @@
       "reason": "The page has no websocket transport and no pairing keychain. This is the single transport substitution point: it serves the BridgeRpcClient the entry built, for every hostId, because the bridge protocol names no host. The entry mounts nothing until init lands, so this provider never holds a client that cannot answer."
     },
     {
-      "file": "packages/expo-two-way-audio/src/ExpoTwoWayAudioModule.web.ts",
-      "reason": "Vendored with the module, not added for Route A. Nothing on the page reaches it any more: dictation's capture went behind src/platform/audio-capture/dictation-capture.web.ts, which asks the shell for the microphone, so the only importer of @orca/expo-two-way-audio is the native half of that seam. The file stays because it ships with the vendored module, and it answers denied microphone permission, which is what a browser outside the shell can honestly say."
-    },
-    {
       "file": "src/navigation/use-back-claim.web.ts",
       "reason": "There is no hardware Back key inside a WebView: react-native-web answers BackHandler.addEventListener with a console warning and an inert subscription, so every sheet that claimed the key on the page armed nothing and one press left the whole session route. The native file registers the key; this one claims it from the shell over the bridge, and the shell hands one press back for the newest claim to spend."
     },
@@ -63,7 +59,7 @@
     },
     {
       "file": "src/platform/text-input/text-input-content-height.web.ts",
-      "reason": "react-native-web renders a multiline TextInput as a <textarea> that keeps the browser's default two rows whatever it holds, where a native multiline input grows between its min and max heights by itself. The web file measures the text in a hidden copy of the textarea and returns that height, so the chat composer grows with its draft, placeholder, and dictation preview; the native file returns nothing to measure. Resizing the live field to measure it was rejected: WebKit clamps the scroll position of the list around it, so the queue jumped while typing."
+      "reason": "react-native-web renders a multiline TextInput as a <textarea> that keeps the browser's default two rows whatever it holds, where a native multiline input grows between its min and max heights by itself. The web file measures the text in a hidden copy of the textarea and returns that height, so the chat composer grows with its draft, and placeholder; the native file returns nothing to measure. Resizing the live field to measure it was rejected: WebKit clamps the scroll position of the list around it, so the queue jumped while typing."
     },
     {
       "file": "src/platform/haptics/haptics.web.ts",
@@ -143,23 +139,11 @@
     },
     {
       "file": "src/session/native-chat/composer/field/MobileNativeChatComposerField.web.tsx",
-      "reason": "A picked skill leads the draft highlighted, and a picked bot is an inline pill with its picture and name. Natively those are styled spans or @Name text in the TextInput, but react-native-web renders TextInput as a textarea, which can neither style part of its text nor hold an inline image. This one is a small editor over the same raw draft: the parent still owns the text and caret, each bot token is drawn as a pill, the leading skill as a highlight, and dictation as a copy over the field. It grows with its text and caps itself at seven lines or the space above the keyboard."
+      "reason": "A picked skill leads the draft highlighted, and a picked bot is an inline pill with its picture and name. Natively those are styled spans or @Name text in the TextInput, but react-native-web renders TextInput as a textarea, which can neither style part of its text nor hold an inline image. This one is a small editor over the same raw draft: the parent still owns the text and caret, each bot token is drawn as a pill, the leading skill as a highlight. It grows with its text and caps itself at seven lines or the space above the keyboard."
     },
     {
       "file": "src/terminal/webview/TerminalWebView.web.tsx",
       "reason": "react-native-webview has no web build that renders anything: on the page it paints the line \"React Native WebView does not support this platform\" where the terminal was, which is a red line and no terminal rather than a crash. This file mounts the same document the WebView loads — xterm imported from @xterm/xterm with the unicode11 and webgl addons, and the document's own modules imported in the order the generator emits them — behind the identical TerminalWebViewProps and TerminalWebViewHandle, so nothing above the contract can tell the two apart."
-    },
-    {
-      "file": "src/platform/audio-capture/dictation-capture.web.ts",
-      "reason": "Dictation's capture seam. The native file holds the microphone through @orca/expo-two-way-audio, which a browser does not have; this one asks the shell for it over native.audio.start|read|stop, draining the shell's ring on a timer and raising each reply as the events the engine emits directly, and taking the utterance's tail off the stop's own reply. The screen an open microphone holds awake is not in this seam at all: the device module that opens the mic takes it and gives it back on both hosts. The flow above the seam is one file on both hosts."
-    },
-    {
-      "file": "src/platform/speech/on-device-speech.web.ts",
-      "reason": "Dictation's on-device recognizer. Native screens never dictate on the phone, so the native file answers null; the session page asks the shell over native.speech.act, whose recognizer hears the microphone the shell already captures, and answers null on shells that do not grant the verb so dictation goes to the computer as before."
-    },
-    {
-      "file": "src/platform/speech/on-device-speech-locale.web.ts",
-      "reason": "The language the phone's recognizer is asked about. The native file reads the device's language list through expo-localization, which the page does not load; the WebView's navigator.languages is that same list, so the shell's Voice settings and the session page ask about one locale."
     },
     {
       "file": "src/platform/document-viewing/document-opener.web.ts",
@@ -255,7 +239,7 @@
     },
     {
       "file": "src/platform/view-measurement/page-box.web.ts",
-      "reason": "RNW's measure() is asynchronous and drops its callback for a detached node, so a held mic released over the dictation cancel button would never stop. The page reads the DOM box synchronously; native keeps measure()."
+      "reason": "RNW's measure() is asynchronous and drops its callback for a detached node, so a gesture released over a cancel button would never stop. The page reads the DOM box synchronously; native keeps measure()."
     },
     {
       "file": "src/platform/accessibility/accessibility-announcer.web.ts",

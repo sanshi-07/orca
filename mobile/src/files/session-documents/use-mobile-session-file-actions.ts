@@ -19,7 +19,6 @@ export function useMobileSessionFileActions(
     | 'selection'
     | 'liveInput'
     | 'feedback'
-    | 'dictationControls'
     | 'nativeChat'
     | 'markdownActions'
     | 'tabReconciliation'
@@ -94,7 +93,6 @@ export function useMobileSessionFileActions(
   }
   const guardExit =
     Platform.OS !== 'web' ||
-    scope.dictationControls.dictationLeaveHold.holdsLeave ||
     scope.markdownActions.getDirtyMarkdownDrafts().length > 0
   const returns = canReturnToChat || itemReturn.holdsBack
   useBackClaim(guardExit || returns ? handleBack : null, 'screen-guard')

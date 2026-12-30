@@ -67,10 +67,6 @@ export function handleMockHostMetadataRequest(
       )
       return true
 
-    case 'speech.models.list':
-      respond(success(request.id, { enabled: false, models: [] }))
-      return true
-
     case 'worktree.prefetchCreateBase':
       respond(success(request.id, { ok: true }))
       return true

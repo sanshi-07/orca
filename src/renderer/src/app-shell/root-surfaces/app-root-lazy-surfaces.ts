@@ -12,9 +12,6 @@ export const DeleteOldOrcaChatsDialog = lazy(
 export const StatusBar = lazy(() =>
   import('../../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))
 )
-export const SetupGuideModal = lazy(() => import('../../components/setup-guide/SetupGuideModal'))
-export const FeatureWallModal = lazy(() => import('../../components/feature-wall/FeatureWallModal'))
-export const FeatureTipsModal = lazy(() => import('../../components/feature-tips/FeatureTipsModal'))
 const loadAddRepoDialog = () =>
   import('../../components/sidebar/project-admission/dialog/AddRepoDialog')
 
@@ -55,6 +52,9 @@ export const DiagramViewerModal = lazy(
 export const ProjectAddedDialog = lazy(
   () => import('../../components/sidebar/project-admission/completion/ProjectAddedDialog')
 )
+export const MoveTabToWorkspaceDialog = lazy(
+  () => import('../../components/tab-workspace-move/MoveTabToWorkspaceDialog')
+)
 export const NodeDistMirrorDialog = lazy(
   () => import('../../components/ssh-host-recovery/NodeDistMirrorDialog')
 )
@@ -68,11 +68,6 @@ export const PreservedBranchBatchReviewModal = lazy(
   () =>
     import('../../components/sidebar/workspace-actions/deletion/PreservedBranchBatchReviewModal')
 )
-export const DictationController = lazy(() =>
-  import('../../components/dictation/DictationController').then((module) => ({
-    default: module.DictationController
-  }))
-)
 export const SshPassphraseDialog = lazy(() =>
   import('../../components/ssh-authentication/SshPassphraseDialog').then((module) => ({
     default: module.SshPassphraseDialog
@@ -81,16 +76,6 @@ export const SshPassphraseDialog = lazy(() =>
 export const RemoteServerUpdateDialog = lazy(
   () => import('../../components/settings/runtime-environments/updates/RemoteServerUpdateDialog')
 )
-export const ContextualTourOverlay = lazy(() =>
-  import('../../components/contextual-tours/ContextualTourOverlay').then((module) => ({
-    default: module.ContextualTourOverlay
-  }))
-)
-export const SetupGuideTelemetryObserver = lazy(() =>
-  import('../../components/setup-guide/SetupGuideTelemetryObserver').then((module) => ({
-    default: module.SetupGuideTelemetryObserver
-  }))
-)
 export const FloatingTerminalPanel = lazy(
   withTerminalWebglPrime(() =>
     import('../../components/floating-terminal/FloatingTerminalPanel').then((module) => ({
@@ -98,10 +83,6 @@ export const FloatingTerminalPanel = lazy(
     }))
   )
 )
-// Load the pet asset/overlay only when enabled.
-export const PetSurface = lazy(() => import('../../components/pet/PetSurface'))
-// Avoid fetching onboarding assets for users past first launch.
-export const OnboardingFlow = lazy(() => import('../../components/onboarding/OnboardingFlow'))
 // Headless toast driver over async-loaded restart offers.
 export const NativeChatResumeToasts = lazy(() =>
   import('../../components/native-chat-recovery/toast/NativeChatResumeToastHost').then(

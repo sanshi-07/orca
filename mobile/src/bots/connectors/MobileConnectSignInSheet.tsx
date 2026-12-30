@@ -26,7 +26,7 @@ export function MobileConnectSignInSheet(
   > & {
     /** The sign-in's tab; null while none shows. */
     tab: MobileBrowserTab | null
-    source: 'linear' | 'github' | 'google'
+    source: 'github'
     onCancel: () => void
   }
 ) {

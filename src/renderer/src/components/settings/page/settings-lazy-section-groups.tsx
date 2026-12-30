@@ -28,13 +28,10 @@ const CAPABILITY_SECTIONS = new Set([
   'accounts',
   'orchestration',
   'linear',
-  'computer-use',
-  'voice'
+  'computer-use'
 ])
 
 const SETUP_WORKFLOW_SECTIONS = new Set([
-  'orca-account',
-  'setup-guide',
   'general',
   'integrations',
   'mobile',
@@ -61,8 +58,7 @@ const INTERFACE_SECONDARY_SECTIONS = new Set([
   'chat',
   'input',
   'notifications',
-  'shortcuts',
-  'stats'
+  'shortcuts'
 ])
 
 const REMOTE_SECURITY_SECTIONS = new Set(['servers', 'ssh', 'developer-permissions', 'privacy'])
@@ -76,7 +72,6 @@ const LazyCapabilityGroup = lazyWithPreload(() =>
           {m.renderMcpServersSettingsSection(context, t)}
           {m.renderAccountsSettingsSection(context, t)}
           {m.renderOrchestrationSettingsSection(context, t)}
-          {m.renderLinearSettingsSection(context, t)}
           {m.renderDesktopCapabilitySettingsSections(context, t)}
         </>
       )
@@ -89,8 +84,6 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
     default: function SetupWorkflowSettingsGroup({ context, t }: SectionGroupProps) {
       return (
         <>
-          {m.renderOrcaAccountSettingsSection(context, t)}
-          {m.renderSetupGuideSettingsSection(context, t)}
           {m.renderGeneralSettingsSection(context, t)}
           {m.renderWorkspaceCleanupSettingsSection(context, t)}
           {m.renderIntegrationsSettingsSection(context, t)}
@@ -145,7 +138,6 @@ const LazyInterfaceSecondaryGroup = lazyWithPreload(() =>
           {m.renderInputSettingsSection(context, t)}
           {m.renderNotificationsSettingsSection(context, t)}
           {m.renderShortcutsSettingsSection(context, t)}
-          {m.renderStatsSettingsSection(context, t)}
         </>
       )
     }

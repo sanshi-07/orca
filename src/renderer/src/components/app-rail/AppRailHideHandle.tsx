@@ -1,9 +1,7 @@
 import { appStoreActions } from '@/store/actions'
 import React from 'react'
 import { ChevronLeft, Pin } from 'lucide-react'
-import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import { selectAppRailHideTourStepActive } from './intro/app-rail-intro-tour'
 import { useTranslate } from '@/i18n/use-translate'
 import { trackAppRailAutoHideToggled } from './app-rail-telemetry'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -18,10 +16,7 @@ export function AppRailHideHandle({ autoHide }: { autoHide: boolean }): React.JS
   const label = autoHide ? t('appRail.keepOpen', 'Keep rail open') : t('appRail.hide', 'Hide rail')
   const Icon = autoHide ? Pin : ChevronLeft
   // The intro tour points at this handle, so it shows as if hovered while that step is up.
-  const tourShowing = useAppStoreFields(
-    ['activeContextualTourId', 'activeContextualTourStepIndex'],
-    selectAppRailHideTourStepActive
-  )
+  const tourShowing = false
   return (
     <Tooltip>
       <TooltipTrigger asChild>

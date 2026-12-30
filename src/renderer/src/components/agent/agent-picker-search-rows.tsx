@@ -5,11 +5,10 @@ import { CommandEmpty, CommandItem } from '@/components/ui/command'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { translateClaudeBuiltinModelDescription } from '../../../../shared/agent-session/options/catalog-providers/agent-session-option-catalog-claude-codex'
-import { translateGrokBuiltinModelDescription } from '../../../../shared/agent-session/options/catalog-providers/agent-session-option-catalog-grok'
 import { piModelProviderDetail } from './agent-launch-model-label'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
 import { chatUnavailableLabel, entrySetupLabel } from './launch-menu/agent-menu-row-presentation'
-import { HighlightedText } from '@/components/worktree-jump/rows/worktree-jump-palette-row-content'
+import { HighlightedText } from '@/components/ui/highlighted-text'
 import {
   agentPickerSearchPattern,
   filterAgentPickerEntries,
@@ -268,9 +267,7 @@ function duplicateResultDetails(
         const description =
           setup.entry.agent === 'claude'
             ? translateClaudeBuiltinModelDescription(setup.model.id, rawDescription, t)
-            : setup.entry.agent === 'grok'
-              ? translateGrokBuiltinModelDescription(setup.model.id, rawDescription, t)
-              : rawDescription
+            : rawDescription
         return [setup, description || setup.model.id]
       })
   )

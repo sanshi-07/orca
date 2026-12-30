@@ -133,19 +133,15 @@ export function useMobileBotChatLabel(chat: LeadingChat, title: string): string 
     ? t('bots.chats.personHome', '{{name}}’s Home', { name: chat.homeOf })
     : chat.origin === 'home'
       ? t('bots.chats.home', 'Home Chat')
-      : chat.origin === 'slack'
-        ? t('bots.chats.kindSlack', 'Slack thread')
-        : chat.origin === 'linear'
-          ? t('bots.chats.kindLinear', 'Linear issue')
-          : chat.origin === 'github'
-            ? t('bots.chats.kindGithub', 'GitHub thread')
-            : isConnectorChatOrigin(chat.origin)
-              ? t('bots.chats.kindConnector', '{{source}} chat', {
-                  source: CONNECTOR_SOURCE_NAMES[chat.origin]
-                })
-              : chat.origin === 'automation'
-                ? t('bots.chats.kindAutomation', 'Automation run')
-                : t('bots.chats.kindSide', 'Side chat')
+      : chat.origin === 'github'
+        ? t('bots.chats.kindGithub', 'GitHub thread')
+        : isConnectorChatOrigin(chat.origin)
+          ? t('bots.chats.kindConnector', '{{source}} chat', {
+              source: CONNECTOR_SOURCE_NAMES[chat.origin]
+            })
+          : chat.origin === 'automation'
+            ? t('bots.chats.kindAutomation', 'Automation run')
+            : t('bots.chats.kindSide', 'Side chat')
   const state =
     chat.live === 'replying'
       ? chat.waitsOnBackground

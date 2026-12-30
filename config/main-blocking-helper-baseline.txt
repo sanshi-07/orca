@@ -514,16 +514,11 @@
 1 src/main/grok-accounts/status.ts
 1 src/main/grok/grok-text-task.ts
 16 src/main/grok/hook-service.ts
-1 src/main/hang-watchdog/hang-detection-marker.ts
-1 src/main/hang-watchdog/main-thread-hang-watchdog.ts
-5 src/main/hang-watchdog/previous-hang-detection.ts
-4 src/main/hang-watchdog/renderer-hang-records.ts
 4 src/main/hermes/hermes-acp-launch-spec.ts
 4 src/main/hermes/hermes-default-home.ts
 10 src/main/hermes/hermes-home-filesystem.ts # install-time profile enumeration (startup/hooks toggle/Hermes launch-settings change); writeFileAtomically takes over two writeFileSync calls (sync-fs row 8 -> 7) and runs only when a plugin file changed
 28 src/main/hermes/hook-service.ts # install-time active-profile and Arguments-profile lookup (startup/hooks toggle/Arguments-profile change)
 2 src/main/host/deferred-secret-protection-report.ts
-1 src/main/host/electron-speech-services.ts
 1 src/main/host/secret-protection-report.ts
 10 src/main/index.ts # one-shot Linux AppImage exit hook registered before preflight can exit (moved from crashpad-capture.ts, net -1 across startup/crashpad; #18200)
 2 src/main/ipc/accounts/codex-accounts.ts
@@ -786,7 +781,6 @@
 5 src/main/orcad/host-runtime/orcad-host-adapters.ts
 2 src/main/orcad/host-runtime/orcad-runtime-rpc.ts
 2 src/main/orcad/host-runtime/orcad-session-scanner-idle.ts
-1 src/main/orcad/host-runtime/orcad-speech-services.ts
 2 src/main/orcad/host-runtime/orcad-wsl-host-login-environment.ts
 1 src/main/orcad/instance-lock/orcad-data-root-privacy.ts
 2 src/main/orcad/instance-lock/orcad-instance-lock-hold.ts # journal legacy retirement: <=2 reads of the small (64 KiB-capped) profile lock file per attempt; attempts back off 1m->1h and stop once retired or refused
@@ -1445,8 +1439,6 @@
 2 src/main/runtime/session-construction/agent-session/runtime-agent-session-resumption.ts
 1 src/main/runtime/session-tabs/chat/start-structured-chat-host.ts
 1 src/main/runtime/session-tabs/chat/structured-session-startup.ts
-1 src/main/runtime/speech/runtime-mobile-dictation-controller.ts
-2 src/main/runtime/speech/runtime-mobile-speech-catalog.ts
 1 src/main/runtime/terminal/launch/agent-launch-scope-runtime.ts
 1 src/main/runtime/terminal/launch/agent-teams-launch-plan.ts
 1 src/main/runtime/terminal/launch/claude-agent-team-leads.ts
@@ -1475,13 +1467,6 @@
 1 src/main/skills/cloud/skill-cloud-package-service.ts
 1 src/main/skills/discovery/skill-discovery-sources.ts
 1 src/main/skills/providers/skill-provider-runtime-roots.ts
-1 src/main/speech/dictation-cleanup-service.ts
-2 src/main/speech/speech-vad-model.ts
-4 src/main/speech/stt-gpu-failure-marker.ts
-2 src/main/speech/stt-service.ts
-2 src/main/speech/stt-session-prewarm.ts
-5 src/main/speech/stt-session-start.ts
-2 src/main/speech/stt-worker-paths.ts
 12 src/main/sqlite/row-cache/keyed-json-row-cache.ts
 1 src/main/sqlite/row-cache/legacy-json-source.ts
 8 src/main/sqlite/versioned-cache-database.ts

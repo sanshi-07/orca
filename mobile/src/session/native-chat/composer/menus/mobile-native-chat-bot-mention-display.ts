@@ -14,11 +14,6 @@ import {
   queuedEditOffsetForKeptImages,
   queuedEditTextForKeptImages
 } from '../../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit'
-import {
-  readMobileDictationAnchor,
-  type MobileDictationAnchor,
-  type MobileSelectionEvent
-} from '../../../../dictation/mobile-dictation-text-insertion'
 import { FIELD_SHOWS_TOKENS } from './mobile-native-chat-field-shows-tokens'
 
 type Span = { start: number; end: number; shownStart: number; shownEnd: number }
@@ -182,40 +177,8 @@ export function useBotMentionField(
       setSelected((held) => (held?.start === next.start && held.end === next.end ? held : next))
       setPending(null)
     },
-    resetCursor: () => setSelected(null),
-    /** The field's selection as a place in the draft, for dictation. */
-    anchor: (event: MobileSelectionEvent): MobileDictationAnchor =>
-      draftAnchor(display, value, readMobileDictationAnchor(event, display.text))
+    resetCursor: () => setSelected(null)
   }
-}
-
-// A selection into a token takes the whole token, as typing over it would; another text's selection
-// stays as it is, and dictation then lands at the draft's end.
-function draftAnchor(
-  display: BotMentionDisplay,
-  source: string,
-  anchor: MobileDictationAnchor
-): MobileDictationAnchor {
-  return anchor.text === display.text
-    ? { ...draftSelection(display, anchor), text: source }
-    : anchor
-}
-
-function draftSelection(display: BotMentionDisplay, { start, end }: Selection): Selection {
-  return { start: draftOffset(display, start, start !== end), end: draftOffset(display, end) }
-}
-
-/** Dictation's draft halves as the field shows them. */
-export function shownDictationPreview<Preview extends { before: string; after: string }>(
-  preview: Preview | null
-): Preview | null {
-  return (
-    preview && {
-      ...preview,
-      before: botMentionDisplay(preview.before).text,
-      after: botMentionDisplay(preview.after).text
-    }
-  )
 }
 
 /** The draft after the field's text became `shown`, from the selection it had (draft offsets);

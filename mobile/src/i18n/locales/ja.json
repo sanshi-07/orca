@@ -2049,25 +2049,6 @@
       "name": "キーに表示する名前",
       "labelPlaceholder": "例：ビルド"
     },
-    "dictationSetupSheet": {
-      "description": "ここからモデルをダウンロードまたは選択し、ペアリング済みのコンピュータで音声入力を有効にできます。",
-      "download": "ダウンロード",
-      "hostUpdateFeature": "音声入力を使用するには新しいバージョンが必要です。",
-      "downloadFailed": "ダウンロードに失敗しました",
-      "downloadModel": "{{model}} をダウンロード",
-      "enabled": "音声入力を有効にする",
-      "inUse": "使用中",
-      "loadFailed": "読み込みに失敗しました",
-      "modelExtracting": "{{details}} · 展開中…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推奨",
-      "selectFailed": "モデルを選択できませんでした",
-      "title": "音声入力を設定",
-      "updateFailed": "更新できませんでした",
-      "use": "使用",
-      "useModel": "{{model}} を使用"
-    },
     "diffReviewBody": {
       "binaryDiff": "バイナリ差分",
       "binaryMessage": "モバイルではこのファイルをテキストで表示できません。",
@@ -2238,20 +2219,14 @@
       "blankTerminal": "ブランクターミナル"
     },
     "newWorktreeFormSheet": {
-      "agent": "Agent",
-      "connectTarget": "接続先に接続",
-      "options": "オプション",
       "startFrom": "作成元",
       "loadingProjects": "プロジェクトを読み込み中…",
-      "newWorkspace": "新規ワークスペース",
-      "create": "作成",
-      "connectTargetFirst": "先に接続先へ接続",
       "noProjectsFound": "プロジェクトが見つかりません",
       "note": "メモ",
       "notePlaceholder": "メモを書く",
-      "workspaceName": "ワークスペース名",
       "branchChoiceNeedsNewerOrca": "ブランチを選ぶには新しいバージョンが必要です。",
-      "noProjectsYet": "まだプロジェクトがありません"
+      "noProjectsYet": "まだプロジェクトがありません",
+      "connectTargetFirst": "先に接続先へ接続"
     },
     "newWorktreeModal": {
       "remoteRepository": "リモートリポジトリ",
@@ -2259,17 +2234,11 @@
       "agentDetectionPending": "インストール済みの Agent を確認中…"
     },
     "newWorktreeModalDrawers": {
-      "agent": "Agent",
-      "project": "プロジェクト",
       "runOn": "実行先",
       "addProject": "プロジェクトを追加…"
     },
     "newWorktreeProjectTargetFields": {
-      "project": "プロジェクト",
-      "runOn": "実行先",
-      "selectProject": "プロジェクトを選択",
-      "selectRunTarget": "実行先を選択",
-      "where": "場所"
+      "selectProject": "プロジェクトを選択"
     },
     "prSidebar": {
       "loading": "PR を読み込み中…",
@@ -2346,7 +2315,7 @@
       "branchName": "ブランチ名",
       "derivedFromName": "名前から生成",
       "name": "名前",
-      "workspaceName": "ワークスペース名"
+      "automaticName": "自動"
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "作成元を検索するには、リポジトリを接続してください。",
@@ -2361,8 +2330,6 @@
     },
     "smartWorkspaceSourceField": {
       "openSelectedSource": "選択した作成元を開く",
-      "searchPlaceholder": "名前を入力、または作成元を検索",
-      "optionalLabel": "任意",
       "clearSelectedSource": "選択した作成元をクリア"
     },
     "smartWorkspaceSourceRow": {
@@ -2409,15 +2376,6 @@
       "wslAccountConfirmMessage": "WSL {{distro}} 上の {{identity}} の獲得済みリセット枠を 1 回分使用し、対象の使用量ウィンドウを直ちにリセットします。",
       "wslSelectedAccount": "WSL {{distro}} 上で選択されている管理アカウント",
       "wslSelectedAccountConfirmMessage": "WSL {{distro}} 上で選択されている管理アカウントの獲得済みリセット枠を 1 回分使用し、対象の使用量ウィンドウを直ちにリセットします。"
-    },
-    "voiceModelList": {
-      "deleteModel": "{{label}} を削除",
-      "downloadModel": "{{label}} をダウンロード",
-      "delete": "削除",
-      "modelExtracting": "{{size}} · 展開中…",
-      "modelProgress": "{{size}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推奨"
     },
     "workspaceDetailPlaceholder": {
       "description": "サイドバーからワークスペースを選択すると、そのターミナルがここに開きます。",
@@ -2980,86 +2938,6 @@
       "invalidEndpoint": "無効なエンドポイント"
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "コンピュータまたは別のスマートフォンで、すでに音声入力を使用中です。複数のデバイスから同時に音声入力するには、コンピュータの Orca をアップデートしてください。",
-      "cloudModelNeedsKey": "OpenAI キーが必要",
-      "openAiCompatibleLabel": "OpenAI 互換",
-      "inUseNeedsUpdate": "別のデバイスで、すでに音声入力を使用中です。両方のデバイスで音声入力するには、{{update}}。",
-      "deleteFailed": "モデルの削除に失敗しました。",
-      "desktopUpdateRequired": "モバイルの音声設定を使用するには、ペアリング済みのデスクトップの Orca アプリを更新してください。",
-      "downloadFailed": "ダウンロードの開始に失敗しました。",
-      "loadFailed": "音声モデルの読み込みに失敗しました。",
-      "modelBusy": "別のデバイスが異なる音声モデルで音声入力中です。終わってから、もう一度お試しください。",
-      "repairRequired": "音声入力を使用するには、このスマートフォンをコンピュータと再度ペアリングしてください。",
-      "serverUpdateRequired": "音声入力を使用するには、このサーバーの Orca を更新してください。",
-      "sessionLimit": "このコンピュータで音声入力中のデバイスが多すぎます。いずれかが終わってから、もう一度お試しください。",
-      "sessionLost": "音声入力中にコンピュータとの接続が切れました。再試行してください。",
-      "updateFailed": "音声入力設定の更新に失敗しました。",
-      "connectionTooSlow": "接続が遅すぎるため、音声入力を利用できません。接続が改善してから再試行してください。",
-      "modelInUse": "この音声モデルは現在処理中です。しばらく待ってからもう一度お試しください。",
-      "modelNotDownloadable": "この音声モデルはダウンロードできません。",
-      "modelUnknown": "この音声モデルは利用できなくなりました。",
-      "modelNotDeletable": "この音声モデルは削除できません。",
-      "dictationUnavailable": "現在、音声入力を利用できません。"
-    },
-    "controls": {
-      "start": "音声入力",
-      "starting": "音声入力を開始しています",
-      "stop": "停止して挿入",
-      "finishing": "音声入力を仕上げています",
-      "cancel": "音声入力をキャンセル",
-      "meterOnPhone": "録音中、{{duration}}、このスマートフォンで処理",
-      "meterOn": "録音中、{{duration}}、{{computer}} で処理",
-      "meterOnComputer": "録音中、{{duration}}、コンピュータで処理",
-      "meter": "録音中、{{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}} 秒",
-      "durationSeconds_other": "{{count}} 秒",
-      "durationMinutes_one": "{{count}} 分",
-      "durationMinutes_other": "{{count}} 分",
-      "discard": "録音を破棄",
-      "retry": "音声入力を再試行",
-      "retryShort": "再試行"
-    },
-    "status": {
-      "finishingOn": "{{computer}} で仕上げています",
-      "finishingOnComputer": "コンピュータで仕上げています",
-      "movedTo": "{{computer}} に切り替えました",
-      "movedToComputer": "コンピュータに切り替えました"
-    },
-    "failure": {
-      "connectionLost": "接続が切れました",
-      "connectionSlow": "接続が遅すぎます",
-      "phoneStopped": "このスマートフォンで停止しました",
-      "stopped": "音声入力が停止しました",
-      "recordingKept": "録音は保持されています"
-    },
-    "announce": {
-      "typedInto": "{{target}} に入力しました",
-      "insertedIn": "{{target}} に挿入しました",
-      "listeningOnPhone": "聞き取り中。このスマートフォンで文字起こししています。",
-      "listeningOn": "聞き取り中。{{computer}} で文字起こししています。",
-      "listeningOnComputer": "聞き取り中。コンピュータで文字起こししています。",
-      "finishing": "仕上げ中。",
-      "inserted": "挿入しました。",
-      "cancelled": "音声入力をキャンセルしました。",
-      "movedTo": "このスマートフォンでの文字起こしが止まりました。{{computer}} で続けます。",
-      "movedToComputer": "このスマートフォンでの文字起こしが止まりました。コンピュータで続けます。",
-      "stoppedKept": "音声入力が停止しました。{{reason}}。録音は保持されています。",
-      "stoppedKeptGeneric": "音声入力が停止しました。録音は保持されています。",
-      "stillListening": "聞き取りを続けています。"
-    },
-    "pill": {
-      "open": "開く",
-      "listening": "聞き取り中",
-      "starting": "開始中",
-      "finishing": "仕上げ中",
-      "stopped": "音声入力が停止しました",
-      "label": "{{target}} への音声入力、{{duration}}",
-      "hint": "ダブルタップで戻る"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "セッションに戻る",
@@ -3072,7 +2950,6 @@
       "inFiles": "ファイル内",
       "loadFailed": "ファイルを読み込めませんでした。",
       "title": "ファイル",
-      "truncatedList": "{{worktreeLabel}} - 先頭の 5000 件を表示",
       "newEntry": "新規",
       "add": "追加"
     },
@@ -3308,9 +3185,6 @@
       "removeComputerMessage": "「{{name}}」を削除しますか？後で再度ペアリングできます。",
       "sameNetworkOnly": "同じ Wi-Fi または Tailscale でのみ接続できます。どこからでも接続するには、コンピュータで Orca にサインインしてから、もう一度ペアリングしてください。"
     },
-    "bottomBar": {
-      "newWorkspace": "新規ワークスペース"
-    },
     "sections": {
       "tasks": "タスク"
     },
@@ -3399,19 +3273,20 @@
     "search": {
       "placeholder": "検索または新規作成",
       "start": "新規作成",
-      "newWorkspace": "新規ワークスペース",
       "newBot": "新規ボット",
       "workspaces": "ワークスペース",
       "agents": "Agent",
       "noResults": "「{{query}}」に一致する Bots、ワークスペース、Agent はありません。",
-      "hint": "すべてのコンピュータの Bots、ワークスペース、Agent を検索します。"
+      "hint": "すべてのコンピュータの Bots、ワークスペース、Agent を検索します。",
+      "newThreadOrWorkspace": "新規スレッドまたはワークスペース"
     },
     "start": {
       "title": "新規作成",
       "sideChatWith": "サイドチャットを始める",
       "allBots": "すべての Bots",
       "search": "検索",
-      "noBots": "ボットはありません"
+      "noBots": "ボットはありません",
+      "hold": "長押しでボットを表示"
     },
     "more": {
       "tasksNeedsComputer": "コンピュータに接続すると、そのタスクを確認できます",
@@ -3443,21 +3318,9 @@
         "useTool": "{{tool}} を使おうとしています"
       },
       "moreWaiting": "あと {{count}} 件が待機中"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "マイクでの録音を開始できませんでした"
     },
-    "useMobileDictation": {
-      "inputClosed": "このセッションが入力を受け付けなくなったため、音声入力を停止しました。再試行してください。",
-      "microphoneInitFailed": "マイクの初期化に失敗しました",
-      "microphoneInterrupted": "マイクの使用が中断されたため、音声入力を停止しました。再試行してください。",
-      "microphonePermissionDenied": "マイクの使用が許可されていません",
-      "noSpeech": "音声が検出されませんでした。",
-      "phoneUnavailable": "この端末での音声入力は準備ができていません。音声設定でダウンロードするか、「自動」を選んでください。",
-      "phoneFailed": "この端末での音声入力が停止しました。もう一度お試しください。",
-      "phoneBusy": "この端末の音声入力はまだ起動中です。少し待ってからもう一度お試しください。"
+    "bottomBar": {
+      "new": "新規"
     }
   },
   "host": {
@@ -3708,7 +3571,7 @@
       "activeFilters_one": "ワークスペースのオプション（{{count}} 個のフィルターが有効）",
       "activeFilters_other": "ワークスペースのオプション（{{count}} 個のフィルターが有効）",
       "search": "検索",
-      "newWorkspace": "新規ワークスペース"
+      "new": "新規"
     },
     "identity": {
       "hostNotFound": "ホストが見つかりません"
@@ -3755,8 +3618,9 @@
     }
   },
   "newWorkspace": {
-    "hostPicker": {
-      "newWorkspaceOn": "ワークスペースの作成先ホスト"
+    "sent": {
+      "ready": "準備完了",
+      "unconfirmed": "ワークスペースを確認できませんでした"
     },
     "loadingDrawer": {
       "downloadProgress": "ダウンロード中… {{progress}}",
@@ -3766,6 +3630,7 @@
     "createdSetupReview": {
       "hostUnsupported": "承認しました。既存のワークスペースでセットアップを実行するには、ワークスペースのホストの Orca を更新してください。",
       "changedAgain": "セットアップは実行されませんでした。確認した後に、このワークスペースの orca.yaml が再度変更されています。",
+      "changedAfterClose": "セットアップは実行されませんでした。このワークスペースの orca.yaml は、承認したものと異なります。",
       "runFailed": "セットアップを開始できませんでした。"
     },
     "groupProjects_one": "グループ · {{count}} 件のプロジェクト",
@@ -3783,6 +3648,61 @@
     },
     "projectTargets": {
       "hostsConfigured": "{{count}} 台のホストを設定済み"
+    },
+    "launcher": {
+      "draftLoadFailed": "下書きを読み込めませんでした",
+      "taskUnconfirmed": "タスクの送信を確認できませんでした。再送する前にワークスペースを確認してください。",
+      "draftSaveFailed": "下書きの変更を保存できませんでした。再送信する前にワークスペースを確認してください。",
+      "draftKept": "「新規ワークスペース」をもう一度開くと下書きが表示されます。",
+      "promptNeedsUpdate": "起動時にタスクを送信するには、そのコンピュータの Orca を更新してください。",
+      "taskNotSent": "タスクは送信されませんでした。「新規ワークスペース」をもう一度開くと下書きが表示されます。",
+      "newWorkspace": "新規ワークスペース",
+      "messageBot": "{{name}} にメッセージ",
+      "terminalTakesNoTask": "ブランクターミナルを開きます",
+      "prompt": "タスクを入力",
+      "promptOrBot": "タスクを入力、または @ でボットを指定",
+      "allProjects": "すべてのプロジェクト",
+      "placeGone": "ワークスペースを選択",
+      "noteTag": "メモ: {{note}}",
+      "placeGoneNotice": "そのワークスペースはもう存在しません。開始する場所を選択してください。",
+      "searchProjects": "プロジェクトを検索する",
+      "searchWorkspaces": "ワークスペースを検索",
+      "projectLabel": "プロジェクト: {{name}}",
+      "runsOn": "{{name}} で実行",
+      "startIn": "開始する場所: {{name}}",
+      "detailsChanged": "ワークスペースの設定、変更あり",
+      "details": "ワークスペースの設定",
+      "removeTag": "{{name}} を削除",
+      "add": "ファイルや Issue などを追加",
+      "gitlab": "GitLab Issue と MR",
+      "branches": "ブランチ",
+      "attachmentHostChanged": "ファイルは別のコンピュータにあります。元に戻すか、削除して再度添付してください。",
+      "filesStayed": "ファイルは{{name}}に残っています。",
+      "machine": "コンピューター: {{name}}",
+      "agent": "Agent とモデル: {{name}}",
+      "setupAsk": "セットアップスクリプトを実行しますか？",
+      "setupRun": "実行",
+      "setupSkip": "スキップ",
+      "defaultBranch": "デフォルトブランチ",
+      "bot": "ボット",
+      "searchModelsAndBots": "モデルとボットを検索",
+      "searchModels": "モデルを検索",
+      "bots": "ボット",
+      "defaultModel": "デフォルトのモデル",
+      "noAgent": "Agent なし",
+      "noMatches": "「{{query}}」に一致するものはありません",
+      "mainCheckout": "メインのチェックアウト",
+      "projectFolder": "プロジェクトフォルダー",
+      "messageABot": "ボットにメッセージ",
+      "threadNeedsNewerOrca": "既存のワークスペースで Agent を起動するには新しいバージョンが必要です。",
+      "botGone": "そのボットは利用できなくなりました。誰に任せるか選択してください。",
+      "mayHaveOpened": "すでに開いている可能性があります。再試行する前にそのワークスペースを確認してください。",
+      "start": "開始",
+      "noProject": "プロジェクトなし",
+      "noProjectNeedsNewerOrca": "プロジェクトなしで開始するには新しいバージョンが必要です。",
+      "noProjectNeedsUpdate": "Orca を更新",
+      "startWithoutProject": "プロジェクトなしで開始",
+      "updateForNoProject": "プロジェクトなしで開始するには、そのコンピューターの Orca を更新してください。"
     }
   },
   "notifications": {
@@ -4764,11 +4684,8 @@
     },
     "terminalLiveInputStatus": {
       "listening": "聞き取り中",
-      "preparingMic": "マイクを準備中",
       "uploading": "アップロード中…",
-      "processing": "処理中",
-      "releaseMicHint": "マイクボタンから指を離すと停止",
-      "startingMic": "マイクを起動中"
+      "processing": "処理中"
     },
     "terminalRecords": {
       "defaultTitle": "ターミナル"
@@ -4861,13 +4778,6 @@
       "saveNoteFailed": "{{name}} を保存できませんでした",
       "saveNotesFailed": "{{count}} 件のノートを保存できませんでした",
       "saved": "保存済み"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "音声入力の結果を挿入できませんでした。",
-      "insertFailedCopied": "音声入力の結果を挿入できず、クリップボードにコピーしました。",
-      "inserted": "音声入力の結果を挿入しました。",
-      "stoppedAtCloudLimit": "クラウドの10分の上限に達したため、音声入力が停止しました。",
-      "stoppedAfterSilenceSeconds": "{{seconds}} 秒間無音だったため停止しました"
     },
     "useNativeChatStop": {
       "stopNotSent": "停止要求を送信できませんでした。",
@@ -5209,8 +5119,7 @@
       "subtitle": "項目をタップすると、ターミナルに直接送信されます。",
       "clear": "履歴をクリア",
       "emptyTitle": "履歴はまだありません",
-      "emptyMessage": "音声入力や送信したチャットメッセージがここに表示されます。",
-      "dictation": "音声入力",
+      "emptyMessage": "送信したチャットメッセージがここに表示されます。",
       "chat": "チャット",
       "delete": "削除",
       "deleteEntry": "項目を削除",
@@ -5315,8 +5224,7 @@
       "browser": "ブラウザ",
       "notifications": "通知",
       "terminal": "ターミナル",
-      "troubleshooting": "トラブルシューティング",
-      "voice": "音声"
+      "troubleshooting": "トラブルシューティング"
     },
     "defaultAgentView": {
       "title": "Agent の既定の表示",
@@ -5400,45 +5308,6 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "疑似言語 (en-XA)"
-    },
-    "voiceSettingsScreen": {
-      "connectDesktop": "音声設定を管理するには、デスクトップに接続してください。",
-      "deleteFailed": "削除に失敗しました",
-      "autoMode": "自動",
-      "downloadFailed": "ダウンロードに失敗しました",
-      "holdMode": "ホールド",
-      "loadFailed": "音声設定の読み込みに失敗しました。",
-      "loadFailedMessage": "音声設定の読み込みに失敗しました。",
-      "noneSelected": "未選択",
-      "selectModelFailed": "モデルを選択できませんでした",
-      "loading": "音声設定を読み込み中…",
-      "toggleModeHint": "タップで開始、もう一度タップで停止",
-      "holdModeHint": "押している間に話す",
-      "autoModeHint": "タップで開始と停止、コンピュータではショートカットを長押し",
-      "dictation": "音声入力",
-      "mode": "モード",
-      "model": "モデル",
-      "runsOn": "{{name}} で実行",
-      "dictationOffFooter": "チャットやターミナルで、文字を入力する代わりに話せます。",
-      "swipeToDelete": "ダウンロード済みのモデルは、左にスワイプすると削除できます。",
-      "hostUpdateFeature": "音声設定を使用するには新しいバージョンが必要です。",
-      "title": "音声",
-      "toggleMode": "トグル",
-      "updateFailed": "更新できませんでした"
-    },
-    "voiceTranscribeOn": {
-      "heading": "文字起こしの場所",
-      "automatic": "自動",
-      "phone": "この端末",
-      "computer": "コンピューター",
-      "phoneReady": "この端末で使用可能",
-      "phoneNeedsDownload": "言語のダウンロードが必要",
-      "phoneDownloading": "ダウンロード中… {{progress}}%",
-      "phoneUnsupported": "この端末では使用できません",
-      "download": "この端末にダウンロード",
-      "downloadSize": "約 {{size}} MB",
-      "phoneChecking": "確認中…",
-      "footer": "「自動」では、可能な場合にこの端末を使用します。"
     },
     "bots": {
       "memoryAlreadySaved": "その内容はすでにメモリーにあります。",
@@ -5956,13 +5825,9 @@
       "planModelUnavailable": "モデル「{{model}}」は {{label}} で利用できません。",
       "planModelWithoutThinking": "モデル「{{model}}」は思考の強度設定に対応していません。",
       "planThinkingLevelInvalid": "思考レベル「{{level}}」は {{model}} では無効です。",
-      "commandTemplateEmptyDictationCleanup": "音声入力のクリーンアップ用のコマンドテンプレートが空です。",
       "claudeCliCannotRunToolFree": "Claude Code の更新が必要です。",
-      "dictationCleanupAgentUnsupported": "設定 -> 音声 -> クリーンアップ で、AI クリーンアップに対応した Agent を選択してください。対応している Agent: {{agents}}、またはカスタムコマンド。",
-      "agentCannotGenerateDictationCleanup": "Agent「{{agent}}」は音声入力のクリーンアップに対応していません。対応している Agent: {{agents}}、またはカスタムコマンド。",
       "agentAccountPrepareFailed": "コミットメッセージ生成用に選択した Agent アカウントを準備できませんでした。",
-      "branchNameEmptyAfterSanitization": "生成されたブランチ名はサニタイズ後に空になりました。",
-      "dictationReturnedNoText": "{{agent}} からテキストが返されませんでした。"
+      "branchNameEmptyAfterSanitization": "生成されたブランチ名はサニタイズ後に空になりました。"
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Agent の起動に失敗しました。"
@@ -9241,6 +9106,10 @@
       },
       "telegram": {
         "message": "Telegram のメッセージ受信時"
+      },
+      "teams": {
+        "mentioned": "Microsoft Teams でメンションされたとき",
+        "message": "Microsoft Teams のメッセージ受信時"
       }
     },
     "chatStartFailed": "チャットを開始できませんでした",
@@ -10348,6 +10217,13 @@
         "groupsHeading": "{{service}} のグループ",
         "peopleIn": "{{org}} のユーザー",
         "noMatchWithGroups": "「{{query}}」に一致するグループやユーザーはありません"
+      }
+    },
+    "teams": {
+      "whoCanAsk": {
+        "place": "{{name}} のチーム",
+        "notYet": "Teams で {{name}} に依頼できる人を選ぶには、先にセットアップを完了してください。",
+        "noMatchDetail": "追加できるのは、あなたと {{name}} の両方がいるチームの人だけです。それ以外の人には、あなたに問い合わせるよう案内する非公開メッセージが届きます。"
       }
     }
   },

@@ -53,7 +53,7 @@ export const terminalDockStylesSheet = themedStyleSheet((colors, scheme) => ({
     marginHorizontal: spacing.md,
     marginBottom: spacing.sm
   },
-  // The phone toolbar's mic and keyboard, pinned at the pill's end.
+  // The phone toolbar's keyboard, pinned at the pill's end.
   toolbarTrailing: {
     flexDirection: 'row',
     alignItems: 'center'

@@ -9,8 +9,11 @@ CI runs everything on every push, and this machine is shared with other agents. 
 - **Your own scripts count too.** Fuzzers, simulators, benchmarks and before/after comparisons use at most 2 workers and the smallest sample that answers the question. Never one worker per core.
 - `/tmp` is RAM on many Linux machines. Put checkouts, builds, installs and captures in `~/.cache/<task>`, and delete them when you finish.
 - Run them under `timeout`, not detached (`nohup`, `setsid`), and stop every app, emulator, container and server you started before you finish.
+- In a comparison loop, close any database a case opened for itself in `finally` with `db.close()`. Even `:memory:` databases hold native memory, and test teardown runs after the whole loop.
+- In `mobile/`, `pnpm android:check <AVD> -- <command>` runs a foreground command on a temporary headless emulator and closes it afterward. [Several checks can share one boot](mobile/README.md#run-checks-on-a-temporary-android-emulator).
 
 - Run `pnpm check:changed` once, right before pushing. Never `--no-verify`. It queues behind other agents' runs, so give it time and don't wrap it in your own lock.
+- `pnpm test:targets <source-file>` lists direct tests before you edit. Omit the path to preview preflight's selection for the current diff. Neither command starts test workers.
 - While iterating, run only what you touched: `pnpm test <file> --maxWorkers=2`, `pnpm tc:node|tc:web|tc:cli`, `oxlint --threads=2`/`oxfmt --threads=2` on your files. Never run the full suite or tests for code you didn't change. That's CI's job ([details](.github/CONTRIBUTING.md#targeting-local-tests)).
 - If a check fails, fix the cause before re-running. If it fails twice, stop and report.
 - **Never run raw `tsc`** (`tsc`, `npx tsc`, `node_modules/.bin/tsc`, `pnpm exec tsc`). Use `pnpm tc:node|tc:web|tc:cli` (or `node config/scripts/typecheck/project-execution/run-typecheck-projects-in-parallel.mjs --project=...` when avoiding `pnpm`), which runs incremental `bun check`.
@@ -20,16 +23,59 @@ CI runs everything on every push, and this machine is shared with other agents. 
 
 [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) maps the processes, what each owns, and where new code goes.
 
+# Slim fork / upstream sync
+
+This repo is a **slimmed fork of upstream Orca** (`upstream` remote = `stablyai/orca`). Local `main` is parented on an upstream baseline commit so 3-way merges stay usable; never rebase/squash away that parentage.
+
+- **Merge in what we have not deleted.** Regularly pull upstream: `git fetch upstream && git merge upstream/main`. Any upstream feature that was not deliberately removed locally should land, not be dropped to avoid conflicts.
+- **Never resurrect local deletions.** Features deleted here (speech-to-text/ASR/dictation, removed mobile voice packages, crash-report/misc slimming, dropped locales, docs/site stubs, trimmed tests, etc.) stay deleted. If upstream modifies a file we deleted, resolve modify/delete in favor of deletion (`git rm`); do not restore the file just to make the merge quiet.
+- **Retained local integrations stay.** Agent-browser helper, HyperFrames studio + assets, video MCP + skills, bots and local build/runtime wiring must survive every merge; if upstream touches those files, take upstream's change and re-apply our edits.
+- **Shared files:** for `package.json`, `electron-builder`, build plugins/scripts, runtime data paths and config baselines, take upstream where it is not feature-removal, then re-check local wiring (deleted scripts/deps must not be reintroduced).
+- **Trim in place, do not relocate** upstream files so future merges stay mechanical; prefer small local diffs over reformatting or moving code.
+- **Tests stay trimmed.** Upstream merge may add or expand test suites: keep only high-value tests per the Repo Rules below, and drop low-value/duplicative tests (especially UI wiring/mock/copy tests) instead of letting suites regrow.
+- After each merge, sanity-check that removed features stay absent and retained integrations still compile/wire up; verify with the targeted checks below rather than whole-suite runs.
+- **Scope:** only the areas under [Maintenance scope](#maintenance-scope-personal-slim-fork) are maintained locally; everything else belongs to upstream.
+
+# Maintenance scope (personal slim fork)
+
+We do **not** fork for features. Maintain only what is listed here; everything else is upstream's to own and update.
+
+## Mobile — official app only
+
+- **Use the official upstream Orca Mobile app.** **NEVER** build, sign, release or maintain native mobile packages here (iOS/Android/Expo/EAS/app stores), and do not add native mobile dependencies or packages locally.
+- Keep `mobile/**` native source upstream-aligned for merges (no refactoring or reorganizing there); on mobile conflicts take upstream unless it resurrects a locally deleted feature.
+- Local mobile work is limited to mobile **web-served pages/shell** (`mobile/web-entry`, web-rendered `mobile/src` UI → `out/mobile-web`, bundled by the desktop build) when genuinely needed. Keep the desktop pairing/relay/signed remote-page backend intact for the official app.
+
+## Locally maintained (know these)
+
+- `AGENTS.md` rules (no STT/ASR/dictation, no compat/backups, keep upstream structure, slim-fork workflow, trimmed tests).
+- Built-in video stack: `src/packages/video-mcp`, `src/packages/hyperframes`, `src/shared/mcp-servers/builtin-mcp-servers.ts`, `src/main/mcp-servers/builtin-mcp-server.ts`, video skill guides / `bundled-skill-video-pack`, video bot template, and the video/hyperframes/skills build + verify scripts.
+- Build/packaging speed and binary slimming: `package.json` build:* extras, `config/scripts/build-windows.mjs` + desktop stage scripts, local hooks in `config/electron-builder.config.cjs` (electronDist reuse, afterPack cleanup, binary-slim, agent pack resources), `config/packaged-binary-slim.cjs`, minify/mobile verify fast paths, and data-path unification (dev + prod share `%APPDATA%\orca`).
+- Deleted-feature trim list and upstream conflict policy: never merge removed features back, keep deleted files deleted, take upstream for retained features, restore the upstream file when a local fix would needlessly complicate it.
+- User runtime config outside git (Claude Code bots, automations, `~/.orca/bots`, `%APPDATA%\orca` profile) — not repo code.
+
+## Do not maintain locally
+
+- Upstream core: sidebar, threads, agent loader/start/start page, mobile relay, bots core, CLI, WSL, security fixes — take upstream updates.
+- Unused providers/integrations unless a maintained feature requires them; tests beyond the high-value trimmed set; unrelated features or refactors.
+
+## Simplicity rule
+
+Prefer restoring an upstream file or dropping a local trim over a long refactor. Keep diffs small and localized — every local edit is a merge cost.
+
 # MVP First
 
 - **No historical/backward compatibility and no backups.** Never add or keep compat/legacy/shim paths, dual-read branches, migrations, fallbacks or version adaptations for old data; replace, reset or drop old/mismatched data, settings, configs, caches, sessions and generated artifacts directly in place.
 - **Do not create backup copies, snapshots, stashes or archives** before edits, deletions, resets, migrations or data rewrites; modify/delete/replace directly and never preserve old code, data or files "just in case".
+- **Keep upstream structure for mergeability.** Do not move, rename or reorganize existing upstream directories/files; trim in place with local deletions/edits only so the fork stays mergeable with upstream.
+- **No speech-to-text (ASR)/transcription/dictation features.** Never add or keep local or cloud speech-to-text, ASR, transcription, dictation models/downloads, STT workers, or transcription UIs; the only allowed voice modality is sending user audio directly as audio input to a multimodal LLM, never converting speech to text as an intermediate step. Delete old or mismatched speech/dictation code and data in place; do not migrate them.
 
 # Repo Rules
 
 - **Do not add tests by default, including for bug fixes.** Prove the change by running it (app via CDP screenshot, CLI, script).
   - Write one only if you can name the data loss, security hole, race, wire/parser break or cross-platform path bug it catches. Can't name it? Don't write it.
   - Add a case to the existing test that owns the behavior before creating a file. Call real code with minimal mocks, hardcode expectations, and make sure it fails if the fix is reverted.
+  - To check a regression, replay the relevant case (`-t <name>`) on the actual pre-fix code under an external process timeout. A stuck promise loop can starve Vitest’s own timer.
   - Never create a `.test.tsx`. Never test UI, wiring/IPC glue, mock calls, copy, constants or timing. Critical user flows go in `tests/e2e/golden-journeys`.
   - Delete low-value tests you touch instead of updating them. Read the [checklist](./docs/agents-md-refs/test-antipatterns.md) before adding any test; [perf contracts](./docs/agents-md-refs/test-antipatterns.md#perf-contracts) go only in `*.performance.test.*`.
 
@@ -82,3 +128,5 @@ Every change must consider these areas:
 ## Git / GitHub
 
 If changing code around `git`, `gh`, source-control, or review behavior read [`docs/agents-md-refs/git-workflow.md`](./docs/agents-md-refs/git-workflow.md).
+
+To find lines matching any of several literal names in one commit, search once with `git grep -nF -e parsePaneKey -e getWorkspaceSession HEAD -- src/main/`. For a longer list, `git grep -nF -f - HEAD -- src/main/` reads one name per line from stdin.

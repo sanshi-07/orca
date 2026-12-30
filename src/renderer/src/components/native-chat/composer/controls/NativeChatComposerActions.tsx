@@ -29,7 +29,6 @@ import { NativeChatComposerPermissionPicker } from '../../session/options/contro
 import { NativeChatComposerGoalChip } from './NativeChatComposerGoalChip'
 import { NativeChatComposerPrimaryButton } from './NativeChatComposerPrimaryButton'
 import { NativeChatAttachButton } from './NativeChatAttachButton'
-import { NativeChatDictationButton } from './NativeChatDictationButton'
 import { NativeChatContextUsageRing } from '../../usage/NativeChatContextUsageRing'
 import type { NativeChatContextUsageSummary } from '../../../../../../shared/native-chat/native-chat-context-usage-summary'
 import type { NativeChatOptionPickerRequest } from '../../session/options/controls/native-chat-option-picker-request'
@@ -38,7 +37,6 @@ import type { NativeChatSteerChordPreview } from '../../../../../../shared/nativ
 export type NativeChatComposerActionsProps = {
   editSession?: { cancel: () => void; saveBlockedReason?: string }
   attachDisabled: boolean
-  dictationDisabled: boolean
   sendDisabled: boolean
   /** The id of the line saying why Save is disabled, which the message box also points to. */
   saveReasonId?: string
@@ -55,12 +53,7 @@ export type NativeChatComposerActionsProps = {
   alternateSend?: NativeChatFollowUpBehavior
   /** This client's Stop request is in flight: the Stop control is disabled and says so. */
   isStopping?: boolean
-  isDictating: boolean
-  isDictationHoldMode: boolean
   onAttach: () => void
-  onDictationToggle: () => void
-  onDictationHoldStart: () => void
-  onDictationHoldEnd: () => void
   onSend: () => void
   /** Cmd/Ctrl is held: Send names, and a click runs, what Cmd/Ctrl+Enter would do. */
   steerPreview?: NativeChatSteerChordPreview | null
@@ -80,7 +73,7 @@ export type NativeChatComposerActionsProps = {
   contextUsage?: NativeChatContextUsageSummary | null
   /** The chat's agent, whose permission modes the picker describes. */
   agent?: string
-  /** A launch prompt: dictation is its only control, or the page's own row; launching is the panel's. */
+  /** A launch prompt: its controls, or the page's own row; launching is the panel's. */
   launchPrompt?: boolean | NativeChatLaunchToolbar
 }
 
@@ -88,7 +81,6 @@ export type NativeChatComposerActionsProps = {
 export const NativeChatComposerActions = memo(function NativeChatComposerActions({
   editSession,
   attachDisabled,
-  dictationDisabled,
   sendDisabled,
   saveReasonId,
   sendBlockedReason,
@@ -98,12 +90,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   hasDraft = false,
   alternateSend,
   isStopping = false,
-  isDictating,
-  isDictationHoldMode,
   onAttach,
-  onDictationToggle,
-  onDictationHoldStart,
-  onDictationHoldEnd,
   onSend,
   steerPreview = null,
   steerInterrupts = false,
@@ -119,7 +106,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   focusComposer,
   agent,
   launchPrompt = false
-}: NativeChatComposerActionsProps): React.JSX.Element {
+}: NativeChatComposerActionsProps): React.JSX.Element | null {
   const t = useTranslate()
   useUiLanguageRevision()
   const sendShortcut = useAppStoreKey('settings', nativeChatSendShortcut)
@@ -226,16 +213,6 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   )
 
   const attach = <NativeChatAttachButton disabled={attachDisabled} onAttach={onAttach} />
-  const dictation = (
-    <NativeChatDictationButton
-      disabled={dictationDisabled}
-      isDictating={isDictating}
-      isHoldMode={isDictationHoldMode}
-      onToggle={onDictationToggle}
-      onHoldStart={onDictationHoldStart}
-      onHoldEnd={onDictationHoldEnd}
-    />
-  )
   if (typeof launchPrompt === 'object') {
     return (
       <NativeChatComposerToolbar
@@ -246,16 +223,13 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
           }
         ]}
         focusComposer={focusComposer}
-        right={[
-          { id: 'agent', content: launchPrompt.agent },
-          { id: 'dictation', priority: 2, content: dictation }
-        ]}
+        right={[{ id: 'agent', content: launchPrompt.agent }]}
         primary={launchPrompt.primary}
       />
     )
   }
   if (launchPrompt) {
-    return <div className="flex items-center text-muted-foreground">{dictation}</div>
+    return null
   }
 
   // A pick puts the caret back in the box, so Enter sends instead of opening the list again.
@@ -355,7 +329,6 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
           }
         ]
       : []),
-    { id: 'dictation', priority: 2, content: dictation },
     ...(draftNotSaved
       ? [{ id: 'draft', priority: 1, content: <NativeChatComposerDraftNotSavedIcon shown /> }]
       : []),

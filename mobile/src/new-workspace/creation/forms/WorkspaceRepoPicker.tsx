@@ -66,8 +66,7 @@ export function useWorkspaceRepos(
     source?.kind === 'branch' ||
     (source?.kind === 'work-item' &&
       (!!source.baseBranch ||
-        (source.item.provider !== 'linear' &&
-          (source.item.type === 'pr' || source.item.type === 'mr'))))
+        (source.item.type === 'pr' || source.item.type === 'mr')))
   // The form remounts on each opening. Keep visited hosts and edits until then, even across group switches.
   const [catalogs] = useState(createOrcaQueryClient)
   useEffect(() => () => catalogs.clear(), [catalogs])

@@ -13,8 +13,7 @@ export const MCP_LIST_HANDLERS: Record<string, CommandHandler> = {
       enabledForNewWorkspaces: server.workspaces.later,
       enabledWorkspaceCount: server.workspaces.on.length,
       disabledWorkspaceCount: server.workspaces.off.length,
-      pluginKey: server.plugin?.key ?? null,
-      builtin: server.builtin === true
+      pluginKey: server.plugin?.key ?? null
     }))
     printResult({ ...response, result: { servers } }, json, ({ servers }) =>
       servers.length

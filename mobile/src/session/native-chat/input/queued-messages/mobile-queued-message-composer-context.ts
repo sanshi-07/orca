@@ -13,11 +13,4 @@ export const MobileQueuedMessageComposerContext = createContext<{
   onNeedFiles: ((query: string) => void) | undefined
   fileReference?: (path: string) => string | undefined
   onError: (text: string) => void
-  onMicPress: (() => void) | undefined
-  micActive: boolean
-  micStarting: boolean
-  micProcessing: boolean
-  dictationMode: string | undefined
-  onMicPressIn: () => void
-  onMicPressOut: () => void
 } | null>(null)

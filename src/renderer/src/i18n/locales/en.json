@@ -148,7 +148,7 @@
       "fullPageView": "This page has no row in the sidebar",
       "archived": "Archived workspaces aren’t listed in the sidebar",
       "botsOff": "Bots aren’t shown in the sidebar, so this bot isn’t listed",
-      "projectsHidden": "Show Projects to reveal this workspace",
+      "projectsHidden": "Show {{section}} to reveal this workspace",
       "botHidden": "This bot is paused and hidden by Bot options",
       "renameBotPage": "A bot’s or group’s page isn’t a worktree. To rename it, use Rename in its row’s menu.",
       "renameUnlisted": "This workspace isn’t listed in the sidebar right now, so it can’t be renamed there."
@@ -461,7 +461,23 @@
       "filter": "Filter",
       "doneThreads": "Threads marked done",
       "plainTerminals": "Plain terminals",
-      "closedThreads": "Closed threads"
+      "closedThreads": "Closed threads",
+      "intro": {
+        "title": "Start anywhere, follow in Threads",
+        "body": "Type a task and pick where it runs. The new Threads view lists your chats from every workspace.",
+        "task": "Fix the checkout bug",
+        "workspace": "checkout-fix",
+        "otherTask": "Show the cart count",
+        "otherWorkspace": "cart-badge",
+        "threadsTitle": "New: Threads view",
+        "threadsBody": "All your chats in one list.",
+        "seeThreads": "Show threads",
+        "backTitle": "Switch back anytime",
+        "settingPath": "Settings › Experimental › Unified sidebar",
+        "close": "Close",
+        "failed": "Could not save the new sidebar. Try again.",
+        "laterTitle": "Try Threads view anytime"
+      }
     }
   },
   "app": {
@@ -636,6 +652,10 @@
     },
     "request": {
       "pairedServerWorkspace": "This workspace runs on a paired server. Use that server's browser tabs.",
+      "pairedServerWorkspaceCreate": "This workspace runs on a paired server. Use that server's browser tabs, or pass --on-this-device to open the page on this computer's network.",
+      "wslHostNotRunning": "This workspace's WSL host is not running. Open the workspace in Orca to start it.",
+      "notOnThisDevice": "This workspace cannot open a tab on this device. Leave out --on-this-device to use its own browser setting.",
+      "noWorkspaceForWslFolder": "Orca lists no workspace that contains {{folder}}. Pass --worktree to name one.",
       "floatingWorkspaceDisabled": "Floating Workspace is disabled on this desktop."
     },
     "newTab": {
@@ -1217,8 +1237,8 @@
       "open": "Sidebar settings",
       "intro": {
         "title": "Make the sidebar yours",
-        "body": "Show only the sections you use: Projects, Bots, or the new Threads view.",
-        "bodyWithoutThreads": "Show only the sections you use: Projects or Bots.",
+        "body": "Show only the sections you use. Try the new Threads view.",
+        "bodyWithoutThreads": "Show only the sections you use.",
         "notNow": "Not now",
         "preview": "Try it",
         "previewTitle": "Choose your sections",
@@ -2136,7 +2156,10 @@
         "orderHelp": "Cycle through tabs by last use or by position.",
         "title": "Tabs"
       },
-      "about": {},
+      "about": {
+        "title": "Updates",
+        "version": "Orca {{version}}"
+      },
       "inlineBlameTitle": "Inline Git blame",
       "diffFileEncoding": "File encoding",
       "diffFileEncodingDescription": "Choose how Git diffs display files saved in a legacy encoding such as GBK.",
@@ -2593,6 +2616,18 @@
       "windowsUnsupported": "Requires Windows 11 version 22H2 or later.",
       "fc2ba9b528": "Window material"
     },
+    "updateDelay": {
+      "description": "Days to wait before offering a new release.",
+      "none": "No delay",
+      "skipDelayOnceHint": "Check for this release now. Your delay setting stays the same.",
+      "keywordDelay": "delay",
+      "keywordCooldown": "cooldown",
+      "keywordSecurity": "security",
+      "1b4d825e0e": "Update delay",
+      "teamManaged": "Set by your team",
+      "keywordDefer": "defer",
+      "keywordSupplyChain": "supply chain"
+    },
     "editorFormatOnSave": {
       "description": "Run the project formatter on manual and automatic saves. Set it in Settings → Projects. Off by default.",
       "keywords": "formatter format on save prettier biome gofmt",
@@ -2804,6 +2839,19 @@
         }
       }
     },
+    "automaticUpdates": {
+      "saveFailed": "Could not save automatic updates.",
+      "title": "Update behavior",
+      "description": "Check for updates in the background, install eligible updates automatically or turn updates off.",
+      "modeOff": "Off",
+      "modeNotify": "Check",
+      "modeAuto": "Install",
+      "modeOffDescription": "No background checks. Check manually anytime.",
+      "modeNotifyDescription": "Checks in the background and notifies you when an update is ready.",
+      "modeAutoDescription": "Downloads eligible updates and restarts to install them automatically.",
+      "teamDisabled": "Disabled by your team",
+      "teamRequired": "Required by your team"
+    },
     "cloudConsole": {
       "manageInBrowser": "Manage in browser",
       "openFailed": "Couldn’t open the browser. Try again.",
@@ -2815,7 +2863,12 @@
       "signInFailedDetail": "Your browser opened it anyway. Sign in there to continue."
     },
     "mobile": {
-      "teamDisabledRelay": "Orca Relay is turned off by your team. Use LAN."
+      "teamDisabledRelay": "Orca Relay is turned off by your team. Use LAN.",
+      "viewsBanner": {
+        "title": "Threads are coming to mobile soon",
+        "body": "Workspaces and Bots work on mobile today. Threads arrives in the next app update.",
+        "eta": "ETA {{date}}"
+      }
     },
     "computerUse": {
       "teamDisabled": "Computer Use is turned off by your team."
@@ -3084,18 +3137,6 @@
         "protocol": "model context protocol",
         "tools": "tools",
         "servers": "servers"
-      },
-      "builtin": {
-        "title": "Orca Video",
-        "badge": "Built-in",
-        "sectionTitle": "Built in",
-        "line": "HyperFrames video tools · built into Orca",
-        "alwaysOn": "On for every agent and workspace",
-        "alwaysOnShort": "Every agent & workspace",
-        "description": "Create and edit HyperFrames video projects: media, checks, drafts, rendering and previews.",
-        "toolsTitle": "Tools",
-        "toolNamesHint": "Agents call these as {{prefix}}*.",
-        "readOnlyNote": "Built into Orca. Its details, agents and workspaces can’t be changed here."
       }
     },
     "pairedServerAccess": {
@@ -3107,6 +3148,9 @@
       "sharedAgent": "{{agent}} (shared)"
     },
     "about": {
+      "star": {
+        "starred": "Starred"
+      },
       "servers": {
         "readyCount": "{{value0}} ready",
         "updateAll": "Update all",
@@ -3137,6 +3181,13 @@
         "checkHeldNow": "Check for {{version}} now. Your delay setting stays the same.",
         "restart": "Restart",
         "checkForUpdates": "Check for updates"
+      },
+      "channel": {
+        "unknownVersion": "Orca {{version}} isn't a release build, so its channel can't be changed here.",
+        "running": "Running",
+        "title": "Channel",
+        "switch": "Switch",
+        "unvetted": "Unvetted builds can break. Downgrades allowed."
       },
       "status": {
         "checking": "Checking…",
@@ -3559,6 +3610,16 @@
           "projects": "projects",
           "archive": "archive"
         }
+      },
+      "newAgentLoader": {
+        "title": "New agent loader",
+        "description": "Show moving dots instead of a spinning ring while an agent works.",
+        "kw": {
+          "loader": "loader",
+          "spinner": "spinner",
+          "animation": "animation",
+          "working": "working"
+        }
       }
     },
     "recoverServer": {
@@ -3628,6 +3689,7 @@
     }
   },
   "menu": {
+    "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
     "exploreOrca": "Explore Orca",
     "gettingStarted": "Getting Started with Orca",
@@ -5388,7 +5450,6 @@
         "9b11cd233f": "Closed MR !{{value0}}",
         "60c13320c4": "Inline comment added",
         "ffdd9a78e1": "MR diff refs are unavailable for inline comments.",
-        "00d0d25825": "File, line, and comment are required.",
         "ceaf7c30c7": "Reviewer id is unavailable for this GitLab user.",
         "f7cb495a12": "Retried {{value0}}",
         "98718490e4": "MR title is required.",
@@ -6250,6 +6311,68 @@
         "e07012f26e": "Search...",
         "10e039b591": "No results"
       },
+      "UpdateCard": {
+        "68b235d264": "Restart to Update",
+        "6714206e5a": "Orca v{{value0}} is downloaded. Restart when you're ready.",
+        "93794ea932": "Orca v{{value0}} is downloading.",
+        "8acbdd3961": "Minimize to status bar",
+        "17412483da": "Ready to Install",
+        "47126bcf57": "Download Manually",
+        "3553a8672f": "Details",
+        "90559b14e3": "This turns on a process-wide Electron networking switch after restart. Use it for corporate VPNs or proxies that reject HTTP/2 update downloads.",
+        "558842597d": "Downloading Update",
+        "f58b5c57a6": "New:",
+        "ec8fe71cfc": "Update",
+        "44324ef542": "Release notes",
+        "05ad78a6d1": "Orca v{{value0}} is ready.",
+        "318d3b4bc7": "Dismiss update",
+        "9abc59f814": "Update Available",
+        "aad383aecc": "Release notes",
+        "b1d867f4fb": "Your terminal sessions won't be interrupted during the update.",
+        "09a55c39b5": "Installing...",
+        "ea2a41adbe": "You're on the latest version.",
+        "ba5ffc949c": "Checking for updates...",
+        "2c2d3e03ca": "Try Again",
+        "4cf109845a": "Update Error",
+        "6b0085010d": "Re-check",
+        "48565a32bc": "Retry Download",
+        "933c6fdf5b": "Enable & Restart",
+        "1339b82cee": "HTTP/2 Download Blocked",
+        "7274ef6e59": "Dismiss tip",
+        "a726967bd3": "Dismiss",
+        "e944c2de43": "Update Verification Blocked",
+        "5b309b19f3": "Update Wasn't Installed",
+        "092f09fc14": "The installer's publisher doesn't match Orca, so we stopped the update. Don't install this download; check official releases for a corrected version.",
+        "c9ff9b9ec2": "Check official releases",
+        "a05992a26b": "The signature check couldn't run — usually because antivirus software blocked it. Retry the download, or get the installer from our official releases.",
+        "5194358929": "Hide details",
+        "8bc9e17d8f": "Show details",
+        "8cf17b10af": "Local Build Error",
+        "a4650b0dc4": "Could Not Use Local Build",
+        "b1e390250d": "Could not complete the local build switch.",
+        "d29740d175": "The selected build could not be used.",
+        "37d45c9ec1": "Choose Another Build",
+        "7f1a4c9e02": "Your system package manager installed Orca, so update it from there — Orca cannot install this release itself.",
+        "compatibilityModeFailed": "Could not enable compatibility mode. {{message}}",
+        "moreSinceLastUpdate": "+{{count}} more since your last update",
+        "downloadingPercent": "Downloading... {{percent}}%",
+        "restartToInstallFailed": "Could not restart to install the update.",
+        "http1RetryAvailable": "Orca can retry through HTTP/1.1 compatibility mode.",
+        "restarting": "Restarting...",
+        "updateCheckFailed": "Update Check Failed",
+        "updateIncomplete": "Could not complete the update.",
+        "checkFailed": "Could not check for updates.",
+        "aria": {
+          "statusIdle": "Update status",
+          "statusChecking": "Checking for updates",
+          "statusLatest": "You're on the latest version",
+          "statusAvailable": "Update available",
+          "statusDownloading": "Downloading update",
+          "statusDownloaded": "Update ready to install",
+          "statusError": "Update error"
+        },
+        "2d6c3703a9": "Your terminal sessions and most chats won't be interrupted during the update."
+      },
       "WorktreeJumpPalette": {
         "ac037cfac2": "Move",
         "75499e01d9": "Close",
@@ -6961,7 +7084,8 @@
             "wslBridgeDistroMissing": "This project's files are in that distro. If you removed it, reinstall or import it, or remove the project from Orca.",
             "ownerUnaskedDaemon": "An older terminal service may still be running this terminal, so Orca didn't start a second copy. Quit and reopen Orca to try reconnecting it.",
             "retryStillHeld": "Still held. Quit and reopen Orca.",
-            "retryRunningElsewhere": "This agent session is already running in another tab."
+            "retryRunningElsewhere": "This agent session is already running in another tab.",
+            "hostStoppedIdle": "This host stopped while idle. Open its workspace or start a terminal to start it again."
           },
           "TerminalProcessExitOverlay": {
             "capacityTitle": "Git Bash console limit reached",
@@ -7212,38 +7336,10 @@
             "unreachable": "This terminal is still running on the host under an older version of Orca. Reconnecting to it…"
           },
           "linkOpenHints": {
-            "fileMac": "⌘+click to open, or ⇧⌘+click for default app",
-            "fileMacActions": "Click for actions, ⌘+click to open, or ⇧⌘+click for default app",
-            "fileOther": "Ctrl+click to open, or Shift+Ctrl+click for default app",
-            "fileOtherActions": "Click for actions, Ctrl+click to open, or Shift+Ctrl+click for default app",
-            "handleMac": "⌘+click to switch terminal",
-            "handleMacActions": "Click for actions or ⌘+click to switch terminal",
-            "handleOther": "Ctrl+click to switch terminal",
-            "handleOtherActions": "Click for actions or Ctrl+click to switch terminal",
-            "orcaFileMac": "⌘+click to open in Orca",
-            "orcaFileMacActions": "Click for actions or ⌘+click to open in Orca",
-            "orcaFileOther": "Ctrl+click to open in Orca",
-            "orcaFileOtherActions": "Click for actions or Ctrl+click to open in Orca",
-            "urlInvertOrcaMac": "⌘+click to open, or ⇧⌘+click to open in Orca",
-            "urlInvertOrcaMacActions": "Click for actions, ⌘+click to open, or ⇧⌘+click to open in Orca",
-            "urlInvertOrcaOther": "Ctrl+click to open, or Shift+Ctrl+click to open in Orca",
-            "urlInvertOrcaOtherActions": "Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in Orca",
             "urlOrcaOnlyMac": "⇧⌘+click to open in Orca",
             "urlOrcaOnlyOther": "Shift+Ctrl+click to open in Orca",
-            "urlSystemMac": "⌘+click to open, or ⇧⌘+click for system browser",
-            "urlSystemMacActions": "Click for actions, ⌘+click to open, or ⇧⌘+click for system browser",
             "urlSystemOnlyMac": "⇧⌘+click for system browser",
-            "urlSystemOnlyOther": "Shift+Ctrl+click for system browser",
-            "urlSystemOther": "Ctrl+click to open, or Shift+Ctrl+click for system browser",
-            "urlSystemOtherActions": "Click for actions, Ctrl+click to open, or Shift+Ctrl+click for system browser",
-            "worktreeFinderMac": "⌘+click to switch workspace, or ⇧⌘+click to open in Finder",
-            "worktreeFinderMacActions": "Click for actions, ⌘+click to switch workspace, or ⇧⌘+click to open in Finder",
-            "worktreeFolderOther": "Ctrl+click to switch workspace, or Shift+Ctrl+click to open folder",
-            "worktreeFolderOtherActions": "Click for actions, Ctrl+click to switch workspace, or Shift+Ctrl+click to open folder",
-            "worktreeMac": "⌘+click to switch workspace",
-            "worktreeMacActions": "Click for actions or ⌘+click to switch workspace",
-            "worktreeOther": "Ctrl+click to switch workspace",
-            "worktreeOtherActions": "Click for actions or Ctrl+click to switch workspace"
+            "urlSystemOnlyOther": "Shift+Ctrl+click for system browser"
           },
           "pasteErrors": {
             "imagePasteFailed": "Image paste failed: {{detail}}",
@@ -7694,6 +7790,13 @@
             "attentionTooltip": "Some skill updates were skipped — click to see details",
             "runningSkills_one": "Updating {{count}} skill…",
             "runningSkills_other": "Updating {{count}} skills…"
+          },
+          "UpdateStatusSegment": {
+            "2201df6987": "Update failed — click to see details",
+            "8533c12c3c": "Update failed",
+            "248ee5d8ef": "Orca v{{value0}} downloading… {{value1}}%",
+            "57a29c3b0e": "Update ready",
+            "9d13213a56": "Orca v{{value0}} ready to install"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Updated",
@@ -9471,6 +9574,7 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart Orca",
+          "29c56f30ee": "Check for Updates",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
@@ -11285,6 +11389,16 @@
           "editor_preview_tabs": "Reuse a preview tab when browsing files",
           "confirm_running_work_close": "Confirm before closing active chats or terminals",
           "5cb5475664": "Confirm before closing pinned tabs"
+        },
+        "GeneralSupportSection": {
+          "6922c1fa2b": "Star Orca on GitHub",
+          "964acc6bb4": "Star"
+        },
+        "GeneralUpdateSettingsSection": {
+          "02dc082e70": "Could not start the update download.",
+          "ceb579abaf": "Check for app updates and install a newer Orca version.",
+          "6d27bd46e3": "Check for updates",
+          "externallyManagedVersionAvailable": "Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself."
         },
         "GeneralWorkspaceSettingsSection": {
           "3d538a98f7": "Choose apps for the workspace’s Open in menu.",
@@ -15496,12 +15610,25 @@
           "cardDescription": "Created per workspace from an environment recipe.",
           "setUpRecipes": "Set up recipes"
         },
+        "ReleaseBuildPicker": {
+          "build": "Build",
+          "searchLabel": "Search builds",
+          "searchPlaceholder": "Search builds…",
+          "noMatches": "No matching builds."
+        },
         "ReleaseChannelSection": {
+          "switchFailed": "Could not switch to that build.",
+          "loadingBuilds": "Loading builds…",
+          "noBuilds": "No builds found",
+          "refresh": "Refresh build list",
           "webUnavailable": "Switching builds is only available in the desktop app.",
+          "downloadInstaller": "Download installer",
+          "manualInstallHint": "{{value0}} builds are unsigned on Windows, so the in-app updater cannot install one over a signed build. Run the downloaded installer once — Windows will warn about an unknown publisher — and every later switch, including back to {{stable}}, works from here.",
           "stableLabel": "Stable",
           "rcLabel": "RC",
           "hourlyLabel": "Hourly",
-          "adhocLabel": "Ad hoc"
+          "adhocLabel": "Ad hoc",
+          "devChannelPlatforms": "macOS, Windows, and Linux"
         },
         "VoiceMicrophoneSetting": {
           "systemDefault": "System default",
@@ -17603,7 +17730,6 @@
               "loadFailedOnMachine": "Could not load from {{machine}}: {{detail}}",
               "content": {
                 "755be805f6": "No comments",
-                "751f7c6e5c": "Showing first 100 comments per source",
                 "94557d68e2": "Comments",
                 "3fff651d32": "Add a PR comment",
                 "ea9fd5ed6a": "Start conversation...",
@@ -17618,7 +17744,6 @@
                 "d3923d18fe": "Go to comment",
                 "1abb17aac9": "More",
                 "74c6885b8a": "More comment actions",
-                "cbcc4ab3db": "Showing first 100 checks",
                 "0dca6bfab5": "Open check details",
                 "991f50c7e4": "No checks configured",
                 "checksUnresolvedStripHint": "These checks finished without a pass or fail verdict.",
@@ -22893,15 +23018,6 @@
           "message": "{{name}} no longer accepts this computer. Re-pair to continue.",
           "repaired": "Re-paired with {{name}}."
         }
-      },
-      "UpdateCard": {
-        "3553a8672f": "Details",
-        "ec8fe71cfc": "Update",
-        "downloadingPercent": "Downloading... {{percent}}%",
-        "09a55c39b5": "Installing...",
-        "68b235d264": "Restart to Update",
-        "5194358929": "Hide details",
-        "8bc9e17d8f": "Show details"
       }
     },
     "i18n": {
@@ -24686,7 +24802,9 @@
         "toggleBaselineUnknown": "Current value is unknown; use the Toggle action instead.",
         "afterStartOnly": "This option is only available after the session starts.",
         "valueRequired": "This option requires a value.",
-        "toggleValueKnown": "This option has a known value; choose On or Off instead."
+        "toggleValueKnown": "This option has a known value; choose On or Off instead.",
+        "unsentTerminalText": "The terminal has unsent text that this would erase. Send or clear it, then change effort.",
+        "unreadableTerminalInput": "Changing effort here could erase unsent text in the terminal. Change it in the terminal instead."
       },
       "composerErrors": {
         "goalObjectiveMissing": "Describe the goal after /goal.",
@@ -27083,6 +27201,18 @@
           "body": "Use the tab on the rail’s edge to toggle auto-hide. After the tour, point at the left edge of the window to reveal a hidden rail.",
           "action": "Done"
         }
+      },
+      "unifiedSidebar": {
+        "view": {
+          "title": "Pick your sidebar view",
+          "threads": "Flattened agent list",
+          "workspaces": "Agents grouped by git worktree",
+          "example": "Example",
+          "exampleRedirectTask": "Fix the redirect loop",
+          "exampleTestsTask": "Add login tests",
+          "exampleThemeTask": "Update the theme colors",
+          "done": "Done"
+        }
       }
     },
     "tabGroup": {
@@ -28475,7 +28605,6 @@
     "retryLoad": "Retry loading presets",
     "fullCheckout": "Full checkout",
     "fullShort": "Full",
-    "checkoutPreset": "Checkout preset",
     "search": "Find a preset…",
     "noMatches": "No matching presets.",
     "allFiles": "All repository files",
@@ -28978,6 +29107,7 @@
       "createdBranchSkipped": "Setup didn't run: this workspace's branch has different orca.yaml setup commands than the ones you approved.",
       "runFailed": "Could not start setup.",
       "changedAgain": "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it.",
+      "checkFailed": "Setup didn't run: Orca couldn't check the setup for {{repo}}.",
       "hostUnsupported": "Approved. Update Orca on the workspace host to run setup for an existing workspace.",
       "reviewAction": "Review setup",
       "branchDiffersTitle": "This workspace's branch has different setup commands",
@@ -29648,7 +29778,8 @@
       "title": "Before these projects can move",
       "inProjects": "In {{names}}",
       "skipOne": "Skip {{name}}",
-      "skipMany": "Skip {{n}} projects"
+      "skipMany": "Skip {{n}} projects",
+      "usableUntilRestart": "You can use these projects until Orca restarts. Once this work has ended, choose Move again."
     },
     "repair": {
       "action": "Repair",
@@ -29783,7 +29914,16 @@
       "windowNotSaved": "Nothing was moved, because an Orca window could not save its unsaved text in time. Try again.",
       "windowNotPaused": "Nothing was moved, because Orca could not pause its window “{{window}}”. Try again. If this keeps happening, close that window first.",
       "distroReplaced": "{{distro}} was replaced, restored or imported again since Orca last used it, so nothing was moved. To go on with it as it is now, choose Move to host on the {{distro}} host in Settings.",
-      "distroUnverified": "Orca couldn't check with Windows whether {{distro}} is still the same distro, so nothing was moved. Try again."
+      "distroUnverified": "Orca couldn't check with Windows whether {{distro}} is still the same distro, so nothing was moved. Try again.",
+      "tooLargeRunHistory": "The automation run history of these projects is too large to move in one step ({{size}}, limit {{limit}}).",
+      "tooLargeProjects_one": "The saved state of this project is too large to move in one step ({{size}}, limit {{limit}}).",
+      "tooLargeProjects_other": "The saved state of these {{count}} projects is too large to move in one step ({{size}}, limit {{limit}}).",
+      "tooLargeMostlyRunHistory": "Most of it is automation run history.",
+      "tooLargeRunHistoryStep": "Move fewer projects at a time, or delete automations you no longer need: their run history goes with them.",
+      "tooLargeDetailsStep": "Most of it is workspace details, such as notes and review comments. Move fewer projects at a time, or delete workspaces you no longer need first.",
+      "tooLargeTabsStep": "Move fewer projects at a time, or close unused tabs and clear old terminal history first.",
+      "tooLargeStep": "Move fewer projects at a time.",
+      "notMainWindow": "Moves to a WSL host start in Orca’s main window. If this project is open in its own window, move it back there first."
     },
     "step": {
       "preparing": "Preparing",
@@ -29819,6 +29959,9 @@
       "processRunning": "Stop the program (for example a dev server or editor), then check again.",
       "agentNotResumable": "Exit the agent in its terminal, then check again.",
       "unverifiable": "Wait a moment, then check again. Nothing is stopped to make the move happen.",
+      "closeTerminal": "Close this terminal, then check again.",
+      "closeTerminals": "Close these terminals, then check again.",
+      "endTerminalsNoTab": "Open Resource Manager in the status bar and end the terminals of these projects that have no tab, then check again.",
       "wait": "Wait for it to finish, then check again.",
       "scrollbackTooLarge": "Clear the terminal output in those terminals, then check again."
     },
@@ -29987,7 +30130,13 @@
       "cannotMoveWhy": "Orca no longer opens WSL projects from Windows, and this one can’t move to the {{distro}} host as it is. See why and what you can do, or remove it from Orca. Your files stay where they are.",
       "triesFailed": "The last tries to move projects to the {{distro}} host didn't work.",
       "moveToDrive": "Move to your Windows drive…",
-      "workspaceMoveInSettings": "Orca no longer opens folders inside WSL from Windows. To keep using this workspace, move it to your Windows drive in the project’s settings, under “Project runtime”. You can also open the folder in a WSL terminal, or remove it from Orca (its files stay in WSL)."
+      "workspaceMoveInSettings": "Orca no longer opens folders inside WSL from Windows. To keep using this workspace, move it to your Windows drive in the project’s settings, under “Project runtime”. You can also open the folder in a WSL terminal, or remove it from Orca (its files stay in WSL).",
+      "mainWindowWhy": "Orca no longer opens WSL projects from Windows, and moves to the {{distro}} host start in the main window. Choose “{{action}}” first. Your files stay where they are.",
+      "notInstalledWhy": "WSL no longer lists {{distro}} as installed, so Orca can’t open projects in it. If you install it again under the same name, choose Check again. Otherwise, you can remove this from Orca.",
+      "driveProjectRefusalPaired": "This workspace is inside {{distro}} on another computer, where Orca no longer opens it from Windows. On that computer, remove it from Orca (its files stay in {{distro}}), or open it from a WSL terminal.",
+      "driveRefusalPaired": "Windows-drive projects opened through {{distro}} on another computer are offline. On that computer, open them at their Windows drive path, or remove them from Orca.",
+      "refusalPaired": "Projects in {{distro}} opened from Windows on another computer are offline. On that computer, move them to the {{distro}} host, or remove them from Orca. If {{distro}} uses WSL 1, convert it there first: {{command}}",
+      "removeNotInstalled": "This only removes {{name}} from Orca. Its files were in {{distro}}, which WSL no longer lists as installed."
     },
     "keptEdits": {
       "answerNotSaved": "Orca couldn't save your choice, so this notice stays. Try again.",
@@ -33441,8 +33590,7 @@
         "support": "Support & triage",
         "planning": "Planning & docs",
         "ops": "Ops",
-        "personal": "Personal assistant",
-        "video": "Video"
+        "personal": "Personal assistant"
       },
       "paletteLine": "Bot template",
       "pr-review": {
@@ -33835,16 +33983,6 @@
             "action": "Prep note"
           }
         }
-      },
-      "video-producer": {
-        "name": "Video producer",
-        "line": "Turns an episode brief into a finished vertical video.",
-        "firstChat": "Give me an episode brief. I write plan.md, generate the voiceover and images, build composition/index.html, verify it, and render an MP4. I report the output path, duration, canvas and verify result.",
-        "watches": "Episode briefs and brand assets",
-        "does": "Writes plan.md, generates media, builds the composition, verifies it and renders the MP4.",
-        "reports": "Here, with the MP4 path, duration, canvas and verify result",
-        "example1": "ep-0001: 4s vertical video, voiceover 2.7s, verify PASS 0E/2W.",
-        "example2": "renders/2026-12-09T06-00-28-737Z.mp4 · 1080×1920 · 4.0s."
       }
     },
     "options": {
@@ -35045,7 +35183,6 @@
       "specFormat": "spec-format",
       "incidentTimeline": "incident-timeline",
       "workspaceHygiene": "workspace-hygiene",
-      "videoPipeline": "video-pipeline",
       "lines": {
         "pr-review-checklist": "Read a diff for behaviour changes, missing tests and risky edits; cite each finding.",
         "bug-reproduction": "Write down the exact steps that show the bug before looking for its cause.",
@@ -35059,8 +35196,7 @@
         "status-brief": "Changed, blocked, needs a decision: a brief in under ten lines.",
         "spec-format": "A one-page spec: problem, decision, scope, open questions.",
         "incident-timeline": "Keep a timestamped timeline, then draft a blameless write-up.",
-        "workspace-hygiene": "When a workspace is done or abandoned, and what to check before removing it.",
-        "video-pipeline": "Turn an episode brief into a verified vertical video with HyperFrames: media, composition, verify, render."
+        "workspace-hygiene": "When a workspace is done or abandoned, and what to check before removing it."
       }
     },
     "notices": {
@@ -36016,6 +36152,26 @@
     "createBranchFailed": "Orca couldn't create the branch. Check this repository in a terminal, then try again.",
     "openDiff": "Open diff"
   },
+  "macosUpdateRequirement": {
+    "title": "Orca updates now need macOS {{macos}}",
+    "description": "Orca {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.",
+    "checking": "Checking whether this Mac can upgrade…",
+    "upgradeDescription": "Your Mac can upgrade. Update macOS to get the latest Orca.",
+    "unsupportedDescription": "Apple doesn’t support macOS {{macos}} on this Mac.",
+    "unknownDescription": "We couldn’t confirm an upgrade for this Mac. Apple’s compatibility guide can help.",
+    "whyTitle": "Why is this changing?",
+    "whyIntro": "We updated parts of Orca’s foundation, like Electron and the on-device speech engine, to bring:",
+    "whySecurity": "Ongoing security fixes from Electron and Chromium.",
+    "whyPerformance": "Faster startup and more efficient native API calls.",
+    "whySystemApis": "Support for current macOS notification APIs and secure Keychain storage.",
+    "whyRequirement": "That newer foundation requires macOS {{macos}} or later.",
+    "dismiss": "Got it",
+    "checkingAction": "Checking your Mac…",
+    "updateAction": "How to update macOS",
+    "discussionAction": "Join the discussion",
+    "checkAction": "Check compatibility",
+    "settingsStatus": "Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac."
+  },
   "remoteHostBrowserControl": {
     "title": "{{host}} is controlling a browser tab",
     "description": "Agents on this SSH host can open and use Orca browser tabs in its workspaces. Tabs it controls show its name. You can change this in Settings > SSH.",
@@ -36918,6 +37074,14 @@
     "stopUnconfirmed": "Could not confirm the agent stopped. Retry Delete thread.",
     "closeError": "Could not close the thread.",
     "deleteError": "Could not delete the thread.",
+    "deleteMenu": "Delete Thread",
+    "deleteCountMenu": "Delete {{count}} Threads",
+    "deleteCount": "Delete {{count}} threads",
+    "deleteCountTitle": "Delete {{count}} threads?",
+    "deleteWorkspace": "This closes all tabs, stops running tasks and discards unsent messages. Saved sessions are kept.",
+    "filesKept": "Files made here are kept.",
+    "showFiles": "Show files",
+    "filesStayOnHost": "Files on {{hosts}} are kept.",
     "doneError": "Could not save the thread status.",
     "closed": "Closed",
     "open": "Open",
@@ -36936,6 +37100,7 @@
     "openElsewhere": "That workspace is open in another window. Start the thread there.",
     "loading": "Wait for settings to load and try again.",
     "host": "Threads without a project are unavailable on this host. Start in an open workspace instead.",
+    "hostPending": "Wait for Orca to verify this host, then try again.",
     "homeError": "Could not start a thread without a project.",
     "noAgent": "Choose an available default agent in Settings to start a thread.",
     "moved": "Workspace host changed. Try again.",
@@ -36961,7 +37126,29 @@
     "showMore": "Show more",
     "moreInHistory": "{{count}} more in Session History",
     "limited": "Limited",
-    "unconfirmed": "Unconfirmed"
+    "unconfirmed": "Unconfirmed",
+    "snooze": {
+      "until": "Snooze until",
+      "time": "Time",
+      "pickLater": "Pick a later time",
+      "untilTime": "Snooze until {{time}}",
+      "action": "Snooze thread",
+      "menu": "Snooze",
+      "pick": "Pick a time…",
+      "forHours_one": "{{count}} hour",
+      "forHours_other": "{{count}} hours",
+      "tomorrow": "Tomorrow",
+      "nextWeek": "Next week",
+      "now": "now",
+      "inMinutes": "in {{minutes}}m",
+      "inHours": "in {{hours}}h",
+      "inDays": "in {{days}}d",
+      "wake": "Wake thread",
+      "woke": "Woke",
+      "section": "Snoozed",
+      "wokeFrom": "Woke from snooze",
+      "quarterHour": "15 minutes"
+    }
   },
   "repoBaseRefPicker": {
     "wslDistroStopped": "WSL distro '{{distro}}' is not running.",
@@ -37172,10 +37359,12 @@
     "taskPlaceholderFiles": "Describe a task, @ for files",
     "baseBranchLookupFailedHelp": "Try again, or pick another branch to start from in Options.",
     "missingBaseBranchHelp": "Create an initial commit (for example on main), or pick another branch to start from in Options, then try again.",
+    "moreProjects": "+{{count}} more",
     "projectOrFolder": "Project or folder",
     "clearProject": "Work without a project",
     "startFrom": "Start from",
     "whereSearch": "Search workspaces",
+    "recentPlaces": "Recent",
     "namedPlace": "{{place}} “{{name}}”",
     "findSource": "Search issues, PRs and branches",
     "findGroupSource": "Search issues and PRs",
@@ -37216,6 +37405,10 @@
     "showClosedIssues": "Show closed issues",
     "showClosedPullRequests": "Show merged and closed",
     "noTypedSources": "No issues or pull requests yet",
+    "hostNeedsProject": "Needs a project",
+    "hostChanged": "This host changed. Choose a host again before sending.",
+    "chooseDraftHost": "Choose a host for this draft before sending.",
+    "hostUnavailable": "This host is unavailable. Choose another host.",
     "hostUpdate": {
       "updateAndSend": "Update & send",
       "updateAndStart": "Update & start",
@@ -37256,5 +37449,16 @@
     },
     "alwaysStartNew": "Always start in a new workspace?",
     "alwaysStartLast": "Always start in your last workspace?"
+  },
+  "tabMove": {
+    "busy": "This tab is still starting. Try again in a moment.",
+    "stays": "This tab belongs to its workspace.",
+    "unsaved": "Save this file before moving it to another window.",
+    "alreadyOpen": "This file is already open in that workspace.",
+    "failed": "Could not move the tab to that workspace.",
+    "otherHost": "Tabs can only move between workspaces on the same host.",
+    "menuItem": "Move to Workspace…",
+    "title": "Move Tab to Workspace",
+    "description": "Choose a workspace on the same host."
   }
 }

@@ -3,7 +3,6 @@ import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
-import { markOnboardingProjectAdded } from '@/store/onboarding/onboarding-project-checklist'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
 import { repoCreateErrorText } from './repo-create-error-copy'
@@ -215,10 +214,6 @@ export function useCreateRepo(
                 ? { executionHostId: ownerOptions.executionHostId }
                 : {})
             })
-          }
-          await markOnboardingProjectAdded('addedFolder')
-          if (!isCurrent()) {
-            return
           }
           closeModal()
           await folderHandoff?.onProjectAdded(repo.id, ownerOptions.executionHostId)

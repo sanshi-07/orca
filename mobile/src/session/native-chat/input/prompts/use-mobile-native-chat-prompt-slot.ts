@@ -25,8 +25,6 @@ export function useMobileNativeChatPromptSlot(
     composerScopeKey?: string | null
     draftKey: string | null
     hasAttachments: boolean
-    micActive?: boolean
-    micProcessing?: boolean
   },
   prompt: {
     ask?: AskPrompt | null
@@ -46,12 +44,7 @@ export function useMobileNativeChatPromptSlot(
 ) {
   const focused = useMobileComposerFocused(composer.composerScopeKey)
   const hasDraft = useMobileNativeChatDraftHasText(composer.draftKey)
-  const composerActive =
-    focused ||
-    hasDraft ||
-    composer.hasAttachments ||
-    composer.micActive === true ||
-    composer.micProcessing === true
+  const composerActive = focused || hasDraft || composer.hasAttachments
   const active = activeMobileNativeChatPrompt({ surfaceId: composer.sendSurfaceId, ...prompt })
   const deferral = useMobilePromptTypingDeferral(
     active?.id ?? null,
@@ -97,9 +90,7 @@ export function useMobileNativeChatPromptSlot(
       promptShown: promptShown || !!collapsed?.holdsInput || workerApproval.card !== null,
       ask: prompt.ask,
       askRequiresTerminal: prompt.askRequiresTerminal,
-      permission: prompt.permission,
-      micActive: composer.micActive,
-      micProcessing: composer.micProcessing
+      permission: prompt.permission
     },
     inputRef
   )

@@ -4,14 +4,14 @@ import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../sr
 import type { GitHubProjectRow, LinearFilter } from '../mobile-tasks-view-state-types'
 import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 import type { MobilePalette } from '../../theme/mobile-theme'
-import type { JiraIssue } from '../../../../src/shared/jira/jira-types'
 import type {
   GitHubWorkItem,
   GitLabTodo,
   GitLabWorkItem,
-  RepoSummary
+  RepoSummary,
+  LinearIssue,
+  JiraIssue
 } from '../mobile-tasks-provider-detail-types'
-import type { LinearMobileIssue as LinearIssue } from '../providers/linear/linear-mobile-issue-read'
 
 export function taskTime(value: string): number {
   const time = Date.parse(value)
@@ -136,7 +136,7 @@ export function gitHubTaskSubtitle(item: GitHubWorkItem): string {
 }
 
 export function createGitHubTask(
-  repo: RepoSummary,
+  repo: Pick<RepoSummary, 'id' | 'displayName'>,
   item: Omit<GitHubWorkItem, 'repoId' | 'repoName'>
 ) {
   const source: GitHubWorkItem = { ...item, repoId: repo.id, repoName: repo.displayName }
@@ -167,7 +167,7 @@ function gitLabStatusLabel(item: GitLabWorkItem, t: Translate = translate): stri
 }
 
 export function createGitLabTask(
-  repo: RepoSummary,
+  repo: Pick<RepoSummary, 'id' | 'displayName'>,
   item: Omit<GitLabWorkItem, 'repoId' | 'repoName'>
 ) {
   const source: GitLabWorkItem = { ...item, repoId: repo.id, repoName: repo.displayName }
@@ -280,7 +280,6 @@ export async function mapWithConcurrency<T, R>(
 export function createJiraTask(issue: JiraIssue): Extract<TaskItem, { provider: 'jira' }> {
   const project = issue.project.name.trim() || issue.project.key
   return {
-    // Site-qualify keys because all-sites queries can return colliding issue ids.
     key: `jira:${issue.siteId ?? 'site'}:${issue.id}`,
     provider: 'jira',
     title: issue.title,
@@ -291,7 +290,7 @@ export function createJiraTask(issue: JiraIssue): Extract<TaskItem, { provider: 
   }
 }
 
-export function createLinearTask(issue: LinearIssue): TaskItem {
+export function createLinearTask(issue: LinearIssue): Extract<TaskItem, { provider: 'linear' }> {
   return {
     key: `linear:${issue.workspaceId ?? 'workspace'}:${issue.id}`,
     provider: 'linear',

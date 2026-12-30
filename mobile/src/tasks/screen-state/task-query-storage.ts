@@ -9,7 +9,7 @@ import {
   type PersistedHostFamily,
   type PersistedHostQueryKey
 } from '../../query/host-query-persistence'
-import type { MobileJiraConnection } from '../providers/jira/jira-mobile-connection'
+import type { MobileJiraConnection } from '../mobile-tasks-provider-detail-types'
 import type { TaskHydration, TaskListSnapshot } from './task-queries'
 
 // Kept apart from task-queries so the page's first-paint keys don't pull the Tasks reads into boot.

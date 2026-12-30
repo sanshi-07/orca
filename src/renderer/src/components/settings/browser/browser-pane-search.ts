@@ -3,7 +3,6 @@ import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { getBrowserPaneSearchEntries } from './browser-search'
 import type { BrowserShortcutPlatform } from './routing/browser-terminal-link-action-search'
 import { getBrowserUsePaneSearchEntries } from './use/browser-use-search'
-import { getBrowserPasswordsSearchEntry } from './passwords/browser-passwords-copy'
 import { getBrowserMemorySaverSearchEntry } from './browser-memory-saver-search'
 import { getBrowserExtensionsSearchEntry } from './extensions/browser-extensions-search'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
@@ -53,7 +52,6 @@ export const getRemoteBrowserPaneSearchEntries = createLocalizedCatalog(
 export const getBrowserPaneCombinedSearchEntries = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
     ...getRemoteBrowserPaneSearchEntries(),
-    getBrowserPasswordsSearchEntry(),
     getBrowserExtensionsSearchEntry()
   ]
 )

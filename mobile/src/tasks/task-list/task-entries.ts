@@ -1,4 +1,3 @@
-import { LINEAR_CLOSED_STATE_TYPES } from '../../../../src/shared/linear/issue-types'
 import { foldSearchText } from '../../../../src/shared/locale-lowercase-index'
 import type { TaskItem, TaskListEntry } from '../mobile-tasks-project-workspace-types'
 import { taskTime } from '../item-detail/mobile-tasks-item-mapping'
@@ -91,9 +90,7 @@ export function forYouSections(
     const items = streams
       .flatMap((stream) =>
         stream.items.filter(
-          (item) =>
-            sectionOf(stream, item) === section &&
-            !(item.provider === 'linear' && LINEAR_CLOSED.has(item.source.state.type))
+          (item) => sectionOf(stream, item) === section
         )
       )
       .filter((item) => matches(item, section, words))
@@ -171,24 +168,10 @@ export function otherSourceItems(
       if (item.provider === 'gitlab') {
         return (item.source.type === 'mr') === (tab === 'prs')
       }
-      // A typed search answers with tasks in any state.
-      if (item.provider === 'linear') {
-        const closed = LINEAR_CLOSED.has(item.source.state.type)
-        return closed === (state !== 'open')
-      }
-      if (item.provider === 'jira') {
-        const category = item.source.status.categoryKey
-        if (!stream.query && category === 'undefined') {
-          return (stream.jiraFilter === 'done') === (state !== 'open')
-        }
-        return (category === 'done') === (state !== 'open')
-      }
       return true
     })
   )
 }
-
-const LINEAR_CLOSED: ReadonlySet<string> = new Set(LINEAR_CLOSED_STATE_TYPES)
 
 export const itemEntries = (items: readonly TaskItem[]): TaskListEntry[] =>
   items.map((item) => ({ type: 'item', key: item.key, item }))

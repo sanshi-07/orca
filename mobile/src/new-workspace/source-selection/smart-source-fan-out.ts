@@ -1,8 +1,6 @@
 import { translate } from '../../i18n/mobile-i18n'
-import { linearIssueReadFailureMessage } from '../../../../src/shared/secure-storage/integration-credential-errors'
 import type { GitHubWorkItem } from '../../../../src/shared/github/work-items/work-item-types'
 import type { GitLabWorkItem } from '../../../../src/shared/gitlab/gitlab-types'
-import type { LinearIssue } from '../../../../src/shared/linear/issue-types'
 import type { BaseRefSearchResult } from '../../../../src/shared/repository/repo-types'
 import {
   isSmartWorkspaceSourceQueryWithinLimit,
@@ -12,20 +10,11 @@ import { wslStoppedRefusalWithoutRetry } from '../../../../src/shared/remote-run
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { isGitHubWorkItemsSshRemoteRequiredError } from '../../../../src/shared/github/work-items/work-item-ssh-error'
 import type { MrStateFilter } from './mobile-composer-source-types'
-import type { JiraIssue, JiraSiteSelection } from '../../../../src/shared/jira/jira-types'
-import {
-  searchBranches,
-  searchGitHubItems,
-  searchGitLabItems,
-  searchJiraIssues,
-  searchLinearIssues
-} from './smart-source-search-requests'
+import { searchBranches, searchGitHubItems, searchGitLabItems } from './smart-source-search-requests'
 
 export type SmartFanOutResult = {
   githubItems: GitHubWorkItem[]
   gitlabItems: GitLabWorkItem[]
-  linearIssues: LinearIssue[]
-  jiraIssues: JiraIssue[]
   branches: BaseRefSearchResult[]
   needsGitHubRemote: boolean
   error: string
@@ -34,8 +23,6 @@ export type SmartFanOutResult = {
 const EMPTY: Omit<SmartFanOutResult, 'needsGitHubRemote' | 'error'> = {
   githubItems: [],
   gitlabItems: [],
-  linearIssues: [],
-  jiraIssues: [],
   branches: []
 }
 
@@ -45,14 +32,6 @@ function shouldSearchGitHub(mode: SmartNameMode, githubAvailable: boolean): bool
 
 function shouldSearchGitLab(mode: SmartNameMode, gitlabAvailable: boolean): boolean {
   return gitlabAvailable && (mode === 'smart' || mode === 'gitlab')
-}
-
-function shouldSearchLinear(mode: SmartNameMode, linearAvailable: boolean): boolean {
-  return linearAvailable && (mode === 'smart' || mode === 'linear')
-}
-
-function shouldSearchJira(mode: SmartNameMode, jiraAvailable: boolean): boolean {
-  return jiraAvailable && mode === 'jira'
 }
 
 function shouldSearchBranches(mode: SmartNameMode, query: string): boolean {
@@ -66,11 +45,7 @@ type FanOutArgs = {
   repoId: string | null
   githubAvailable: boolean
   gitlabAvailable: boolean
-  linearAvailable: boolean
-  jiraAvailable: boolean
   mrStateFilter: MrStateFilter
-  linearWorkspaceId: string | null | undefined
-  jiraSiteId: JiraSiteSelection | null | undefined
 }
 
 // Smart mode tolerates individual provider failures; single-provider modes surface them. Preserve provider-order results.
@@ -79,17 +54,7 @@ export async function fanOutSmartSearch(args: FanOutArgs): Promise<SmartFanOutRe
     // Bound outbound searches too: oversized pasted input must never fan out to provider CLIs or SSH hosts.
     return { ...EMPTY, needsGitHubRemote: false, error: '' }
   }
-  const {
-    client,
-    mode,
-    query,
-    repoId,
-    githubAvailable,
-    gitlabAvailable,
-    linearAvailable,
-    jiraAvailable,
-    mrStateFilter
-  } = args
+  const { client, mode, query, repoId, githubAvailable, gitlabAvailable, mrStateFilter } = args
   const isSmart = mode === 'smart'
   const tasks = {
     github:
@@ -100,20 +65,12 @@ export async function fanOutSmartSearch(args: FanOutArgs): Promise<SmartFanOutRe
       shouldSearchGitLab(mode, gitlabAvailable) && repoId
         ? searchGitLabItems(client, repoId, query, mrStateFilter)
         : null,
-    linear: shouldSearchLinear(mode, linearAvailable)
-      ? searchLinearIssues(client, query, args.linearWorkspaceId)
-      : null,
-    jira: shouldSearchJira(mode, jiraAvailable)
-      ? searchJiraIssues(client, query, args.jiraSiteId)
-      : null,
     branches:
       shouldSearchBranches(mode, query) && repoId ? searchBranches(client, repoId, query) : null
   }
-  const [github, gitlab, linear, jira, branches] = await Promise.allSettled([
+  const [github, gitlab, branches] = await Promise.allSettled([
     tasks.github ?? Promise.resolve<GitHubWorkItem[]>([]),
     tasks.gitlab ?? Promise.resolve<GitLabWorkItem[]>([]),
-    tasks.linear ?? Promise.resolve<LinearIssue[]>([]),
-    tasks.jira ?? Promise.resolve<JiraIssue[]>([]),
     tasks.branches ?? Promise.resolve<BaseRefSearchResult[]>([])
   ])
 
@@ -139,12 +96,6 @@ export async function fanOutSmartSearch(args: FanOutArgs): Promise<SmartFanOutRe
   if (gitlab.status === 'rejected') {
     fail(gitlab.reason)
   }
-  if (linear.status === 'rejected') {
-    fail(new Error(linearIssueReadFailureMessage(linear.reason)))
-  }
-  if (jira.status === 'rejected') {
-    fail(jira.reason)
-  }
   if (branches.status === 'rejected') {
     fail(branches.reason)
   }
@@ -153,8 +104,6 @@ export async function fanOutSmartSearch(args: FanOutArgs): Promise<SmartFanOutRe
     ...EMPTY,
     githubItems: github.status === 'fulfilled' ? github.value : [],
     gitlabItems: gitlab.status === 'fulfilled' ? gitlab.value : [],
-    linearIssues: linear.status === 'fulfilled' ? linear.value : [],
-    jiraIssues: jira.status === 'fulfilled' ? jira.value : [],
     branches: branches.status === 'fulfilled' ? branches.value : [],
     needsGitHubRemote,
     error

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import type { AgentType } from '../../../../../../src/shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../../../../../src/shared/native-chat/native-chat-types'
 import { withoutPullRequestEventMessages } from '../../../../../../src/shared/native-chat/transcript/notices/native-chat-pull-request-event'
-import { noteMobileNativeChatSetupRowsSubset } from '../bot-cards/mobile-native-chat-setup-run'
 import { projectMobileNativeChatMessages } from './mobile-native-chat-projection'
 import { mobileNativeChatRowTail } from './mobile-native-chat-row-tail'
 import {
@@ -49,17 +48,13 @@ export function useMobileNativeChatProjection(
   const projected = useProjectedRows(messages, agent, scope)
   // Across the whole chat: a wait's rows and a run's twin card sit in different fold units.
   const rows = useMemo(() => {
-    const folded = foldProjectedRunCards(projected)
-    noteMobileNativeChatSetupRowsSubset(folded, projected)
-    return folded
+    return foldProjectedRunCards(projected)
   }, [projected])
   return useMemo(() => {
     if (showsCiResultLines) {
       return rows
     }
-    const filtered = withoutPullRequestEventMessages(rows)
-    noteMobileNativeChatSetupRowsSubset(filtered, rows)
-    return filtered
+    return withoutPullRequestEventMessages(rows)
   }, [rows, showsCiResultLines])
 }
 

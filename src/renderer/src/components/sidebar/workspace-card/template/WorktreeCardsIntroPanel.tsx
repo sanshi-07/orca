@@ -1,11 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePortalContainer } from '@/components/ui/portal-container-context'
-import { ContextualTourArrow } from '@/components/contextual-tours/ContextualTourArrow'
-import {
-  watchContextualTourFloatingPosition,
-  type ContextualTourFloatingPosition
-} from '@/components/contextual-tours/contextual-tour-floating-position'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 
 // Below this much room right of the sidebar the note drops under the first row instead of clipping.
@@ -175,29 +170,43 @@ export function WorktreeCardsIntroPanel({
   const anchor = useCardTarget(band)
   const layout = useAnchorLayout(anchor)
   const panelRef = useRef<HTMLElement | null>(null)
-  const arrowRef = useRef<SVGSVGElement | null>(null)
-  const [position, setPosition] = useState<ContextualTourFloatingPosition | null>(null)
+  const [panelStyle, setPanelStyle] = useState<React.CSSProperties>({
+    left: 0,
+    top: 0,
+    visibility: 'hidden'
+  })
+  const [placed, setPlaced] = useState(false)
   const side = layout?.side
 
   useLayoutEffect(() => {
-    const panel = panelRef.current
-    const arrow = arrowRef.current
-    if (!anchor || !panel || !arrow || !side) {
+    if (!anchor || !side) {
       return
     }
-    // Why no reset to hidden on side changes: hiding the note would blur a focused tile.
-    return watchContextualTourFloatingPosition({
-      arrowElement: arrow,
-      floatingElement: panel,
-      panelHost: null,
-      preferredPlacement: side,
-      alignStart: true,
-      targetElement: anchor,
-      onPosition: setPosition
-    })
-  }, [anchor, side])
-
-  const placed = position !== null
+    const measure = (): void => {
+      const rect = anchor.getBoundingClientRect()
+      const width = layout?.width ?? MAX_WIDTH
+      const left =
+        side === 'right'
+          ? rect.right + SIDE_GAP
+          : Math.max(VIEWPORT_PADDING, Math.min(rect.left, window.innerWidth - width - VIEWPORT_PADDING))
+      const top =
+        side === 'right'
+          ? Math.max(VIEWPORT_PADDING, Math.min(rect.top, window.innerHeight - 120))
+          : rect.bottom + SIDE_GAP
+      setPanelStyle({ left, top, width, visibility: 'visible' })
+      setPlaced(true)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(anchor)
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', measure, true)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', measure, true)
+    }
+  }, [anchor, side, layout?.width])
   const initialFocusTriedRef = useRef(false)
   useLayoutEffect(() => {
     // Why after placement: a still-hidden note can't take focus.
@@ -244,10 +253,7 @@ export function WorktreeCardsIntroPanel({
       data-paints-over-native-views=""
       // Why z-[47]: above floating terminal (45) and its toggle (46), below dialogs/sheets (50) and popovers/menus/tooltips.
       className="fixed z-[47] rounded-[14px] border border-(--notice-border) bg-(--notice-surface) text-[13px] text-popover-foreground shadow-notice dark:border-foreground/[0.26]"
-      style={{
-        ...(position?.panelPosition ?? { left: 0, top: 0, visibility: 'hidden' }),
-        width: layout?.width ?? MAX_WIDTH
-      }}
+      style={panelStyle}
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || isImeOwnedKeyboardEvent(event.nativeEvent)) {
           return
@@ -258,12 +264,6 @@ export function WorktreeCardsIntroPanel({
         onEscape()
       }}
     >
-      <ContextualTourArrow
-        arrowRef={arrowRef}
-        placement={position?.panelPlacement ?? side ?? 'right'}
-        style={position?.arrowPosition ?? { visibility: 'hidden' }}
-        className="fill-(--notice-surface) stroke-(--notice-border) dark:stroke-foreground/[0.26]"
-      />
       <div className="scrollbar-sleek max-h-[calc(100vh-24px)] overflow-y-auto px-4 py-3.5">
         {children}
       </div>

@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     watches: 'Slack channels you pick',
     does: 'Lists unanswered questions with links, and notes which already have a Linear issue.',
     reports: 'Here, every 2 hours on weekdays',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'unanswered',
@@ -41,7 +41,7 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     watches: 'Slack feedback channels',
     does: 'Groups feedback into themes with quotes and counts, and links existing Linear issues.',
     reports: 'Here, Mondays at 9 AM',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-themes',
@@ -70,18 +70,9 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     watches: 'The Slack channel where bugs are reported',
     does: 'Drafts a Linear issue with repro steps for each bug report; files it once approved.',
     reports: 'Here, when a bug is reported',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [],
-    events: [
-      {
-        id: 'bug-posted',
-        name: 'When someone posts in your bugs channel: draft an issue',
-        source: 'slack',
-        event: 'message',
-        prompt:
-          'Someone posted in the bugs channel. If it reports a bug, draft an issue with the issue-triage skill: title, steps, expected and actual result, and any likely duplicate. Post the draft here; file it only after my owner approves.'
-      }
-    ],
+    events: [],
     skills: ['issue-triage'],
     example: [
       'Drafted: “Terminal freezes after sleep on macOS 27”, steps from the thread.',
@@ -99,7 +90,7 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     watches: 'New issues in the repos you pick',
     does: 'Proposes labels and duplicates, and lists missing details, for each new issue.',
     reports: 'Here, when an issue is opened',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
     events: [
       {

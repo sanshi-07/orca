@@ -28,7 +28,6 @@ import { useMobileNativeChatQuietTurns } from './mobile-native-chat-quiet-turns'
 import { useMobileNativeChatQuietAnswers } from './use-mobile-native-chat-quiet-answers'
 import { mobileNativeChatLiveLinePlacement } from './mobile-native-chat-live-line-placement'
 import { useMobileNativeChatTurnEffects } from './use-mobile-native-chat-turn-effects'
-import { noteMobileNativeChatSetupRowsSubset } from '../bot-cards/mobile-native-chat-setup-run'
 import { structuredAgentTurnOpeningSendPending } from '../../../../../../src/shared/agent-session/view/structured-agent-session-turn-timing'
 import type {
   MobileNativeChatLiveLine,
@@ -71,7 +70,6 @@ export function useMobileNativeChatTurnDisclosure({
     const ordered = membership
       ? nativeChatRowsInDrawOrder(messages, membership.drawOrder)
       : messages
-    noteMobileNativeChatSetupRowsSubset(ordered, messages)
     return {
       ordered,
       rows: foldBotTurnNotes(ordered, turnKeys, isWorking ? membership?.liveTurnKey : undefined),
@@ -176,7 +174,7 @@ export function useMobileNativeChatTurnDisclosure({
   )
   const liveReasoningId = line?.reasoning?.message.id
   const { effectProps, drawn } = useMobileNativeChatTurnEffects(
-    { rows, setupRows: ordered, turnKeys, inLiveWorkingTurn, isWorking },
+    { rows, turnKeys, inLiveWorkingTurn, isWorking },
     answers.undrawnRows,
     quiet?.ids,
     receipts

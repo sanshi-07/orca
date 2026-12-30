@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Pull requests, checks and workspaces',
     does: 'Keeps a short readiness list: failing checks, pull requests waiting for review, open blockers.',
     reports: 'Here, weekday mornings',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'readiness-list',
@@ -41,7 +41,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Pull requests merged since the last release',
     does: 'Drafts release notes for users in three groups: new, fixed, changed.',
     reports: 'Here, when you ask',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
     events: [],
     skills: ['release-notes-style'],
@@ -58,7 +58,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Check runs in the repos you pick',
     does: 'Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.',
     reports: 'Here, Mondays at 9 AM and when a check fails',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'flaky-list',
@@ -98,7 +98,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Calls from your deploy tool',
     does: 'Summarizes each deploy from the pull requests it shipped, and flags failed ones.',
     reports: 'Here, after each deploy',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
     events: [
       {

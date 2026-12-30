@@ -22,7 +22,6 @@ import {
   ActiveSettingsSectionProvider
 } from '../section-layout/SettingsSection'
 import { SettingsContentScrollElementProvider } from './settings-content-scroll-element'
-import { useSettingsSetupGuideProgress } from '../setup-guide/settings-setup-guide-progress'
 import { SettingsSidebar } from '../navigation/SettingsSidebar'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
@@ -141,7 +140,6 @@ function SettingsNavigation({
   browseLabel: string
 }): React.JSX.Element {
   const t = useTranslate()
-  const setupGuideProgress = useSettingsSetupGuideProgress()
   const { model, interactions, navigation, actions, view } = context
   const { compact, navigationOpen, setNavigationOpen, browseButtonRef, searchInputRef } =
     interactions
@@ -156,7 +154,6 @@ function SettingsNavigation({
     <PickedSettingsHostProvider value={pickedHostName}>
       <SettingsSidebar
         settings={model.settings}
-        setupGuideProgress={setupGuideProgress}
         activeSectionId={model.activeSectionId}
         activeCheckout={view.activeCheckout}
         revealRequestTick={model.pendingNavRequestTick}
@@ -324,7 +321,7 @@ export function renderSettingsPage(
               'mx-auto flex w-full flex-col px-3 pt-6 sm:px-8',
               navigation.activePageSectionIds.length > 1 ? 'gap-16' : 'gap-6',
               view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
-              view.isFocusedSetupGuidePane || view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
+              view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
             )}
           >
             {navigation.visibleNavSections.length === 0 ? (

@@ -92,11 +92,11 @@ export type BotTemplate = {
 
 /** Connector names as product names; never translated. */
 export const BOT_CONNECTOR_NAMES: Record<BotPackageConnector, string> = {
+  composio: 'Composio',
   github: 'GitHub',
-  slack: 'Slack',
-  linear: 'Linear',
   google: 'Google',
-  composio: 'Apps'
+  linear: 'Linear',
+  slack: 'Slack'
 }
 
 export const BOT_TEMPLATES: readonly BotTemplate[] = [

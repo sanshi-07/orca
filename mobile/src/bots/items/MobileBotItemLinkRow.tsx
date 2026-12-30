@@ -28,7 +28,10 @@ import type { Translate } from '../../i18n/mobile-i18n'
 import { openExternalLink } from '../../platform/external-links/external-link'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { prStateColor } from '../../worktree/row-presentation/WorktreeMetaGlyphs'
-import { MobileConnectorLogo } from '../connectors/MobileConnectorSourceIcon'
+import {
+  isMobileConnectorSource,
+  MobileConnectorLogo
+} from '../connectors/MobileConnectorSourceIcon'
 import { botWorkerStateWord, MobileBotWorkerRow } from '../chat-tree/MobileBotWorkerRow'
 
 const ICON = 15
@@ -241,7 +244,7 @@ export function MobileBotItemLinkRow({
           compactText
           title={entry.title}
           leading={
-            entry.brand ? (
+            entry.brand && isMobileConnectorSource(entry.brand) ? (
               <MobileConnectorLogo source={entry.brand} />
             ) : (
               <Link2 size={ICON} color={colors.textMuted} />

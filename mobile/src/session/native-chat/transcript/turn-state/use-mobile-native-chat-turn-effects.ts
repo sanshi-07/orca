@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from 'react'
 import type { NativeChatMessage } from '../../../../../../src/shared/native-chat/native-chat-types'
-import { mobileNativeChatEarlierSetupRows } from '../bot-cards/mobile-native-chat-setup-run'
 import { mobileNativeChatTurnEffects } from '../projection/mobile-native-chat-turn-effects'
 import { useMobileNativeChatBotAnswers } from '../../mobile-native-chat-bot-identity'
 import { mobileNativeChatSettledReplyActions } from './mobile-native-chat-reply-actions'
@@ -11,14 +10,11 @@ import type { MobileNativeChatTurnRow } from '../projection/use-mobile-native-ch
 export function useMobileNativeChatTurnEffects(
   {
     rows,
-    setupRows = rows,
     turnKeys,
     inLiveWorkingTurn,
     isWorking
   }: {
     rows: readonly NativeChatMessage[]
-    /** Draw-ordered rows before note/image folds (neither touches Google setup status lines). */
-    setupRows?: readonly NativeChatMessage[]
     turnKeys: readonly (string | undefined)[]
     inLiveWorkingTurn: (index: number) => boolean
     isWorking: boolean
@@ -73,13 +69,10 @@ export function useMobileNativeChatTurnEffects(
       ),
     [rows, turnKeys, replyActionIndices, undrawn, quietIds, receipts]
   )
-  const earlierSetupRows = useMemo(() => mobileNativeChatEarlierSetupRows(setupRows), [setupRows])
   const undrawnRows = useMemo(
     () =>
-      effects.hidden.size + earlierSetupRows.size > 0
-        ? new Set([...undrawn, ...effects.hidden, ...earlierSetupRows])
-        : undrawn,
-    [undrawn, effects, earlierSetupRows]
+      effects.hidden.size > 0 ? new Set([...undrawn, ...effects.hidden]) : undrawn,
+    [undrawn, effects]
   )
   const othersInReply = useMemo(
     () =>

@@ -33,8 +33,6 @@ import { cancelBrowserSessionCookieScrollFrames } from './profiles/browser-sessi
 import { BrowserNewProfileDialog } from './profiles/BrowserNewProfileDialog'
 import { BrowserExtensionsSection } from './extensions/BrowserExtensionsSection'
 import { getBrowserExtensionsSearchEntry } from './extensions/browser-extensions-search'
-import { BrowserPasswordsSection } from './passwords/BrowserPasswordsSection'
-import { getBrowserPasswordsSearchEntry } from './passwords/browser-passwords-copy'
 import {
   createBrowserHomePageDraftState,
   resolveBrowserHomePageDraftState
@@ -133,7 +131,6 @@ export function BrowserPane({
   const showProfileScope = matchesSettingsSearch(searchQuery, [browserSearchEntries[12]])
   const showLinkRoutingBackground = matchesSettingsSearch(searchQuery, [browserSearchEntries[13]])
   const showLinkPlacement = matchesSettingsSearch(searchQuery, [browserSearchEntries[14]])
-  const showPasswords = matchesSettingsSearch(searchQuery, [getBrowserPasswordsSearchEntry(t)])
   // Browser tabs run in this desktop app; the web client has none to free.
   const showMemorySaver =
     !isWebClientLocation() &&
@@ -243,10 +240,6 @@ export function BrowserPane({
     })
   }
 
-  const showPasswordsSection =
-    showPasswords &&
-    !isWebClientLocation() &&
-    selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID
   const showExtensions =
     matchesSettingsSearch(searchQuery, [getBrowserExtensionsSearchEntry()]) &&
     selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID
@@ -366,7 +359,7 @@ export function BrowserPane({
         </SettingsGroup>
       ) : null}
 
-      {showCookies || showPasswordsSection || showExtensions ? (
+      {showCookies || showExtensions ? (
         <SettingsGroup>
           {showCookies ? (
             <BrowserSessionCookiesSection
@@ -387,16 +380,6 @@ export function BrowserPane({
                   browserSuggestSignInImport: settings.browserSuggestSignInImport === false
                 })
               }
-            />
-          ) : null}
-
-          {/* The vault lives on this computer only, so it follows the local host's profiles. */}
-          {showPasswordsSection ? (
-            <BrowserPasswordsSection
-              browserProfileId={activeBrowserSessionProfileId}
-              profileLabel={activeBrowserSessionProfileLabel}
-              settings={settings}
-              updateSettings={updateSettings}
             />
           ) : null}
 

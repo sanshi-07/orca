@@ -11,16 +11,12 @@ export type ComposerBaseState = {
   branchNameOverride?: string
 }
 
-// Linear selections retain workspace/org routing needed to relink the issue at create time.
-
 export type SmartNameSelectionKind =
   | 'github-pr'
   | 'github-issue'
   | 'gitlab-mr'
   | 'gitlab-issue'
   | 'branch'
-  | 'linear'
-  | 'jira'
 
 export type SmartNameSelection = Omit<WorkspaceSourceSelection, 'kind'> & {
   kind: SmartNameSelectionKind

@@ -4,7 +4,6 @@ import { cn } from '@/lib/class-names'
 import { focusAtEnd } from '@/lib/text-input/focus/editable-target'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { NativeChatDictationButton } from '../../../native-chat/composer/controls/NativeChatDictationButton'
 import {
   MULTI_REPLY_ROW,
   MultiReplyNumber,
@@ -12,7 +11,6 @@ import {
   QUICK_REPLY_SLOT,
   QuickReplyKey
 } from './BotItemQuickReplyKey'
-import type { useBotItemOtherDictation } from './use-bot-item-other-dictation'
 
 /** The Other… row. Clicking anywhere on it types into it, as on a field. */
 export function BotItemQuickReplyOtherField({
@@ -22,7 +20,6 @@ export function BotItemQuickReplyOtherField({
   multi,
   value,
   onChange,
-  dictation: { dictation, showButton, recordSelection },
   sendDisabled,
   onSend,
   onSendToBox
@@ -34,7 +31,6 @@ export function BotItemQuickReplyOtherField({
   multi: boolean
   value: string
   onChange: (words: string) => void
-  dictation: ReturnType<typeof useBotItemOtherDictation>
   sendDisabled: boolean
   onSend: () => void
   onSendToBox: () => void
@@ -84,7 +80,6 @@ export function BotItemQuickReplyOtherField({
             ? 'placeholder:text-[color-mix(in_srgb,var(--foreground)_60%,var(--muted-foreground))]'
             : 'placeholder:text-muted-foreground'
         )}
-        onSelect={(event) => recordSelection(event.currentTarget)}
         onChange={(event) => {
           const input = event.currentTarget
           const next = input.value.replace(/[\r\n\u2028\u2029]/g, ' ')
@@ -93,7 +88,6 @@ export function BotItemQuickReplyOtherField({
             input.value = next
             input.setSelectionRange(caret, caret)
           }
-          recordSelection(input, next)
           onChange(next)
           if (
             event.nativeEvent instanceof InputEvent &&
@@ -116,19 +110,6 @@ export function BotItemQuickReplyOtherField({
           }
         }}
       />
-      {showButton ? (
-        <span className={QUICK_REPLY_SLOT}>
-          <NativeChatDictationButton
-            compact
-            disabled={dictation.dictationDisabled}
-            isDictating={dictation.isDictating}
-            isHoldMode={dictation.isDictationHoldMode}
-            onToggle={dictation.toggleDictation}
-            onHoldStart={dictation.startHoldDictation}
-            onHoldEnd={dictation.stopHoldDictation}
-          />
-        </span>
-      ) : null}
       {!multi && value.trim() ? (
         <span className={QUICK_REPLY_SLOT}>
           <button

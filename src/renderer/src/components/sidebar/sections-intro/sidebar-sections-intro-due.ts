@@ -6,7 +6,6 @@ import { sidebarPreviewActive } from '#shared/settings/sidebar-sections-intro'
 
 export const SIDEBAR_SECTIONS_INTRO_BLOCKERS = [
   'activeView',
-  'activeContextualTourId',
   'activeModal',
   'startPages',
   'appRailIntroStage',
@@ -18,7 +17,6 @@ export function sidebarSectionsIntroBlocked(
   state: Pick<AppState, (typeof SIDEBAR_SECTIONS_INTRO_BLOCKERS)[number]>
 ): boolean {
   return (
-    state.activeContextualTourId !== null ||
     state.activeModal !== 'none' ||
     selectStartPageShown(state) ||
     state.appRailIntroStage !== null ||
@@ -28,13 +26,6 @@ export function sidebarSectionsIntroBlocked(
 }
 
 export function sidebarSectionsIntroDue(settings: AppState['settings']): boolean {
-  return (
-    sidebarPreviewActive(settings?.sidebarSectionsIntro) ||
-    (settings?.sidebarSectionsIntro === 'ready' &&
-      settings.showProjectsSection === undefined &&
-      settings.showBotsSection === undefined &&
-      settings.showThreadsSection === undefined &&
-      (settings.experimentalUnifiedSidebar !== true ||
-        settings.unifiedSidebarView?.showProjectsSection === undefined))
-  )
+  // The Unified sidebar intro replaces this offer, but an open preview can still finish.
+  return sidebarPreviewActive(settings?.sidebarSectionsIntro)
 }

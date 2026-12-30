@@ -2,7 +2,7 @@ import { useMobileSessionFoundation } from './use-mobile-session-foundation'
 import { useMobileSessionScreenState } from './use-mobile-session-screen-state'
 import { useMobileSessionTerminalRuntime } from '../terminal/session/use-mobile-session-terminal-runtime'
 import { useMobileSessionFeedbackCapabilities } from './use-mobile-session-feedback-capabilities'
-import { useMobileSessionNativeChatDictation } from './use-mobile-session-native-chat-dictation'
+import { useMobileSessionNativeChat } from './use-mobile-session-native-chat'
 import { useMobileSessionItemLink } from './use-mobile-session-item-link'
 import type { MobileSessionGroups } from './mobile-session-groups'
 import { useMobileSessionTabGroups } from './use-mobile-session-tab-groups'
@@ -19,7 +19,6 @@ export function useMobileSessionController(): MobileSessionGroups {
     diffNotes,
     creation,
     sheets,
-    dictationSettings,
     toastState,
     liveInputDraft
   } = useMobileSessionScreenState({ route })
@@ -54,31 +53,25 @@ export function useMobileSessionController(): MobileSessionGroups {
     liveInput,
     deferredActions
   })
-  const sendLiveTerminalInput = (handle: string, bytes: string) =>
-    liveInput.sendLiveTerminalInputRef.current(handle, bytes)
   const itemLink = useMobileSessionItemLink(feedback.showToast)
-  const { visiblePanes, nativeChat, dictationControls, subscriptions } =
-    useMobileSessionNativeChatDictation(
-      {
-        route,
-        connection,
-        tabState,
-        terminalState,
-        diffNotes,
-        sheets,
-        dictationSettings,
-        connectionRefs,
-        panes,
-        streams,
-        selection,
-        liveInput,
-        hostFeatures,
-        feedback
-      },
-      paneTerminalHandles,
-      sendLiveTerminalInput,
-      itemLink
-    )
+  const { visiblePanes, nativeChat, subscriptions } = useMobileSessionNativeChat(
+    {
+      route,
+      connection,
+      tabState,
+      terminalState,
+      diffNotes,
+      connectionRefs,
+      panes,
+      streams,
+      selection,
+      liveInput,
+      hostFeatures,
+      feedback
+    },
+    paneTerminalHandles,
+    itemLink
+  )
   const state = {
     route,
     connection,
@@ -92,7 +85,6 @@ export function useMobileSessionController(): MobileSessionGroups {
     diffNotes,
     creation,
     sheets,
-    dictationSettings,
     toastState,
     liveInputDraft,
     hostDetails,
@@ -108,7 +100,6 @@ export function useMobileSessionController(): MobileSessionGroups {
     deferredActions,
     hostFeatures,
     feedback,
-    dictationControls,
     nativeChat,
     subscriptions
   }

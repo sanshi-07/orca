@@ -1984,25 +1984,6 @@
       "text": "Metin",
       "name": "Tuşta gösterilecek ad"
     },
-    "dictationSetupSheet": {
-      "description": "Bir model indirin veya seçin ve eşleştirilmiş bilgisayarda sesli yazmayı etkinleştirin — tümünü buradan yapabilirsiniz.",
-      "download": "İndir",
-      "hostUpdateFeature": "Sesli yazma daha yeni bir sürüm gerektirir.",
-      "downloadFailed": "İndirme tamamlanamadı",
-      "downloadModel": "{{model}} modelini indir",
-      "enabled": "Sesli yazma etkin",
-      "inUse": "Kullanımda",
-      "loadFailed": "Yüklenemedi",
-      "modelExtracting": "{{details}} · arşivden çıkarılıyor…",
-      "modelProgress": "{{details}} · %{{progress}}",
-      "modelSize": "{{size}} MB",
-      "recommended": "Önerilen",
-      "selectFailed": "Model seçilemedi",
-      "title": "Sesli yazmayı ayarlayın",
-      "updateFailed": "Güncellenemedi",
-      "use": "Kullan",
-      "useModel": "{{model}} modelini kullan"
-    },
     "diffReviewBody": {
       "binaryDiff": "İkili Diff",
       "binaryMessage": "Bu dosya mobilde metin olarak görüntülenemez.",
@@ -2173,20 +2154,14 @@
       "blankTerminal": "Boş Terminal"
     },
     "newWorktreeFormSheet": {
-      "agent": "Ajan",
-      "connectTarget": "Hedefe bağlan",
-      "connectTargetFirst": "Önce hedefe bağlanın",
       "noProjectsFound": "Proje bulunamadı",
       "note": "Not",
       "notePlaceholder": "Bir not yazın",
-      "workspaceName": "Çalışma alanı adı",
-      "options": "Seçenekler",
       "startFrom": "Başlangıç noktası",
       "loadingProjects": "Projeler yükleniyor…",
-      "newWorkspace": "Yeni çalışma alanı",
-      "create": "Oluştur",
       "branchChoiceNeedsNewerOrca": "Dal seçmek daha yeni bir sürüm gerektirir.",
-      "noProjectsYet": "Henüz proje yok"
+      "noProjectsYet": "Henüz proje yok",
+      "connectTargetFirst": "Önce hedefe bağlanın"
     },
     "newWorktreeModal": {
       "remoteRepository": "Uzak repository",
@@ -2194,17 +2169,11 @@
       "agentDetectionPending": "Yüklü ajanlar kontrol ediliyor…"
     },
     "newWorktreeModalDrawers": {
-      "agent": "Ajan",
-      "project": "Proje",
       "runOn": "Çalıştırma yeri",
       "addProject": "Proje ekle…"
     },
     "newWorktreeProjectTargetFields": {
-      "project": "Proje",
-      "runOn": "Çalıştırma yeri",
-      "selectProject": "Bir proje seçin",
-      "selectRunTarget": "Çalıştırma yerini seçin",
-      "where": "Nerede"
+      "selectProject": "Bir proje seçin"
     },
     "prSidebar": {
       "loading": "Pull request yükleniyor…",
@@ -2281,7 +2250,7 @@
       "branchName": "Branch adı",
       "derivedFromName": "Addan türetilir",
       "name": "Ad",
-      "workspaceName": "Çalışma alanı adı"
+      "automaticName": "Otomatik"
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "Kaynakları aramak için repository'yi bağlayın.",
@@ -2296,8 +2265,6 @@
     },
     "smartWorkspaceSourceField": {
       "openSelectedSource": "Seçili kaynağı aç",
-      "searchPlaceholder": "Bir ad yazın veya kaynak arayın",
-      "optionalLabel": "İsteğe bağlı",
       "clearSelectedSource": "Seçili kaynağı temizle"
     },
     "smartWorkspaceSourceRow": {
@@ -2344,15 +2311,6 @@
       "wslAccountConfirmMessage": "Bu işlem, WSL {{distro}} üzerindeki {{identity}} hesabı için kazanılmış bir sıfırlama hakkı kullanır ve uygun hız sınırı pencerelerini hemen sıfırlar.",
       "wslSelectedAccount": "WSL {{distro}} üzerindeki seçili yönetilen hesap",
       "wslSelectedAccountConfirmMessage": "Bu işlem, WSL {{distro}} üzerindeki seçili yönetilen hesap için kazanılmış bir sıfırlama hakkı kullanır ve uygun hız sınırı pencerelerini hemen sıfırlar."
-    },
-    "voiceModelList": {
-      "deleteModel": "{{label}} modelini sil",
-      "downloadModel": "{{label}} modelini indir",
-      "modelExtracting": "{{size}} · çıkarılıyor…",
-      "modelProgress": "{{size}} · %{{progress}}",
-      "modelSize": "{{size}} MB",
-      "recommended": "Önerilen",
-      "delete": "Sil"
     },
     "workspaceDetailPlaceholder": {
       "description": "Terminalini burada açmak için kenar çubuğundan bir çalışma alanı seçin.",
@@ -2916,86 +2874,6 @@
       "invalidEndpoint": "geçersiz uç nokta"
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Orca'yı güncelleyin.",
-      "cloudModelNeedsKey": "OpenAI anahtarı gerekli",
-      "openAiCompatibleLabel": "OpenAI uyumlu",
-      "inUseNeedsUpdate": "Dikte şu anda başka bir cihazda kullanılıyor. Her iki cihazdan da dikte etmek için {{update}}.",
-      "deleteFailed": "Model silinemedi",
-      "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Orca uygulamasını güncelleyin.",
-      "downloadFailed": "İndirme başlatılamadı",
-      "loadFailed": "Dikte modelleri yüklenemedi",
-      "modelBusy": "Başka bir cihaz farklı bir konuşma modeliyle dikte ediyor. O bitince tekrar deneyin.",
-      "repairRequired": "Dikteyi kullanmak için bu telefonu bilgisayarla yeniden eşleştirin.",
-      "serverUpdateRequired": "Sesli dikteyi kullanmak için bu sunucudaki Orca'yı güncelleyin.",
-      "sessionLimit": "Bu bilgisayarda çok fazla cihaz dikte ediyor. Biri bitince tekrar deneyin.",
-      "sessionLost": "Diktenin bilgisayarla bağlantısı kesildi. Yeniden deneyin.",
-      "updateFailed": "Dikte ayarları güncellenemedi",
-      "connectionTooSlow": "Bağlantı sesli dikte için fazla yavaş. Bağlantı iyileştiğinde yeniden deneyin.",
-      "modelInUse": "Bu konuşma modeli şu anda meşgul. Biraz bekleyip tekrar deneyin.",
-      "modelNotDownloadable": "Bu konuşma modeli indirilemiyor.",
-      "modelUnknown": "Bu konuşma modeli artık kullanılamıyor.",
-      "modelNotDeletable": "Bu konuşma modeli silinemiyor.",
-      "dictationUnavailable": "Sesli dikte şu anda kullanılamıyor."
-    },
-    "controls": {
-      "start": "Dikte et",
-      "starting": "Dikte başlatılıyor",
-      "stop": "Durdur ve ekle",
-      "finishing": "Dikte tamamlanıyor",
-      "cancel": "Dikteyi iptal et",
-      "meterOnPhone": "Kaydediliyor, {{duration}}, bu telefonda",
-      "meterOn": "Kaydediliyor, {{duration}}, {{computer}} üzerinde",
-      "meterOnComputer": "Kaydediliyor, {{duration}}, bilgisayarda",
-      "meter": "Kaydediliyor, {{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}} saniye",
-      "durationSeconds_other": "{{count}} saniye",
-      "durationMinutes_one": "{{count}} dakika",
-      "durationMinutes_other": "{{count}} dakika",
-      "discard": "Kaydı sil",
-      "retry": "Dikteyi yeniden dene",
-      "retryShort": "Yeniden dene"
-    },
-    "status": {
-      "finishingOn": "{{computer}} üzerinde tamamlanıyor",
-      "finishingOnComputer": "Bilgisayarda tamamlanıyor",
-      "movedTo": "{{computer}} cihazına geçildi",
-      "movedToComputer": "Bilgisayara geçildi"
-    },
-    "failure": {
-      "connectionLost": "Bağlantı kesildi",
-      "connectionSlow": "Bağlantı çok yavaş",
-      "phoneStopped": "Bu telefonda durdu",
-      "stopped": "Dikte durdu",
-      "recordingKept": "Kayıt saklandı"
-    },
-    "announce": {
-      "typedInto": "{{target}} içine yazıldı",
-      "insertedIn": "{{target}} içine eklendi",
-      "listeningOnPhone": "Dinleniyor. Bu telefonda yazıya dökülüyor.",
-      "listeningOn": "Dinleniyor. {{computer}} üzerinde yazıya dökülüyor.",
-      "listeningOnComputer": "Dinleniyor. Bilgisayarda yazıya dökülüyor.",
-      "finishing": "Tamamlanıyor.",
-      "inserted": "Eklendi.",
-      "cancelled": "Dikte iptal edildi.",
-      "movedTo": "Bu telefon yazıya dökmeyi bıraktı. {{computer}} üzerinde devam ediliyor.",
-      "movedToComputer": "Bu telefon yazıya dökmeyi bıraktı. Bilgisayarda devam ediliyor.",
-      "stoppedKept": "Dikte durdu. {{reason}}. Kaydınız saklandı.",
-      "stoppedKeptGeneric": "Dikte durdu. Kaydınız saklandı.",
-      "stillListening": "Dinlemeye devam ediliyor."
-    },
-    "pill": {
-      "open": "Aç",
-      "listening": "Dinleniyor",
-      "starting": "Başlatılıyor",
-      "finishing": "Tamamlanıyor",
-      "stopped": "Dikte durdu",
-      "label": "{{target}} için dikte, {{duration}}",
-      "hint": "Geri dönmek için iki kez dokunun"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "Oturuma dön",
@@ -3004,7 +2882,6 @@
       "emptyState": "Dosya bulunamadı",
       "loadFailed": "Dosyalar yüklenemedi",
       "title": "Dosyalar",
-      "truncatedList": "{{worktreeLabel}} - İlk 5000 dosya gösteriliyor",
       "loading": "Dosyalar yükleniyor…",
       "searching": "Aranıyor…",
       "searchPlaceholder": "Dosyalarda ara",
@@ -3276,9 +3153,6 @@
       "addAccountsOnComputer": "Bilgisayarınızdaki Orca’da Ayarlar → AI Sağlayıcı Hesapları bölümünden hesap ekleyin.",
       "openComputerAccountsHint": "Bu bilgisayarın hesaplarını açar"
     },
-    "bottomBar": {
-      "newWorkspace": "Yeni çalışma alanı"
-    },
     "sections": {
       "tasks": "Görevler"
     },
@@ -3332,19 +3206,20 @@
     "search": {
       "placeholder": "Ara veya yeni başlat",
       "start": "Başlat",
-      "newWorkspace": "Yeni çalışma alanı",
       "newBot": "Yeni bot",
       "workspaces": "Çalışma alanları",
       "agents": "Ajanlar",
       "noResults": "“{{query}}” ile eşleşen Bots, çalışma alanı veya ajan yok.",
-      "hint": "Tüm bilgisayarlarda Bots, çalışma alanları ve ajanlar arasında arama yapın."
+      "hint": "Tüm bilgisayarlarda Bots, çalışma alanları ve ajanlar arasında arama yapın.",
+      "newThreadOrWorkspace": "Yeni ileti dizisi veya çalışma alanı"
     },
     "start": {
       "title": "Başlat",
       "sideChatWith": "Yan sohbet başlat",
       "allBots": "Tüm Bots",
       "search": "Ara",
-      "noBots": "Bot yok"
+      "noBots": "Bot yok",
+      "hold": "Botlar için basılı tutun"
     },
     "more": {
       "tasksNeedsComputer": "Görevlerini görmek için bir bilgisayar bağlayın",
@@ -3376,21 +3251,9 @@
         "useTool": "{{tool}} kullanmak istiyor"
       },
       "moreWaiting": "{{count}} tane daha bekliyor"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "Mikrofon kaydı başlatılamadı"
     },
-    "useMobileDictation": {
-      "inputClosed": "Bu oturum artık girdi kabul etmediği için sesli dikte durdu. Tekrar deneyin.",
-      "microphoneInitFailed": "Mikrofon başlatılamadı",
-      "microphoneInterrupted": "Mikrofon kesintisi nedeniyle sesli dikte durdu. Tekrar deneyin.",
-      "microphonePermissionDenied": "Mikrofon izni reddedildi",
-      "noSpeech": "Konuşma algılanmadı.",
-      "phoneUnavailable": "Bu telefonda dikte hazır değil. Ses ayarlarından indirin veya Otomatik’i seçin.",
-      "phoneFailed": "Bu telefonda dikte çalışmayı durdurdu. Tekrar deneyin.",
-      "phoneBusy": "Bu telefonda dikte hâlâ başlatılıyor. Birazdan tekrar deneyin."
+    "bottomBar": {
+      "new": "Yeni"
     }
   },
   "host": {
@@ -3647,7 +3510,7 @@
       "activeFilters_one": "Çalışma alanı seçenekleri ({{count}} etkin filtre)",
       "activeFilters_other": "Çalışma alanı seçenekleri ({{count}} etkin filtre)",
       "search": "Ara",
-      "newWorkspace": "Yeni çalışma alanı"
+      "new": "Yeni"
     },
     "identity": {
       "hostNotFound": "Sunucu bulunamadı"
@@ -3688,8 +3551,9 @@
     }
   },
   "newWorkspace": {
-    "hostPicker": {
-      "newWorkspaceOn": "Çalışma Alanı İçin Sunucu"
+    "sent": {
+      "ready": "Hazır",
+      "unconfirmed": "Çalışma alanı doğrulanamadı"
     },
     "loadingDrawer": {
       "downloadProgress": "İndiriliyor… {{progress}}",
@@ -3699,6 +3563,7 @@
     "createdSetupReview": {
       "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Orca’yı güncelleyin.",
       "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının orca.yaml dosyası, siz inceledikten sonra yeniden değişti.",
+      "changedAfterClose": "Kurulum çalıştırılmadı: Bu çalışma alanının orca.yaml dosyası, onayladığınızdan farklı.",
       "runFailed": "Kurulum başlatılamadı."
     },
     "groupProjects_one": "Grup · {{count}} proje",
@@ -3716,6 +3581,61 @@
     },
     "projectTargets": {
       "hostsConfigured": "{{count}} ana makine yapılandırıldı"
+    },
+    "launcher": {
+      "draftLoadFailed": "Taslağınız yüklenemedi",
+      "taskUnconfirmed": "Orca görevin gönderildiğini doğrulayamadı. Yeniden göndermeden önce çalışma alanını kontrol edin.",
+      "draftSaveFailed": "Taslak değişiklikleri kaydedilemedi. Yeniden göndermeden önce çalışma alanını kontrol edin.",
+      "draftKept": "Taslağınızı bulmak için “Yeni çalışma alanı”nı yeniden açın.",
+      "promptNeedsUpdate": "Başlatırken görev göndermek için o bilgisayardaki Orca’yı güncelleyin.",
+      "taskNotSent": "Görev gönderilmedi. Taslağınızı bulmak için “Yeni çalışma alanı”nı yeniden açın.",
+      "newWorkspace": "Yeni çalışma alanı",
+      "messageBot": "{{name}} için mesaj yazın",
+      "terminalTakesNoTask": "Boş bir terminal açar",
+      "prompt": "Bir görev tanımlayın",
+      "promptOrBot": "Bir görev tanımlayın veya @ ile bot seçin",
+      "allProjects": "Tüm projeler",
+      "placeGone": "Bir çalışma alanı seçin",
+      "noteTag": "Not: {{note}}",
+      "placeGoneNotice": "Bu çalışma alanı artık yok. Nerede başlayacağınızı seçin.",
+      "searchProjects": "Proje ara",
+      "searchWorkspaces": "Çalışma alanlarında ara",
+      "projectLabel": "Proje: {{name}}",
+      "runsOn": "{{name}} üzerinde çalışır",
+      "startIn": "Başlangıç yeri: {{name}}",
+      "detailsChanged": "Çalışma alanı ayarları, değiştirildi",
+      "details": "Çalışma alanı ayarları",
+      "removeTag": "{{name}} öğesini kaldır",
+      "add": "Dosya, sorun ve daha fazlasını ekle",
+      "gitlab": "GitLab issue'ları ve MR'ları",
+      "branches": "Branch'ler",
+      "attachmentHostChanged": "Bu dosyalar başka bir bilgisayarda. Önceki bilgisayara dönün veya ekleri kaldırıp yeniden ekleyin.",
+      "filesStayed": "Dosyalar hâlâ {{name}} üzerinde.",
+      "machine": "Bilgisayar: {{name}}",
+      "agent": "Ajan ve model: {{name}}",
+      "setupAsk": "Kurulum betiği çalıştırılsın mı?",
+      "setupRun": "Çalıştır",
+      "setupSkip": "Atla",
+      "defaultBranch": "Varsayılan branch",
+      "bot": "Bot",
+      "searchModelsAndBots": "Model ve bot ara",
+      "searchModels": "Modelleri ara",
+      "bots": "Botlar",
+      "defaultModel": "Varsayılan model",
+      "noAgent": "Ajan yok",
+      "noMatches": "“{{query}}” ile eşleşen sonuç yok",
+      "mainCheckout": "Ana checkout",
+      "projectFolder": "Proje klasörü",
+      "messageABot": "Bir bota mesaj gönder",
+      "threadNeedsNewerOrca": "Mevcut bir çalışma alanında ajan başlatmak daha yeni bir sürüm gerektirir.",
+      "botGone": "Bu bot artık kullanılamıyor. Bunu kimin yapacağını seçin.",
+      "mayHaveOpened": "Açılmış olabilir. Yeniden denemeden önce o çalışma alanını kontrol edin.",
+      "start": "Başlat",
+      "noProject": "Proje yok",
+      "noProjectNeedsNewerOrca": "Projesiz başlamak için daha yeni bir sürüm gerekir.",
+      "noProjectNeedsUpdate": "Orca’yı güncelle",
+      "startWithoutProject": "Projesiz başla",
+      "updateForNoProject": "Projesiz başlamak için o bilgisayardaki Orca’yı güncelleyin."
     }
   },
   "notifications": {
@@ -4691,10 +4611,7 @@
     },
     "terminalLiveInputStatus": {
       "listening": "Dinliyor",
-      "preparingMic": "Mikrofon hazırlanıyor",
       "processing": "İşleniyor",
-      "releaseMicHint": "Durdurmak için mikrofonu bırakın",
-      "startingMic": "Mikrofon başlatılıyor",
       "uploading": "Yükleniyor…"
     },
     "bulkTabClose": {
@@ -4794,13 +4711,6 @@
       "saved": "Kaydedildi",
       "saveNoteFailed": "{{name}} kaydedilemedi",
       "saveNotesFailed": "{{count}} not kaydedilemedi"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "Dikte metni eklenemedi",
-      "insertFailedCopied": "Dikte metni eklenemediği için panoya kopyalandı",
-      "inserted": "Dikte metni eklendi",
-      "stoppedAtCloudLimit": "Dikte, 10 dakikalık bulut sınırında durduruldu.",
-      "stoppedAfterSilenceSeconds": "{{seconds}} saniyelik sessizlikten sonra durduruldu"
     },
     "useNativeChatStop": {
       "stopNotSent": "Durdurma isteği gönderilemedi",
@@ -5142,8 +5052,7 @@
       "subtitle": "Doğrudan terminale göndermek için bir kayda dokunun.",
       "clear": "Geçmişi temizle",
       "emptyTitle": "Henüz geçmiş yok",
-      "emptyMessage": "Dikte ve gönderilen sohbet mesajları burada görünür.",
-      "dictation": "Dikte",
+      "emptyMessage": "Gönderilen sohbet mesajları burada görünür.",
       "chat": "Sohbet",
       "delete": "Sil",
       "deleteEntry": "Kaydı sil",
@@ -5247,7 +5156,6 @@
       "notifications": "Bildirimler",
       "terminal": "Terminal",
       "troubleshooting": "Sorun Giderme",
-      "voice": "Ses",
       "chat": "Sohbet",
       "updateAvailable": "Güncelleme mevcut"
     },
@@ -5314,45 +5222,6 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Sözde dil (en-XA)"
-    },
-    "voiceSettingsScreen": {
-      "connectDesktop": "Ses ayarlarını yönetmek için bir masaüstüne bağlanın.",
-      "deleteFailed": "Silinemedi",
-      "autoMode": "Otomatik",
-      "downloadFailed": "İndirme tamamlanamadı",
-      "holdMode": "Basılı Tut",
-      "loadFailed": "Ses ayarları yüklenemedi",
-      "loadFailedMessage": "Ses ayarları yüklenemedi.",
-      "noneSelected": "Seçim yok",
-      "selectModelFailed": "Model seçilemedi",
-      "title": "Ses",
-      "toggleMode": "Aç/kapat",
-      "updateFailed": "Güncellenemedi",
-      "loading": "Ses ayarları yükleniyor…",
-      "toggleModeHint": "Başlatmak için dokunun, durdurmak için yeniden dokunun",
-      "holdModeHint": "Basılı tutarken konuşun",
-      "autoModeHint": "Başlatmak ve durdurmak için dokunun; bilgisayardaki kısayolu basılı tutun",
-      "dictation": "Dikte",
-      "mode": "Mod",
-      "model": "Model",
-      "runsOn": "{{name}} üzerinde çalışır",
-      "dictationOffFooter": "Sohbetlerde ve terminallerde yazmak yerine konuşun.",
-      "swipeToDelete": "İndirilen modeli silmek için sola kaydırın.",
-      "hostUpdateFeature": "Ses ayarları daha yeni bir sürüm gerektirir."
-    },
-    "voiceTranscribeOn": {
-      "heading": "Yazıya dökme yeri",
-      "automatic": "Otomatik",
-      "phone": "Bu telefon",
-      "computer": "Bilgisayar",
-      "phoneReady": "Bu telefonda hazır",
-      "phoneNeedsDownload": "Dil indirmesi gerekiyor",
-      "phoneDownloading": "İndiriliyor… %{{progress}}",
-      "phoneUnsupported": "Bu telefonda kullanılamıyor",
-      "download": "Bu telefona indir",
-      "downloadSize": "Yaklaşık {{size}} MB",
-      "phoneChecking": "Kontrol ediliyor…",
-      "footer": "Otomatik mod, mümkün olduğunda bu telefonu kullanır."
     },
     "nativeChatText": {
       "heading": "Metin",
@@ -5873,13 +5742,9 @@
       "planModelUnavailable": "“{{model}}” modeli {{label}} için kullanılamıyor.",
       "planModelWithoutThinking": "“{{model}}” modeli düşünme çabası düzeyini desteklemiyor.",
       "planThinkingLevelInvalid": "“{{level}}” düşünme düzeyi {{model}} için geçerli değil.",
-      "commandTemplateEmptyDictationCleanup": "Dikte düzeltmesi için komut şablonu boş.",
       "claudeCliCannotRunToolFree": "Claude Code'un güncellenmesi gerekiyor.",
-      "dictationCleanupAgentUnsupported": "Yapay zekâ ile düzeltme için Ayarlar -> Ses -> Düzeltme bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "agentCannotGenerateDictationCleanup": "“{{agent}}” ajanı dikte düzeltmesini desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
       "agentAccountPrepareFailed": "Commit mesajı oluşturmak için seçilen ajan hesabı hazırlanamadı.",
-      "branchNameEmptyAfterSanitization": "Oluşturulan branch adı temizleme sonrasında boş kaldı.",
-      "dictationReturnedNoText": "{{agent}} hiçbir metin döndürmedi."
+      "branchNameEmptyAfterSanitization": "Oluşturulan branch adı temizleme sonrasında boş kaldı."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Ajan başlatılamadı"
@@ -10094,6 +9959,10 @@
       },
       "telegram": {
         "message": "Bir Telegram mesajı geldiğinde"
+      },
+      "teams": {
+        "mentioned": "Microsoft Teams’te sizden bahsedildiğinde",
+        "message": "Bir Microsoft Teams mesajı geldiğinde"
       }
     },
     "chatStartFailed": "Sohbet başlatılamadı",
@@ -10200,6 +10069,13 @@
         "groupsHeading": "{{service}} grupları",
         "peopleIn": "{{org}} içindeki kişiler",
         "noMatchWithGroups": "“{{query}}” ile eşleşen grup veya kişi bulunamadı"
+      }
+    },
+    "teams": {
+      "whoCanAsk": {
+        "place": "{{name}} ekipleri",
+        "notYet": "Teams’te {{name}} asistanına kimlerin soru sorabileceğini seçmek için önce kurulumu tamamlayın.",
+        "noMatchDetail": "Yalnızca {{name}} ile ortak olduğunuz bir ekipteki kişiler eklenebilir. Diğer herkes size sormasını söyleyen özel bir not alır."
       }
     }
   },

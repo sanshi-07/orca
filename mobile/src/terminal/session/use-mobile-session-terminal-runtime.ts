@@ -83,8 +83,6 @@ export function useMobileSessionTerminalRuntime(
     typeof Keyboard.addListener
   > | null>(null)
   const sessionTabActionSheetRequestSeqRef = useRef(0)
-  // The terminal a dictation started in, so its words land there after a switch.
-  const dictationRouteContextRef = useRef<{ readonly handle: string } | null>(null)
   const terminalUnsubsRef = useRef<Map<string, () => void>>(new Map())
   const subscribingHandlesRef = useRef<Set<string>>(new Set())
   // Track explicit user terminal opens across deferred WebView-ready/layout retries until subscribe sends.
@@ -251,7 +249,6 @@ export function useMobileSessionTerminalRuntime(
       liveInputFocusTimerRef,
       sendLiveTerminalInputRef,
       onLiveInputSendFailureRef,
-      dictationRouteContextRef,
       clearPendingLiveInputCommit,
       flushPendingLiveInputBeforeExternalSend,
       handleLiveInputAccessoryBytes,

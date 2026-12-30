@@ -1,9 +1,7 @@
 import React from 'react'
-import { Globe, Loader2, LogIn, LogOut, MessageSquareText, Settings } from 'lucide-react'
-import { appStoreActions } from '@/store/actions'
+import { Globe, Loader2, LogIn, LogOut, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import {
@@ -14,14 +12,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
-import type {
-  HelpMenuController,
-  SetupMilestones
-} from '@/components/sidebar/chrome/help-menu-controller'
-import {
-  HelpExternalMenuItems,
-  MilestonesMenuItemContent
-} from '@/components/sidebar/chrome/HelpMenuItems'
+import type { HelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
+import { HelpExternalMenuItems } from '@/components/sidebar/chrome/HelpMenuItems'
 import { cancelOrcaSignIn } from '@/components/orca-profiles/OrcaSignInProgress'
 import { refocusTriggerIfFocusLost } from './app-rail-menu-focus'
 import type { AppRailAccount } from './AppRailAccountMenu'
@@ -31,7 +23,6 @@ const ACCOUNT_ACTION_ROW_CLASS = 'min-h-8'
 export type AppRailAccountMenuContentProps = {
   account: AppRailAccount | null
   help: HelpMenuController
-  milestones: SetupMilestones | null
   settingsActive: boolean
   settingsLabel: string
   onOpenSettings: () => void
@@ -42,8 +33,7 @@ export type AppRailAccountMenuContentProps = {
 
 export function AppRailAccountMenuContent({
   account,
-  help,
-  milestones,
+  help: _help,
   settingsActive,
   settingsLabel,
   onOpenSettings,
@@ -67,14 +57,6 @@ export function AppRailAccountMenuContent({
     Boolean(orcaProfileSignInProgress?.link)
   )
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
-  // Orca Account is a desktop-only Settings section; keep the identity row static on paired Web.
-  const canOpenOrcaAccount = !isWebClientLocation()
-
-  const openOrcaAccount = (): void => {
-    appStoreActions.openSettingsTarget({ pane: 'orca-account', repoId: null })
-    onOpenSettings()
-  }
-
   const identityContent = account ? (
     <>
       <span aria-hidden className="flex size-3.5 shrink-0 items-center justify-center">
@@ -117,11 +99,7 @@ export function AppRailAccountMenuContent({
       }}
     >
       {account ? (
-        canOpenOrcaAccount ? (
-          <DropdownMenuItem onSelect={openOrcaAccount}>{identityContent}</DropdownMenuItem>
-        ) : (
-          <div className="flex min-w-0 items-center gap-2 px-2.5 py-[5px]">{identityContent}</div>
-        )
+        <div className="flex min-w-0 items-center gap-2 px-2.5 py-[5px]">{identityContent}</div>
       ) : canSignIn ? (
         <DropdownMenuItem
           disabled={signingIn && !canCancelSignIn}
@@ -150,7 +128,6 @@ export function AppRailAccountMenuContent({
           ) : null}
         </DropdownMenuItem>
       ) : null}
-      {milestones ? <MilestonesMenuItemContent milestones={milestones} progress="badge" /> : null}
       <DropdownMenuItem
         className={ACCOUNT_ACTION_ROW_CLASS}
         onSelect={onOpenSettings}
@@ -159,13 +136,6 @@ export function AppRailAccountMenuContent({
         <Settings className="size-3.5" />
         {settingsLabel}
         {settingsShortcut ? <DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut> : null}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        className={ACCOUNT_ACTION_ROW_CLASS}
-        onSelect={help.itemProps.onOpenFeedback}
-      >
-        <MessageSquareText className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
       </DropdownMenuItem>
       <DropdownMenuSub>
         <DropdownMenuSubTrigger className={ACCOUNT_ACTION_ROW_CLASS}>

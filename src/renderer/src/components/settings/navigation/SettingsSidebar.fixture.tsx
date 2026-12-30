@@ -23,7 +23,6 @@ import {
 import { BotFaceIcon } from '@/components/icons/BotFaceIcon'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import type { SettingsSetupGuideProgress } from '../setup-guide/settings-setup-guide-progress'
 import { useTranslate } from '@/i18n/use-translate'
 import { buildSettingsPageRows, buildSettingsPageNavGroups } from './settings-pages'
 import { buildSettingsNavigationMetadata } from './build-settings-navigation-metadata'
@@ -155,14 +154,12 @@ function SidebarShell({
   emptyProjects = false,
   narrow = false,
   activeSectionId = 'agents',
-  setupGuideProgress,
   withBots = false
 }: {
   height?: number
   emptyProjects?: boolean
   narrow?: boolean
   activeSectionId?: string
-  setupGuideProgress?: SettingsSetupGuideProgress
   withBots?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
@@ -191,7 +188,6 @@ function SidebarShell({
           }
           searchCandidates={MOCK_SEARCH_CANDIDATES}
           searchAutoFocus={false}
-          setupGuideProgress={setupGuideProgress}
           onBack={() => {}}
           onSelectSection={() => {}}
           onOpenSearchResult={() => {}}
@@ -203,13 +199,6 @@ function SidebarShell({
       </div>
     </div>
   )
-}
-
-const MOCK_ONBOARDING_PROGRESS: SettingsSetupGuideProgress = {
-  ready: true,
-  doneCount: 2,
-  total: 5,
-  firstIncompleteStepId: null
 }
 
 const DEFAULT_SETTINGS = getDefaultSettings('/tmp/mock-home')
@@ -301,7 +290,7 @@ export const scrolled = defineFixture({
 
 export const onboardingRest = defineFixture({
   width: 520,
-  render: () => <SidebarShell setupGuideProgress={MOCK_ONBOARDING_PROGRESS} />,
+  render: () => <SidebarShell />,
   interact: async (frame) => {
     await i18n.changeLanguage('en')
     await new Promise((resolve) => requestAnimationFrame(resolve))
@@ -329,7 +318,7 @@ export const onboardingRest = defineFixture({
 
 export const onboardingScrolled = defineFixture({
   width: 520,
-  render: () => <SidebarShell setupGuideProgress={MOCK_ONBOARDING_PROGRESS} />,
+  render: () => <SidebarShell />,
   interact: async (frame) => {
     await i18n.changeLanguage('en')
     await new Promise((resolve) => requestAnimationFrame(resolve))

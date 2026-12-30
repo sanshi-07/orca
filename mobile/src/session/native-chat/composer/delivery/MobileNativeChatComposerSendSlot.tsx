@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import { mobileNativeChatComposerStylesSheet as stylesSheet } from '../field/mobile-native-chat-composer-styles'
 import type { NativeChatSendFollowUp } from '../../../../../../src/shared/native-chat/input/composer/native-chat-follow-up-behavior'
@@ -12,12 +11,10 @@ import {
 } from './MobileNativeChatSendButton'
 import type { MobileNativeChatSteerHead } from '../menus/use-mobile-native-chat-composer-tray'
 import type { MobileNativeChatSteerChordPreview } from '../field/use-mobile-native-chat-steer-chord-preview'
-import { useMobileNativeChatDictationFailed } from '../dictation/MobileNativeChatDictationLeading'
 import { useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileStopAfterSendGuard } from './use-mobile-stop-after-send-guard'
 
-/** Send's slot outside a queued edit: the mic while empty or after a failed dictation, beside Send
- *  once a draft exists, beside Stop where Send can't deliver, or beside a held Cmd/Ctrl preview. */
+/** Send's slot outside a queued edit, beside Stop where Send can't deliver, or a held Cmd/Ctrl preview. */
 export function MobileNativeChatComposerSendSlot({
   value,
   draftScopeKey,
@@ -30,8 +27,6 @@ export function MobileNativeChatComposerSendSlot({
   sendDisabled,
   attaching,
   stop,
-  mic,
-  micLive,
   onSend,
   onWidth
 }: {
@@ -44,22 +39,17 @@ export function MobileNativeChatComposerSendSlot({
   canSend: boolean
   sending: boolean
   sendDisabled: boolean
-  /** An attachment or dictation still on its way. */
+  /** An attachment still on its way. */
   attaching: boolean
   stop: { onStop?: () => void; held: boolean } | null
-  /** The composer's mic; null where the chat has no dictation. */
-  mic: ReactNode
-  /** Dictation is starting, recording or transcribing: the mic keeps the slot. */
-  micLive: boolean
   onSend: (intent?: MobileNativeChatSendIntent, keepFocus?: boolean) => void
   /** The slot's width, which the idle pill's field stops short of. */
   onWidth: (width: number) => void
 }): React.JSX.Element | null {
   const styles = useThemedStyles(stylesSheet)
   const guardStop = useMobileStopAfterSendGuard(sending, draftScopeKey)
-  const dictationFailed = useMobileNativeChatDictationFailed()
   const showsStop = mobileNativeChatComposerShowsStop({
-    canStop: stop !== null && !micLive,
+    canStop: stop !== null,
     sendBlocked: sendDisabled,
     canSend,
     sending,
@@ -68,22 +58,14 @@ export function MobileNativeChatComposerSendSlot({
     attachmentCount
   })
   const stopping = showsStop && stop !== null
-  const hasDraft = value.trim() !== '' || attachmentCount > 0
-  // Send yields to the mic while empty or after a failed recording; once a draft exists, both sit side by side.
-  const micHoldsSlot = dictationFailed || (!hasDraft && !sending)
   const preview =
-    !micLive &&
-    !dictationFailed &&
-    steerChord.preview &&
-    (steerChord.preview === 'steer-queued' || canSend)
-  const control = stopping ? 'stop' : mic !== null && micHoldsSlot ? null : 'send'
+    steerChord.preview && (steerChord.preview === 'steer-queued' || canSend)
+  const control = stopping ? 'stop' : 'send'
   return (
     <View
       style={styles.trailingControls}
       onLayout={(event) => onWidth(event.nativeEvent.layout.width)}
     >
-      {/* Always first, so a held mic is never remounted when Send, Stop or a preview comes or goes mid-hold. */}
-      {mic}
       {preview && steerChord.preview ? (
         // As desktop, the preview takes Send's slot at once, with no ease.
         <MobileNativeChatSteerPreviewButton

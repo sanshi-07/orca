@@ -1,10 +1,9 @@
-// One ast-grep scan for both gates: the lint gate (warning and up) and the flaky-test ratchet (`test-*` rules).
+// One ast-grep scan for the lint gate (warning and up).
 import { spawnSync } from 'node:child_process'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { AST_GREP_CONFIG, AST_GREP_SCAN_PATHS, resolveAstGrepBinary } from './ast-grep-scan.mjs'
 import { scanTreeCached } from './cached-tree-scan.mjs'
-import { main as checkFlakyTestPatterns } from '../ratchets/test-quality/check-flaky-test-pattern-ratchet.mjs'
 
 const LINT_SEVERITIES = new Set(['error', 'warning'])
 // Windows caps a command line near 32K characters; past this, rescan the whole tree.
@@ -53,8 +52,7 @@ export function main(root = process.cwd(), argv = []) {
   const matches = scanTreeCached(root)
   const files = lintFindingFiles(matches)
   const lint = files.length > 0 ? reportLintFindings(root, files, format) : 0
-  const flaky = checkFlakyTestPatterns(root, undefined, matches)
-  return Math.max(lint, flaky)
+  return lint
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

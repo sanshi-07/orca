@@ -83,7 +83,6 @@ const SHARED_PACKAGE_PREFIXES = [
   'skills/',
   'resources/build/',
   'resources/native-chat-visuals/',
-  'resources/onboarding/',
   'resources/plugins/',
   'resources/skills/',
   // The packaged CLI ships tsc output beside node_modules, so any CLI module's imports can break it (#48778).
@@ -194,6 +193,7 @@ export const WINDOWS_PACKAGE_PREFIXES = [
   'src/main/pty/process-retirement/windows-',
   'src/main/startup/windows-install-permissions/',
   'src/main/startup/windows-startup/',
+  'src/main/startup/quit/windows-administrator-restart.ts',
   'src/main/windows/'
 ]
 
@@ -216,6 +216,7 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/git/worktrees/removal/worktree-removal-real-git.test.ts',
   'src/main/git/worktrees/removal/detached-worktree-removal-real-git.test.ts',
   'src/main/git/worktrees/removal/windows-worktree-removal-real-git.test.ts',
+  'src/main/avatar-generation/avatar-generation-capability.win32.test.ts',
   'src/main/text-generation/execution/source-control-agent-launch.win32.test.ts',
   'src/main/cli/wsl/wsl-cli-powershell-boundary.test.ts',
   'src/main/orca-profiles/profile-index-store.test.ts',
@@ -304,6 +305,7 @@ const WINDOWS_BOUNDARY_PREFIXES = [
   'src/main/ssh/system-transport/system-ssh-termination',
   'src/main/text-generation/execution/source-control-agent-launch',
   'src/main/text-generation/execution/source-control-agent-termination',
+  'src/main/startup/quit/windows-administrator-restart.ts',
   'src/main/windows/',
   'src/shared/agent-launch/startup/setup-agent-sequencing',
   'src/shared/agent-launch/startup/windows-powershell-prompt-quotes',

@@ -4,7 +4,6 @@ import { syncPaneOutputCadences } from '../../pty-transport/renderer-active-pty'
 import { useTerminalPaneExpandEvent } from '../../layout/expand/use-terminal-pane-expand-event'
 import { useTerminalPaneFocusEvent } from '../../input/focus/use-terminal-pane-focus-event'
 import { useTerminalProgrammaticPasteEvent } from '../../input/paste/use-terminal-programmatic-paste-event'
-import { useTerminalDictationInsertEvent } from '../../input/paste/use-terminal-dictation-insert-event'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { SchedulePanePrewarm } from '@/lib/pane-manager/terminal-rendering/pane-webgl-prewarm'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
@@ -309,6 +308,4 @@ export function useTerminalPaneGlobalEffects({
   })
 
   useTerminalProgrammaticPasteEvent({ tabId, managerRef, paneTransportsRef })
-
-  useTerminalDictationInsertEvent({ isActiveRef, managerRef, paneTransportsRef, tabId, worktreeId })
 }

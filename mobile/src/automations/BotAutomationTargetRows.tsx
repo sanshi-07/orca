@@ -19,7 +19,6 @@ import type { PickerOption } from '../components/sheets/PickerModal'
 import { FieldTextInput } from '../components/composer-input/FieldTextInput'
 import { SwitchRow } from '../host-screen/workspace-options/workspace-option-rows'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { MobileConnectorSourceIcon } from '../bots/connectors/MobileConnectorSourceIcon'
 import { botAgentLabel } from '../bots/core/mobile-bot-sheet-copy'
 import type { PhoneBot } from '../bots/core/host-bots-operations'
 import { automationStylesSheet } from './automation-styles'
@@ -154,15 +153,6 @@ export function BotAutomationTargetRows(props: {
             value: 'channel' as const,
             label: t('automations.botTarget.resultsToChannel', 'A channel'),
             renderIcon: icon(Hash)
-          }
-        ]
-      : []),
-    ...(bot.linear || choice === 'linear'
-      ? [
-          {
-            value: 'linear' as const,
-            label: t('automations.botTarget.resultsToLinear', 'A Linear issue'),
-            renderIcon: () => <MobileConnectorSourceIcon source="linear" size={16} />
           }
         ]
       : []),

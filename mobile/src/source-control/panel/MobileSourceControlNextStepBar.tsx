@@ -35,7 +35,6 @@ import type {
   MobileNextStepTone
 } from './mobile-source-control-next-step'
 import { stylesSheet } from '../mobile-source-control-styles'
-import { useMobileDictationClearance } from '../../dictation/mobile-dictation-host-context'
 import { NextStepBarBodySwap, nextStepBarFrameStylesSheet } from './next-step-bar-frame'
 
 const ICONS: Record<MobileNextStepIcon, LucideIcon> = {
@@ -98,9 +97,6 @@ export function MobileSourceControlNextStepBar({
   // The bar rides the keyboard only for its own commit box; for any other field it steps aside.
   const lift = composerFocused && view.kind === 'composer' ? keyboardLift : 0
   const hidden = (view.kind === 'hidden' && !notice) || (keyboardLift > 0 && lift === 0)
-  const [barHeight, setBarHeight] = useState(0)
-  // A dictation pill floats above this bar instead of over its buttons.
-  useMobileDictationClearance(hidden ? 0 : barHeight + lift)
   // Once the bar has hidden (a commit's refresh, the first load), its next body rises in.
   const [hiddenBefore, setHiddenBefore] = useState(hidden)
   if (hidden && !hiddenBefore) {
@@ -119,7 +115,6 @@ export function MobileSourceControlNextStepBar({
   return (
     <View
       onLayout={(event) => {
-        setBarHeight(event.nativeEvent.layout.height)
         onHeightChange(event.nativeEvent.layout.height)
       }}
       style={[

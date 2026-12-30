@@ -14,9 +14,7 @@ const RUN_ELSEWHERE = new Set([
   // Needs the PR diff base; the cross-version-wire job runs it.
   'check-runtime-launcher-protocol-ratchet.mjs',
   // Its own background preflight step, so it overlaps lint and typecheck.
-  'check-main-sync-spawn-ratchet.mjs',
-  // ast-grep-gates.mjs checks it from the ast-grep lint scan instead of scanning again.
-  'check-flaky-test-pattern-ratchet.mjs'
+  'check-main-sync-spawn-ratchet.mjs'
 ])
 /** These count a change against its base, so they cannot run in a clone that has no main, such as --single-branch. */
 const COMPARE_WITH_BASE = new Set([

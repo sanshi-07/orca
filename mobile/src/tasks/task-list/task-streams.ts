@@ -5,10 +5,10 @@ import {
   type PersistedHostQueryKey
 } from '../../query/host-query-persistence'
 import { getTaskPresetQuery } from '../../../../src/shared/work-items/task-preset-query'
+import { parseJiraIssueUrl } from '../../../../src/shared/jira/jira-issue-url'
+import { parseGitLabIssueOrMRLink } from '../../../../src/shared/new-workspace/gitlab-links'
 import type { TaskProvider } from '../../../../src/shared/work-items/task-providers'
-import type { JiraIssueFilter } from '../../../../src/shared/jira/jira-types'
 import type { GitLabFilter, GitLabView } from '../mobile-tasks-view-state-types'
-import type { TaskListReadInput } from './task-list-read'
 import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 import type { GitHubRepoSources } from '../mobile-tasks-provider-detail-types'
 import type { TaskListSnapshot } from '../screen-state/task-queries'
@@ -29,8 +29,6 @@ export type TaskStream = {
   gitlabView?: GitLabView
   gitlabFilter?: GitLabFilter
   gitlabInbox?: string | null
-  linearFilter?: TaskListReadInput['linearFilter']
-  jiraFilter?: JiraIssueFilter
 }
 
 type StreamInput = {
@@ -41,9 +39,6 @@ type StreamInput = {
   repoKey: string
   /** The checkout whose account's to-dos to read; null for the first. */
   gitlabInbox: string | null
-  jiraSite: string | null
-  linearWorkspace: string | null
-  linearTeamKey: string
 }
 
 const FOR_YOU_GITHUB = [
@@ -66,28 +61,6 @@ function forYouStreams(input: StreamInput): TaskStream[] {
           }
         })
       : []),
-    ...(sources.includes('linear')
-      ? [
-          {
-            provider: 'linear' as const,
-            section: 'assigned' as const,
-            query: '',
-            linearFilter: 'assigned' as const,
-            params: { provider: 'linear', filter: 'assigned', workspace: input.linearWorkspace }
-          }
-        ]
-      : []),
-    ...(sources.includes('jira')
-      ? [
-          {
-            provider: 'jira' as const,
-            section: 'assigned' as const,
-            query: '',
-            jiraFilter: 'assigned' as const,
-            params: { provider: 'jira', filter: 'assigned', site: input.jiraSite }
-          }
-        ]
-      : []),
     ...(sources.includes('gitlab')
       ? [
           {
@@ -104,45 +77,27 @@ function forYouStreams(input: StreamInput): TaskStream[] {
 
 /** What a tab reads besides GitHub's own paged list: every source's share of For you, else the other sources. */
 export function taskStreams(input: StreamInput): TaskStream[] {
-  const { tab, sources, searchText: query } = input
+  const { tab } = input
+  let { sources, searchText: query } = input
   if (tab === 'for-you') {
     return forYouStreams(input)
   }
-  // `label:bug` is GitHub's language; the others would look for those words.
   if (hasSearchQualifier(query)) {
-    return []
+    // The tab adds its GitHub scope even to a pasted link, whose scheme looks like a qualifier.
+    query = query.replace(/^is:(?:issue|pr) /, '').trim()
+    if (!/^https?:\/\/\S+$/i.test(query)) {
+      return []
+    }
+    if (parseGitLabIssueOrMRLink(query)) {
+      sources = sources.filter((source) => source === 'gitlab')
+    } else if (parseJiraIssueUrl(query)) {
+      sources = sources.filter((source) => source === 'jira')
+    } else {
+      return []
+    }
   }
-  const closed = input.state !== 'open'
   const gitlabFilter = input.state === 'open' ? 'opened' : input.state
-  const linearFilter = closed ? 'completed' : 'open'
-  const jiraFilter = closed ? 'done' : 'all'
   return [
-    ...(tab === 'issues' && sources.includes('linear')
-      ? [
-          {
-            provider: 'linear' as const,
-            query,
-            linearFilter,
-            params: {
-              provider: 'linear',
-              filter: linearFilter,
-              query,
-              workspace: input.linearWorkspace,
-              teams: input.linearTeamKey
-            }
-          } satisfies TaskStream
-        ]
-      : []),
-    ...(tab === 'issues' && sources.includes('jira')
-      ? [
-          {
-            provider: 'jira' as const,
-            query,
-            jiraFilter,
-            params: { provider: 'jira', filter: jiraFilter, query, site: input.jiraSite }
-          } satisfies TaskStream
-        ]
-      : []),
     ...(sources.includes('gitlab')
       ? [
           {
@@ -236,10 +191,9 @@ export function activeTaskStreamEntries(hostId: string, streams: readonly TaskSt
 
 export function serializedTaskStreams(
   ready: boolean,
-  input: Omit<StreamInput, 'tab' | 'repoKey' | 'linearTeamKey'> & {
+  input: Omit<StreamInput, 'tab' | 'repoKey'> & {
     tab: TasksTab | 'board'
     selectedRepoIds: ReadonlySet<string>
-    selectedLinearTeamIds: ReadonlySet<string>
   }
 ): string {
   if (!ready || input.tab === 'board') {
@@ -250,8 +204,7 @@ export function serializedTaskStreams(
       ...input,
       tab: input.tab,
       searchText: input.searchText.trim(),
-      repoKey: [...input.selectedRepoIds].sort().join('\n'),
-      linearTeamKey: [...input.selectedLinearTeamIds].sort().join('\n')
+      repoKey: [...input.selectedRepoIds].sort().join('\n')
     })
   )
 }

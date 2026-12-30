@@ -80,7 +80,6 @@
       "appearance": "Appearance",
       "terminal": "Terminal",
       "browser": "Browser",
-      "voice": "Voice",
       "notifications": "Notifications",
       "troubleshooting": "Troubleshooting",
       "about": "About",
@@ -169,45 +168,6 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Pseudo (en-XA)"
-    },
-    "voiceSettingsScreen": {
-      "toggleMode": "Toggle",
-      "holdMode": "Hold",
-      "loadFailed": "Failed to load voice settings",
-      "updateFailed": "Could not update",
-      "selectModelFailed": "Could not select model",
-      "downloadFailed": "Download failed",
-      "deleteFailed": "Delete failed",
-      "noneSelected": "None selected",
-      "title": "Voice",
-      "connectDesktop": "Connect to a desktop to manage voice settings.",
-      "loadFailedMessage": "Failed to load voice settings.",
-      "autoMode": "Auto",
-      "loading": "Loading voice settings…",
-      "toggleModeHint": "Tap to start, tap again to stop",
-      "holdModeHint": "Talk while you hold",
-      "autoModeHint": "Tap to start and stop; hold the shortcut on the computer",
-      "dictation": "Dictation",
-      "mode": "Mode",
-      "model": "Model",
-      "runsOn": "Runs on {{name}}",
-      "dictationOffFooter": "Talk instead of typing in chats and terminals.",
-      "swipeToDelete": "Swipe a downloaded model left to delete it.",
-      "hostUpdateFeature": "Voice settings need a newer version."
-    },
-    "voiceTranscribeOn": {
-      "heading": "Transcribe on",
-      "automatic": "Automatic",
-      "phone": "This phone",
-      "computer": "Computer",
-      "phoneReady": "Ready on this phone",
-      "phoneNeedsDownload": "Needs a language download",
-      "phoneDownloading": "Downloading… {{progress}}%",
-      "phoneUnsupported": "Not available on this phone",
-      "download": "Download for this phone",
-      "downloadSize": "About {{size}} MB",
-      "phoneChecking": "Checking…",
-      "footer": "Automatic uses this phone when it can."
     },
     "bots": {
       "slackStatus": {
@@ -890,86 +850,6 @@
       "cannotReach": "Cannot reach {{host}}"
     }
   },
-  "dictation": {
-    "setup": {
-      "serverUpdateRequired": "Update Orca on this server to use voice dictation.",
-      "alreadyActive": "Dictation is already in use on the computer or another phone. Update Orca on the computer to dictate from several devices at once.",
-      "sessionLimit": "Too many devices are dictating on this computer. Try again when one finishes.",
-      "modelBusy": "Another device is dictating with a different speech model. Try again when it finishes.",
-      "repairRequired": "Re-pair this phone with the computer to use dictation.",
-      "sessionLost": "Dictation lost its connection to the computer. Try again.",
-      "desktopUpdateRequired": "Update the paired desktop Orca app to use mobile voice settings.",
-      "loadFailed": "Failed to load dictation models",
-      "downloadFailed": "Failed to start download",
-      "deleteFailed": "Failed to delete model",
-      "updateFailed": "Failed to update dictation settings",
-      "cloudModelNeedsKey": "Needs an OpenAI key",
-      "openAiCompatibleLabel": "OpenAI-compatible",
-      "inUseNeedsUpdate": "Dictation is already in use on another device. {{update}} to dictate from both.",
-      "connectionTooSlow": "Connection is too slow for voice dictation. Try again when the connection improves.",
-      "modelInUse": "This speech model is busy. Wait a moment and try again.",
-      "modelNotDownloadable": "This speech model cannot be downloaded.",
-      "modelUnknown": "This speech model is no longer available.",
-      "modelNotDeletable": "This speech model cannot be deleted.",
-      "dictationUnavailable": "Voice dictation is unavailable right now."
-    },
-    "controls": {
-      "start": "Dictate",
-      "starting": "Starting dictation",
-      "stop": "Stop and insert",
-      "finishing": "Finishing dictation",
-      "cancel": "Cancel dictation",
-      "durationSeconds_one": "{{count}} second",
-      "durationSeconds_other": "{{count}} seconds",
-      "durationMinutes_one": "{{count}} minute",
-      "durationMinutes_other": "{{count}} minutes",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "meterOnPhone": "Recording, {{duration}}, on this phone",
-      "meterOn": "Recording, {{duration}}, on {{computer}}",
-      "meterOnComputer": "Recording, {{duration}}, on the computer",
-      "meter": "Recording, {{duration}}",
-      "discard": "Discard recording",
-      "retry": "Retry dictation",
-      "retryShort": "Retry"
-    },
-    "status": {
-      "finishingOn": "Finishing on {{computer}}",
-      "finishingOnComputer": "Finishing on the computer",
-      "movedTo": "Moved to {{computer}}",
-      "movedToComputer": "Moved to the computer"
-    },
-    "failure": {
-      "recordingKept": "Recording kept",
-      "connectionLost": "Connection lost",
-      "connectionSlow": "Connection too slow",
-      "phoneStopped": "Stopped on this phone",
-      "stopped": "Dictation stopped"
-    },
-    "announce": {
-      "typedInto": "Typed into {{target}}",
-      "insertedIn": "Inserted in {{target}}",
-      "listeningOnPhone": "Listening. Transcribing on this phone.",
-      "listeningOn": "Listening. Transcribing on {{computer}}.",
-      "listeningOnComputer": "Listening. Transcribing on the computer.",
-      "finishing": "Finishing.",
-      "inserted": "Inserted.",
-      "cancelled": "Dictation cancelled.",
-      "movedTo": "This phone stopped transcribing. Continuing on {{computer}}.",
-      "movedToComputer": "This phone stopped transcribing. Continuing on the computer.",
-      "stoppedKept": "Dictation stopped. {{reason}}. Your recording is kept.",
-      "stoppedKeptGeneric": "Dictation stopped. Your recording is kept.",
-      "stillListening": "Still listening."
-    },
-    "pill": {
-      "open": "Open",
-      "listening": "Listening",
-      "starting": "Starting",
-      "finishing": "Finishing",
-      "stopped": "Dictation stopped",
-      "label": "Dictation to {{target}}, {{duration}}",
-      "hint": "Double-tap to go back"
-    }
-  },
   "home": {
     "appUpdateCard": {
       "title": "Orca {{version}} is available",
@@ -994,9 +874,6 @@
       "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Orca on your computer and pair again.",
       "removeComputerTitle": "Remove computer",
       "removeComputerMessage": "Remove “{{name}}”? You can pair it again later."
-    },
-    "bottomBar": {
-      "newWorkspace": "New workspace"
     },
     "sections": {
       "tasks": "Tasks"
@@ -1097,19 +974,20 @@
     "search": {
       "placeholder": "Search or start new",
       "start": "Start",
-      "newWorkspace": "New workspace",
       "newBot": "New bot",
       "workspaces": "Workspaces",
       "agents": "Agents",
       "noResults": "No bots, workspaces or agents match “{{query}}”.",
-      "hint": "Search bots, workspaces and agents on every computer."
+      "hint": "Search bots, workspaces and agents on every computer.",
+      "newThreadOrWorkspace": "New thread or workspace"
     },
     "start": {
       "title": "Start",
       "sideChatWith": "Side chat with",
       "allBots": "All bots",
       "search": "Search",
-      "noBots": "No bots"
+      "noBots": "No bots",
+      "hold": "Hold for bots"
     },
     "more": {
       "tasksNeedsComputer": "Connect a computer to see its tasks",
@@ -1141,21 +1019,9 @@
         "useTool": "Wants to use {{tool}}"
       },
       "moreWaiting": "{{count}} more waiting"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "Failed to start microphone recording"
     },
-    "useMobileDictation": {
-      "microphonePermissionDenied": "Microphone permission denied",
-      "microphoneInitFailed": "Failed to initialize microphone",
-      "noSpeech": "No speech detected.",
-      "microphoneInterrupted": "Voice dictation stopped because the microphone was interrupted. Try again.",
-      "inputClosed": "Voice dictation stopped because this session is no longer accepting input. Try again.",
-      "phoneUnavailable": "Dictation on this phone isn’t ready. Download it in Voice settings, or choose Automatic.",
-      "phoneFailed": "Dictation on this phone stopped working. Try again.",
-      "phoneBusy": "Dictation on this phone is still starting. Try again in a moment."
+    "bottomBar": {
+      "new": "New"
     }
   },
   "hostScreen": {
@@ -1308,7 +1174,7 @@
       "activeFilters_one": "Workspace options ({{count}} filter active)",
       "activeFilters_other": "Workspace options ({{count}} filters active)",
       "search": "Search",
-      "newWorkspace": "New workspace"
+      "new": "New"
     },
     "identity": {
       "hostNotFound": "Host not found"
@@ -1606,25 +1472,6 @@
       "connectHint": "Add your Jira site in Orca desktop under Settings → Integrations, then check again.",
       "checkAgain": "Check again"
     },
-    "dictationSetupSheet": {
-      "loadFailed": "Failed to load",
-      "downloadFailed": "Download failed",
-      "selectFailed": "Could not select model",
-      "updateFailed": "Could not update",
-      "modelSize": "{{size}} MB",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelExtracting": "{{details}} · extracting…",
-      "title": "Set up voice dictation",
-      "description": "Download or pick a model and enable dictation on the paired computer — all from here.",
-      "enabled": "Dictation enabled",
-      "recommended": "Recommended",
-      "inUse": "In use",
-      "useModel": "Use {{model}}",
-      "use": "Use",
-      "downloadModel": "Download {{model}}",
-      "download": "Download",
-      "hostUpdateFeature": "Voice dictation needs a newer version."
-    },
     "diffReviewBody": {
       "loadingReview": "Loading review...",
       "reviewUnavailable": "Review Unavailable",
@@ -1795,19 +1642,13 @@
     },
     "newWorktreeFormSheet": {
       "noProjectsFound": "No projects found",
-      "workspaceName": "Workspace name",
-      "agent": "Agent",
-      "connectTargetFirst": "Connect target first",
       "note": "Note",
       "notePlaceholder": "Write a note",
-      "connectTarget": "Connect target",
-      "options": "Options",
       "startFrom": "Start from",
       "loadingProjects": "Loading projects…",
-      "newWorkspace": "New workspace",
-      "create": "Create",
       "branchChoiceNeedsNewerOrca": "Choosing a branch needs a newer version.",
-      "noProjectsYet": "No projects yet"
+      "noProjectsYet": "No projects yet",
+      "connectTargetFirst": "Connect target first"
     },
     "newWorktreeModal": {
       "remoteRepository": "Remote repository",
@@ -1815,17 +1656,11 @@
       "agentDetectionPending": "Checking installed agents…"
     },
     "newWorktreeModalDrawers": {
-      "project": "Project",
       "runOn": "Run on",
-      "agent": "Agent",
       "addProject": "Add project…"
     },
     "newWorktreeProjectTargetFields": {
-      "project": "Project",
-      "selectProject": "Select a project",
-      "runOn": "Run on",
-      "selectRunTarget": "Select a run target",
-      "where": "Where"
+      "selectProject": "Select a project"
     },
     "protocolBlockScreen": {
       "updateMobileTitle": "Update Orca Mobile",
@@ -1870,9 +1705,9 @@
     },
     "smartWorkspaceAdvancedFields": {
       "name": "Name",
-      "workspaceName": "Workspace name",
       "branchName": "Branch name",
-      "derivedFromName": "Derived from name"
+      "derivedFromName": "Derived from name",
+      "automaticName": "Automatic"
     },
     "smartWorkspaceSourceDrawer": {
       "crossRepoMessage": "This item lives in {{owner}}/{{repo}}.",
@@ -1887,8 +1722,6 @@
     },
     "smartWorkspaceSourceField": {
       "openSelectedSource": "Open selected source",
-      "searchPlaceholder": "Type a name or search a source",
-      "optionalLabel": "Optional",
       "clearSelectedSource": "Clear selected source"
     },
     "smartWorkspaceSourceRow": {
@@ -1913,15 +1746,6 @@
       "deleteKey": "Delete {{label}}",
       "yourKeys": "Your keys",
       "resetKeys": "Reset keys"
-    },
-    "voiceModelList": {
-      "modelSize": "{{size}} MB",
-      "modelProgress": "{{size}} · {{progress}}%",
-      "modelExtracting": "{{size}} · extracting…",
-      "recommended": "Recommended",
-      "deleteModel": "Delete {{label}}",
-      "downloadModel": "Download {{label}}",
-      "delete": "Delete"
     },
     "workspaceDetailPlaceholder": {
       "title": "No workspace open",
@@ -2839,7 +2663,6 @@
       "closeFiles": "Close files",
       "backToSession": "Back to session",
       "title": "Files",
-      "truncatedList": "{{worktreeLabel}} - Showing first 5000",
       "emptyState": "No files found",
       "loading": "Loading files…",
       "searching": "Searching…",
@@ -3052,9 +2875,6 @@
     "terminalLiveInputStatus": {
       "listening": "Listening",
       "processing": "Processing",
-      "startingMic": "Starting mic",
-      "releaseMicHint": "Release mic to stop",
-      "preparingMic": "Preparing microphone",
       "uploading": "Uploading…"
     },
     "markdownReader": {
@@ -3389,13 +3209,6 @@
     },
     "prSidebarState": {
       "loadFailed": "Unable to load pull request"
-    },
-    "useNativeChatDictation": {
-      "insertFailedCopied": "Couldn't insert dictation, so it was copied to the clipboard",
-      "insertFailed": "Couldn't insert dictation",
-      "inserted": "Dictation inserted",
-      "stoppedAtCloudLimit": "Dictation stopped at the 10-minute cloud limit.",
-      "stoppedAfterSilenceSeconds": "Stopped after {{seconds}} seconds of silence"
     },
     "quickCommandLaunch": {
       "editBeforeRunning": "Edit this quick command before running it",
@@ -4044,8 +3857,7 @@
       "subtitle": "Tap an entry to send it directly to the terminal.",
       "clear": "Clear history",
       "emptyTitle": "No history yet",
-      "emptyMessage": "Dictation and sent chat messages will appear here.",
-      "dictation": "Dictation",
+      "emptyMessage": "Sent chat messages will appear here.",
       "chat": "Chat",
       "delete": "Delete",
       "deleteEntry": "Delete entry",
@@ -6005,13 +5817,9 @@
       "planModelUnavailable": "Model \"{{model}}\" is not available for {{label}}.",
       "planModelWithoutThinking": "Model \"{{model}}\" does not support a thinking effort level.",
       "planThinkingLevelInvalid": "Thinking level \"{{level}}\" is not valid for {{model}}.",
-      "commandTemplateEmptyDictationCleanup": "Command template is empty for dictation cleanup.",
       "claudeCliCannotRunToolFree": "Claude Code needs an update.",
-      "dictationCleanupAgentUnsupported": "Choose a supported agent for AI cleanup in Settings -> Voice -> Cleanup. Supported agents: {{agents}}, or Custom command.",
-      "agentCannotGenerateDictationCleanup": "Agent \"{{agent}}\" does not support dictation cleanup. Supported agents: {{agents}}, or Custom command.",
       "agentAccountPrepareFailed": "Failed to prepare the selected agent account for commit message generation.",
-      "branchNameEmptyAfterSanitization": "Generated branch name was empty after sanitization.",
-      "dictationReturnedNoText": "{{agent}} returned no text."
+      "branchNameEmptyAfterSanitization": "Generated branch name was empty after sanitization."
     },
     "conflictActions": {
       "resolveFile": "{{action}}: {{path}}",
@@ -6114,8 +5922,9 @@
     }
   },
   "newWorkspace": {
-    "hostPicker": {
-      "newWorkspaceOn": "New workspace on"
+    "sent": {
+      "ready": "Ready",
+      "unconfirmed": "Couldn’t confirm the workspace"
     },
     "loadingDrawer": {
       "loading": "Loading",
@@ -6125,6 +5934,7 @@
     "createdSetupReview": {
       "hostUnsupported": "Approved. Update Orca on the workspace host to run setup for an existing workspace.",
       "changedAgain": "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it.",
+      "changedAfterClose": "Setup didn't run: this workspace's orca.yaml is different from the one you approved.",
       "runFailed": "Could not start setup."
     },
     "groupProjects_one": "Group · {{count}} project",
@@ -6138,10 +5948,66 @@
       "chooseSetupScript": "Choose whether to run the setup script.",
       "projectUnavailableOnHost": "This item's project isn't available on this host.",
       "searchFailed": "Search failed",
-      "selectedAgentDisabled": "Selected agent is disabled. Choose an enabled agent before creating."
+      "selectedAgentDisabled": "Selected agent is disabled. Choose an enabled agent before creating.",
+      "jiraLinkFailed": "Couldn't load this Jira link. Clear the field and paste it again."
     },
     "projectTargets": {
       "hostsConfigured": "{{count}} hosts configured"
+    },
+    "launcher": {
+      "draftLoadFailed": "Couldn’t load your draft",
+      "taskUnconfirmed": "Orca couldn’t confirm the task was sent. Check the workspace before sending it again.",
+      "draftSaveFailed": "Couldn’t save draft changes. Check the workspace before sending again.",
+      "draftKept": "Reopen New workspace to find your draft.",
+      "promptNeedsUpdate": "Update Orca on that computer to send a task at launch.",
+      "taskNotSent": "The task wasn’t sent. Reopen New workspace to find your draft.",
+      "newWorkspace": "New workspace",
+      "messageBot": "Message {{name}}",
+      "terminalTakesNoTask": "Opens a blank terminal",
+      "prompt": "Describe a task",
+      "promptOrBot": "Describe a task, or @ a bot",
+      "allProjects": "All projects",
+      "placeGone": "Choose a workspace",
+      "noteTag": "Note: {{note}}",
+      "placeGoneNotice": "That workspace is no longer there. Choose where to start.",
+      "searchProjects": "Search projects",
+      "searchWorkspaces": "Search workspaces",
+      "projectLabel": "Project: {{name}}",
+      "runsOn": "Runs on {{name}}",
+      "startIn": "Start in: {{name}}",
+      "detailsChanged": "Workspace settings, changed",
+      "details": "Workspace settings",
+      "removeTag": "Remove {{name}}",
+      "add": "Add files, issues and more",
+      "gitlab": "GitLab issues and MRs",
+      "branches": "Branches",
+      "attachmentHostChanged": "These files are on another computer. Switch back or remove and reattach them.",
+      "filesStayed": "The files are still on {{name}}.",
+      "machine": "Computer: {{name}}",
+      "agent": "Agent and model: {{name}}",
+      "setupAsk": "Run the setup script?",
+      "setupRun": "Run",
+      "setupSkip": "Skip",
+      "defaultBranch": "Default branch",
+      "bot": "Bot",
+      "searchModelsAndBots": "Search models and bots",
+      "searchModels": "Search models",
+      "bots": "Bots",
+      "defaultModel": "Default model",
+      "noAgent": "No agent",
+      "noMatches": "No matches for “{{query}}”",
+      "mainCheckout": "Main checkout",
+      "projectFolder": "Project folder",
+      "messageABot": "Message a bot",
+      "threadNeedsNewerOrca": "Starting an agent in an existing workspace needs a newer version.",
+      "botGone": "That bot is no longer available. Choose who should do this.",
+      "mayHaveOpened": "It may have opened. Check that workspace before trying again.",
+      "start": "Start",
+      "noProject": "No project",
+      "noProjectNeedsNewerOrca": "Starting without a project needs a newer version.",
+      "noProjectNeedsUpdate": "Update Orca",
+      "startWithoutProject": "Start without a project",
+      "updateForNoProject": "Update Orca on that computer to start without a project."
     }
   },
   "tasks": {
@@ -6200,7 +6066,9 @@
       "create": "Create",
       "fileInRow": "File in",
       "connectLinear": "Connect Linear",
-      "source": "Create in"
+      "source": "Create in",
+      "linearTeamsFailed": "Couldn't load Linear teams.",
+      "linearTeamsEmpty": "No Linear teams found. Check the Linear connection on your computer."
     },
     "filterPickers": {
       "switchWorkspaceFailed": "Failed to switch workspace",
@@ -7059,6 +6927,10 @@
       },
       "telegram": {
         "message": "On a Telegram message"
+      },
+      "teams": {
+        "mentioned": "When you’re mentioned in Microsoft Teams",
+        "message": "On a Microsoft Teams message"
       }
     },
     "chatStartFailed": "Couldn’t start the chat",
@@ -9631,6 +9503,13 @@
         "groupsHeading": "{{service}} groups",
         "peopleIn": "People in {{org}}",
         "noMatchWithGroups": "No group or person matching “{{query}}”"
+      }
+    },
+    "teams": {
+      "whoCanAsk": {
+        "place": "{{name}}’s teams",
+        "notYet": "Finish setup first to pick the people who can ask {{name}} in Teams.",
+        "noMatchDetail": "Only people in a team you share with {{name}} can be added. Anyone else gets a private note to ask you."
       }
     }
   },

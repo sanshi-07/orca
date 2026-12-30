@@ -3,6 +3,11 @@ import type { BrowserWindow } from 'electron'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
 import { updaterCodedMessage } from '../../../shared/updater/updater-failure-copy'
 import type { ReleaseBuildListOptions } from '../releases/updater-release-build-cache'
+import {
+  managesUpdates,
+  requiredMinimumVersion,
+  sameTeamUpdatePolicy
+} from '../releases/updater-release-policy'
 import type {
   InstallReadiness,
   LinuxPackageInstallInstructions,
@@ -30,6 +35,7 @@ import { createUpdaterHandlerContext } from '../updater-handler-context'
 import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
 import { handleElectronUpdaterProxyLogin } from './electron-updater-proxy-session'
 import { RemoteServerUpdates } from './remote-server-updates'
+import { sameTeamUpdateRestartScope } from './team-update-restart-record'
 import { resolveUpdateInstallMode, type UpdaterSettingsSource } from './updater-settings'
 import type {
   PreQuitCleanupFailureMode,
@@ -73,7 +79,23 @@ export class UpdaterSetup {
   }
 
   applyAutomaticUpdatesSetting(): void {
-    // Desktop automatic updates are disabled; remote server updates remain explicit.
+    const { settings, status, schedule, results, monitors, downloads } = this.updater
+    if (!settings.areBackgroundChecksEnabled()) {
+      schedule.clear()
+      results.cancelBackgroundCheck()
+      return
+    }
+    if (this.isInitialized) {
+      monitors.arm()
+    }
+    if (!settings.isAutomaticDownloadAndInstallEnabled()) {
+      return
+    }
+    if (status.current.state === 'downloaded' && !status.current.installing) {
+      downloads.publishProgress(status.current)
+    } else {
+      downloads.downloadOfferAutomatically()
+    }
   }
 
   quitAndInstall(
@@ -167,8 +189,16 @@ export class UpdaterSetup {
   }
 
   setupAutoUpdater(mainWindow: BrowserWindow | null, opts?: UpdaterSetupOptions): void {
-    const { settings, feed, nudges, status, quitTimeInstall, requiredRestart, preparation } =
-      this.updater
+    const {
+      settings,
+      feed,
+      nudges,
+      status,
+      monitors,
+      quitTimeInstall,
+      requiredRestart,
+      preparation
+    } = this.updater
     // Keep direct-window callers compatible; desktop composition supplies the lifecycle getter.
     status.connectWindow(
       opts?.getMainWindow ?? (mainWindow ? () => mainWindow : status.getMainWindow)
@@ -238,6 +268,30 @@ export class UpdaterSetup {
     }
     autoUpdater.on('login', handleElectronUpdaterProxyLogin)
 
+    let previousPolicy = settings.teamPolicy()
+    let previousScope = requiredRestart.scope()
+    opts?.onTeamUpdatePolicyChanged?.(() => {
+      const next = settings.teamPolicy()
+      const nextScope = requiredRestart.scope()
+      const checkNeeded =
+        (managesUpdates(previousPolicy) || managesUpdates(next)) &&
+        (!sameTeamUpdatePolicy(previousPolicy, next) ||
+          !sameTeamUpdateRestartScope(previousScope, nextScope))
+      previousPolicy = next
+      previousScope = nextScope
+      if (!checkNeeded || requiredRestart.invalidate()) {
+        return
+      }
+      monitors.applyTeamPolicyChange(next)
+    })
+
     registerAutoUpdaterHandlers(createUpdaterHandlerContext(autoUpdater, this.updater))
+
+    monitors.start({
+      lastUpdateCheckAt: opts?.getLastUpdateCheckAt?.() ?? null,
+      forceImmediate: Boolean(
+        previousPolicy?.forceUpdates || requiredMinimumVersion(previousPolicy, app.getVersion())
+      )
+    })
   }
 }

@@ -4,7 +4,7 @@ import type { TerminalKeyboardAvoidanceMetrics } from '../../webview/terminal-we
 export const PHONE_DOCK_MAX_HEIGHT = 445
 // The panel's frame, padding and heading, plus the three rows of named shortcuts (44 pt, 8 apart).
 export const PHONE_DOCK_MIN_HEIGHT = 8 + 2 + 2 * 12 + 26 + 3 * 44 + 2 * 8
-// The toolbar's own floor: the leading keys and actions, the mic and the keyboard key.
+// The toolbar's own floor: the leading keys and actions, and the keyboard key.
 export const PHONE_DOCK_MIN_WIDTH = 296
 // The terminal keeps at least this many rows of output in view above the open keys.
 const KEPT_TERMINAL_ROWS = 3

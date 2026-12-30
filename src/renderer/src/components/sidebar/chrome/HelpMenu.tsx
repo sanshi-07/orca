@@ -8,11 +8,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { DropdownMenuLateItemsFocus } from '@/components/ui/dropdown-menu-late-items-focus'
-import {
-  useHelpMenuController,
-  type HelpMenuController,
-  type SetupMilestones
-} from './help-menu-controller'
+import { useHelpMenuController, type HelpMenuController } from './help-menu-controller'
 
 const LazyHelpMenuItems = lazyWithRetry(
   () => import('./HelpMenuItems').then((module) => ({ default: module.HelpMenuItems })),
@@ -61,15 +57,13 @@ export function HelpMenuView({
 export function HelpMenu({
   trigger,
   side,
-  align,
-  milestones
+  align
 }: {
   trigger: React.ReactElement
   side: 'top' | 'right'
   align: 'start' | 'end'
-  milestones: SetupMilestones | null
 }): React.JSX.Element {
-  const controller = useHelpMenuController(milestones)
+  const controller = useHelpMenuController()
   return (
     <>
       <HelpMenuView controller={controller} trigger={trigger} side={side} align={align} />

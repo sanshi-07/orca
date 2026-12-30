@@ -24,6 +24,7 @@ import { mainProcessState as state } from '../main-process-state'
 import {
   getAppMenuQuitHandlers,
   openSettingsFromSystemMenu,
+  runUserInitiatedUpdateCheck,
   sendOpenCrashReport,
   sendOpenFeatureTour,
   sendOpenSetupGuide,
@@ -111,6 +112,9 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
   registerAppMenu({
     appMenuLabel: state.devInstanceIdentity?.name ?? app.name,
     ...getAppMenuQuitHandlers(),
+    onCheckForUpdates: (options) => {
+      runUserInitiatedUpdateCheck(options)
+    },
     onBeforeReload: ({ ignoreCache, webContentsId }) => {
       if (isFullTrustWindowSender({ id: webContentsId, isDestroyed: () => false })) {
         state.expectedRendererReload.mark(webContentsId)

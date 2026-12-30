@@ -10,7 +10,7 @@ import {
   showsThreadListOnly,
   startsNewWorkspaceByDefault
 } from '#shared/settings/unified-sidebar-view'
-import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
+import { useAppStore } from '@/store'
 
 /** The compose button beside Search: straight to the composer, which also starts bot chats and adds projects and hosts. */
 export function UnifiedNewButton({
@@ -50,11 +50,12 @@ export function UnifiedNewButton({
           data-contextual-tour-target={inHeading ? undefined : 'workspace-create-control'}
           {...keepPaneFocusPressProps}
           onClick={() =>
-            openWorkspaceCreationComposerWithTourHandoff(
-              startsWorkspace
+            useAppStore.getState().openModal('new-workspace-composer', {
+              telemetrySource: 'sidebar',
+              ...(startsWorkspace
                 ? { startsWorkspace: true, ...(!inHeading ? { reopenAnyDraft: true } : {}) }
-                : undefined
-            )
+                : {})
+            })
           }
         >
           {inHeading ? (

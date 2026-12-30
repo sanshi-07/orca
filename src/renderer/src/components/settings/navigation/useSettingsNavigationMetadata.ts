@@ -19,12 +19,12 @@ import {
   subscribeRelayedWslHosts
 } from '../../../../../shared/remote-runtime/relay/relayed-wsl-hosts'
 import { isMacUserAgent, isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
-import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearProviderConnected'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useSettingsNavigationWindowsHost } from './use-settings-navigation-windows-host'
 import { useWindowsTerminalCapabilityOwnerKey } from '../../../runtime/hosts/capabilities/useWindowsTerminalCapabilityOwnerKey'
 import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
+import { wslHostDistroForTarget } from '@/runtime/provider-accounts/ownership/wsl-host-account-owner'
 import { useAppStore } from '@/store/index'
 import {
   useAppStoreFields,
@@ -103,7 +103,6 @@ export function useSettingsNavigationMetadata(
   const isMac = isMacUserAgent()
   const isWindows = isWindowsUserAgent()
   const isWebClient = isWebClientLocation()
-  const isLinearConnected = useLinearProviderConnected()
   const accountSelfDeleteAvailable = useAppStoreKey(
     'orcaProfileAuthStatus',
     (orcaProfileAuthStatus) =>
@@ -128,6 +127,10 @@ export function useSettingsNavigationMetadata(
       defaultHost: runtimeTarget,
       runtimeEnvironments: fieldValue
     })
+  )
+  const showAutomaticAccountSwitching = useAppStoreKey(
+    'runtimeEnvironments',
+    (fieldValue) => !wslHostDistroForTarget(pickedHost ?? runtimeTarget, fieldValue)
   )
   const browserHost = useAppStoreKey('browserSessionHostIdOverride')
   // A removed host falls back to the default even before Browser settings mounts.
@@ -210,12 +213,12 @@ export function useSettingsNavigationMetadata(
               skillsPageAvailable,
               isDev: import.meta.env.DEV,
               showAgentDashboardExperiment: optInOnlyExperiments.agentDashboard,
-              isLinearConnected,
               accountSelfDeleteAvailable,
               mcpServersAvailable,
               defaultWorktreeHostAvailable,
               promptCacheTimerEnabled,
               showZcodeCliSetup,
+              showAutomaticAccountSwitching,
               showLocalNotifications,
               showLocalBrowserSettings,
               showSettingsFile,
@@ -253,12 +256,12 @@ export function useSettingsNavigationMetadata(
       workspaceBoardAvailable,
       skillsPageAvailable,
       optInOnlyExperiments.agentDashboard,
-      isLinearConnected,
       accountSelfDeleteAvailable,
       mcpServersAvailable,
       defaultWorktreeHostAvailable,
       promptCacheTimerEnabled,
       showZcodeCliSetup,
+      showAutomaticAccountSwitching,
       showLocalNotifications,
       showLocalBrowserSettings,
       showSettingsFile,

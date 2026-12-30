@@ -245,13 +245,6 @@
     "count": 3
   },
   {
-    "filePath": "mobile/src/home/MobileHomeTopBar.tsx",
-    "kind": "jsx-text",
-    "text": "Orca",
-    "dynamic": false,
-    "count": 1
-  },
-  {
     "filePath": "mobile/src/mobile-web-shell/diagnostics/shell-bridge-log-lines.ts",
     "kind": "object-property:message",
     "text": "Web shell bridge:",
@@ -297,34 +290,6 @@
     "filePath": "mobile/src/session/MobileSessionSheets.tsx",
     "kind": "jsx-attribute:placeholder",
     "text": "https://example.com",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/session/native-chat/composer/dictation/MobileNativeChatComposerMic.tsx",
-    "kind": "jsx-attribute:accessibilityLabel",
-    "text": "Dictate",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/session/native-chat/composer/dictation/MobileNativeChatComposerMic.tsx",
-    "kind": "jsx-attribute:accessibilityLabel",
-    "text": "Starting dictation",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/session/native-chat/composer/dictation/MobileNativeChatComposerMic.tsx",
-    "kind": "jsx-attribute:accessibilityLabel",
-    "text": "Stop dictation",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/session/native-chat/composer/dictation/MobileNativeChatComposerMic.tsx",
-    "kind": "jsx-attribute:accessibilityLabel",
-    "text": "Transcribing dictation",
     "dynamic": false,
     "count": 1
   },

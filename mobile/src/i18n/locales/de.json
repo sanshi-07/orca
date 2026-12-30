@@ -2055,25 +2055,6 @@
       "name": "Name auf der Taste",
       "labelPlaceholder": "z. B. Kompilieren"
     },
-    "dictationSetupSheet": {
-      "description": "Ein Modell herunterladen oder auswählen und das Diktat auf dem gekoppelten Computer aktivieren – alles von hier aus.",
-      "download": "Herunterladen",
-      "hostUpdateFeature": "Das Diktat erfordert eine neuere Version.",
-      "downloadFailed": "Download fehlgeschlagen",
-      "downloadModel": "{{model}} herunterladen",
-      "enabled": "Diktat aktiviert",
-      "inUse": "In Verwendung",
-      "loadFailed": "Laden fehlgeschlagen",
-      "modelExtracting": "{{details}} · wird entpackt…",
-      "modelProgress": "{{details}} · {{progress}} %",
-      "modelSize": "{{size}} MB",
-      "recommended": "Empfohlen",
-      "selectFailed": "Modellauswahl fehlgeschlagen",
-      "title": "Diktat einrichten",
-      "updateFailed": "Aktualisierung fehlgeschlagen",
-      "use": "Verwenden",
-      "useModel": "{{model}} verwenden"
-    },
     "diffReviewBody": {
       "binaryDiff": "Binärer Diff",
       "binaryMessage": "Diese Datei kann auf Mobilgeräten nicht als Text angezeigt werden.",
@@ -2244,20 +2225,14 @@
       "blankTerminal": "Leeres Terminal"
     },
     "newWorktreeFormSheet": {
-      "agent": "Agent",
-      "connectTarget": "Mit Ziel verbinden",
-      "options": "Optionen",
       "startFrom": "Ausgangspunkt",
       "loadingProjects": "Projekte werden geladen…",
-      "newWorkspace": "Neuer Arbeitsbereich",
-      "create": "Erstellen",
-      "connectTargetFirst": "Zuerst mit dem Ziel verbinden",
       "noProjectsFound": "Keine Projekte gefunden",
       "note": "Notiz",
       "notePlaceholder": "Notiz schreiben",
-      "workspaceName": "Name des Arbeitsbereichs",
       "branchChoiceNeedsNewerOrca": "Die Auswahl eines Branches erfordert eine neuere Version.",
-      "noProjectsYet": "Noch keine Projekte"
+      "noProjectsYet": "Noch keine Projekte",
+      "connectTargetFirst": "Zuerst mit dem Ziel verbinden"
     },
     "newWorktreeModal": {
       "remoteRepository": "Entferntes Repository",
@@ -2265,17 +2240,11 @@
       "agentDetectionPending": "Installierte Agenten werden überprüft…"
     },
     "newWorktreeModalDrawers": {
-      "agent": "Agent",
-      "project": "Projekt",
       "runOn": "Ausführen auf",
       "addProject": "Projekt hinzufügen…"
     },
     "newWorktreeProjectTargetFields": {
-      "project": "Projekt",
-      "runOn": "Ausführen auf",
-      "selectProject": "Projekt auswählen",
-      "selectRunTarget": "Ausführungsziel auswählen",
-      "where": "Ort"
+      "selectProject": "Projekt auswählen"
     },
     "prSidebar": {
       "loading": "Pull Request wird geladen…",
@@ -2352,7 +2321,7 @@
       "branchName": "Branch-Name",
       "derivedFromName": "Vom Namen abgeleitet",
       "name": "Name",
-      "workspaceName": "Name des Arbeitsbereichs"
+      "automaticName": "Automatisch"
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "Repository verbinden, um Quellen zu durchsuchen.",
@@ -2367,8 +2336,6 @@
     },
     "smartWorkspaceSourceField": {
       "openSelectedSource": "Ausgewählte Quelle öffnen",
-      "searchPlaceholder": "Namen eingeben oder Quelle suchen",
-      "optionalLabel": "Optional",
       "clearSelectedSource": "Ausgewählte Quelle zurücksetzen"
     },
     "smartWorkspaceSourceRow": {
@@ -2415,15 +2382,6 @@
       "wslAccountConfirmMessage": "Dabei wird ein verdienter Credit für {{identity}} in WSL {{distro}} verbraucht und die Ratenlimits aller zurücksetzbaren Zeitfenster werden sofort zurückgesetzt.",
       "wslSelectedAccount": "das ausgewählte verwaltete Konto in WSL {{distro}}",
       "wslSelectedAccountConfirmMessage": "Dabei wird ein verdienter Credit für das ausgewählte verwaltete Konto in WSL {{distro}} verbraucht und die Ratenlimits aller zurücksetzbaren Zeitfenster werden sofort zurückgesetzt."
-    },
-    "voiceModelList": {
-      "deleteModel": "{{label}} löschen",
-      "downloadModel": "{{label}} herunterladen",
-      "delete": "Löschen",
-      "modelExtracting": "{{size}} · wird entpackt…",
-      "modelProgress": "{{size}} · {{progress}} %",
-      "modelSize": "{{size}} MB",
-      "recommended": "Empfohlen"
     },
     "workspaceDetailPlaceholder": {
       "description": "Einen Arbeitsbereich in der Seitenleiste auswählen, um dessen Terminal hier zu öffnen.",
@@ -2987,86 +2945,6 @@
       "invalidEndpoint": "ungültiger Endpunkt"
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "Auf dem Computer oder einem anderen Smartphone wird bereits diktiert. Orca auf dem Computer aktualisieren, um auf mehreren Geräten gleichzeitig zu diktieren.",
-      "cloudModelNeedsKey": "OpenAI-Schlüssel erforderlich",
-      "openAiCompatibleLabel": "OpenAI-kompatibel",
-      "inUseNeedsUpdate": "Auf einem anderen Gerät wird bereits diktiert. {{update}}, um auf beiden Geräten zu diktieren.",
-      "deleteFailed": "Modell konnte nicht gelöscht werden",
-      "desktopUpdateRequired": "Die gekoppelte Orca-Desktop-App aktualisieren, um die Einstellungen für die Spracheingabe auf dem Smartphone zu nutzen.",
-      "downloadFailed": "Download konnte nicht gestartet werden",
-      "loadFailed": "Diktatmodelle konnten nicht geladen werden",
-      "modelBusy": "Ein anderes Gerät diktiert mit einem anderen Spracherkennungsmodell. Erneut versuchen, sobald es fertig ist.",
-      "repairRequired": "Dieses Smartphone erneut mit dem Computer koppeln, um das Diktat zu nutzen.",
-      "serverUpdateRequired": "Orca auf diesem Server aktualisieren, um das Diktat zu nutzen.",
-      "sessionLimit": "Auf diesem Computer diktieren zu viele Geräte. Erneut versuchen, sobald eines fertig ist.",
-      "sessionLost": "Die Verbindung zum Computer wurde beim Diktat unterbrochen. Erneut versuchen.",
-      "updateFailed": "Diktateinstellungen konnten nicht aktualisiert werden",
-      "connectionTooSlow": "Die Verbindung ist für das Sprachdiktat zu langsam. Versuche es erneut, wenn die Verbindung besser ist.",
-      "modelInUse": "Dieses Spracherkennungsmodell ist gerade belegt. Kurz warten und erneut versuchen.",
-      "modelNotDownloadable": "Dieses Spracherkennungsmodell kann nicht heruntergeladen werden.",
-      "modelUnknown": "Dieses Spracherkennungsmodell ist nicht mehr verfügbar.",
-      "modelNotDeletable": "Dieses Spracherkennungsmodell kann nicht gelöscht werden.",
-      "dictationUnavailable": "Das Sprachdiktat ist gerade nicht verfügbar."
-    },
-    "controls": {
-      "start": "Diktieren",
-      "starting": "Diktat wird gestartet",
-      "stop": "Stoppen und einfügen",
-      "finishing": "Diktat wird abgeschlossen",
-      "cancel": "Diktat abbrechen",
-      "meterOnPhone": "Aufnahme, {{duration}}, auf diesem Telefon",
-      "meterOn": "Aufnahme, {{duration}}, auf {{computer}}",
-      "meterOnComputer": "Aufnahme, {{duration}}, auf dem Computer",
-      "meter": "Aufnahme, {{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}} Sekunde",
-      "durationSeconds_other": "{{count}} Sekunden",
-      "durationMinutes_one": "{{count}} Minute",
-      "durationMinutes_other": "{{count}} Minuten",
-      "discard": "Aufnahme verwerfen",
-      "retry": "Diktat wiederholen",
-      "retryShort": "Wiederholen"
-    },
-    "status": {
-      "finishingOn": "Wird auf {{computer}} abgeschlossen",
-      "finishingOnComputer": "Wird auf dem Computer abgeschlossen",
-      "movedTo": "Zu {{computer}} gewechselt",
-      "movedToComputer": "Zum Computer gewechselt"
-    },
-    "failure": {
-      "connectionLost": "Verbindung unterbrochen",
-      "connectionSlow": "Verbindung zu langsam",
-      "phoneStopped": "Auf diesem Telefon gestoppt",
-      "stopped": "Diktat gestoppt",
-      "recordingKept": "Aufnahme gesichert"
-    },
-    "announce": {
-      "typedInto": "Eingetippt in {{target}}",
-      "insertedIn": "Eingefügt in {{target}}",
-      "listeningOnPhone": "Hört zu. Transkription auf diesem Telefon.",
-      "listeningOn": "Hört zu. Transkription auf {{computer}}.",
-      "listeningOnComputer": "Hört zu. Transkription auf dem Computer.",
-      "finishing": "Wird abgeschlossen.",
-      "inserted": "Eingefügt.",
-      "cancelled": "Diktat abgebrochen.",
-      "movedTo": "Dieses Telefon hat die Transkription beendet. Weiter auf {{computer}}.",
-      "movedToComputer": "Dieses Telefon hat die Transkription beendet. Weiter auf dem Computer.",
-      "stoppedKept": "Diktat gestoppt. {{reason}}. Deine Aufnahme bleibt erhalten.",
-      "stoppedKeptGeneric": "Diktat gestoppt. Deine Aufnahme bleibt erhalten.",
-      "stillListening": "Hört weiter zu."
-    },
-    "pill": {
-      "open": "Öffnen",
-      "listening": "Hört zu",
-      "starting": "Startet",
-      "finishing": "Wird abgeschlossen",
-      "stopped": "Diktat gestoppt",
-      "label": "Diktat in {{target}}, {{duration}}",
-      "hint": "Doppeltippen, um zurückzukehren"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "Zurück zur Sitzung",
@@ -3079,7 +2957,6 @@
       "inFiles": "In Dateien",
       "loadFailed": "Dateien konnten nicht geladen werden.",
       "title": "Dateien",
-      "truncatedList": "{{worktreeLabel}} – Erste 5000 werden angezeigt",
       "newEntry": "Neu",
       "add": "Hinzufügen"
     },
@@ -3315,9 +3192,6 @@
       "removeComputerMessage": "„{{name}}“ entfernen? Eine erneute Kopplung ist später möglich.",
       "sameNetworkOnly": "Verbindet sich im selben WLAN oder über Tailscale. Um von überall eine Verbindung herzustellen, auf dem Computer bei Orca anmelden und erneut koppeln."
     },
-    "bottomBar": {
-      "newWorkspace": "Neuer Arbeitsbereich"
-    },
     "sections": {
       "tasks": "Aufgaben"
     },
@@ -3406,19 +3280,20 @@
     "search": {
       "placeholder": "Suchen oder neu starten",
       "start": "Starten",
-      "newWorkspace": "Neuer Arbeitsbereich",
       "newBot": "Neuer Bot",
       "workspaces": "Arbeitsbereiche",
       "agents": "Agenten",
       "noResults": "Keine Bots, Arbeitsbereiche oder Agenten passen zu „{{query}}“.",
-      "hint": "Bots, Arbeitsbereiche und Agenten auf allen Computern durchsuchen."
+      "hint": "Bots, Arbeitsbereiche und Agenten auf allen Computern durchsuchen.",
+      "newThreadOrWorkspace": "Neuer Thread oder Arbeitsbereich"
     },
     "start": {
       "title": "Starten",
       "sideChatWith": "Nebenchat mit",
       "allBots": "Alle Bots",
       "search": "Suchen",
-      "noBots": "Keine Bots"
+      "noBots": "Keine Bots",
+      "hold": "Für Bots gedrückt halten"
     },
     "more": {
       "tasksNeedsComputer": "Verbinde einen Computer, um seine Aufgaben zu sehen",
@@ -3450,21 +3325,9 @@
         "useTool": "Möchte {{tool}} verwenden"
       },
       "moreWaiting": "Noch {{count}} wartend"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "Mikrofonaufnahme konnte nicht gestartet werden."
     },
-    "useMobileDictation": {
-      "inputClosed": "Das Diktat wurde beendet, weil diese Sitzung keine Eingaben mehr annimmt. Erneut versuchen.",
-      "microphoneInitFailed": "Mikrofon konnte nicht initialisiert werden.",
-      "microphoneInterrupted": "Das Diktat wurde beendet, weil die Mikrofonaufnahme unterbrochen wurde. Erneut versuchen.",
-      "microphonePermissionDenied": "Mikrofonzugriff verweigert",
-      "noSpeech": "Keine Sprache erkannt.",
-      "phoneUnavailable": "Diktieren auf diesem Telefon ist nicht bereit. Lade es in den Einstellungen für die Spracheingabe herunter oder wähle „Automatisch“.",
-      "phoneFailed": "Diktieren auf diesem Telefon funktioniert nicht mehr. Versuche es erneut.",
-      "phoneBusy": "Diktieren auf diesem Telefon startet noch. Versuche es gleich noch einmal."
+    "bottomBar": {
+      "new": "Neu"
     }
   },
   "host": {
@@ -3715,7 +3578,7 @@
       "activeFilters_one": "Arbeitsbereichsoptionen ({{count}} Filter aktiv)",
       "activeFilters_other": "Arbeitsbereichsoptionen ({{count}} Filter aktiv)",
       "search": "Suchen",
-      "newWorkspace": "Neuer Arbeitsbereich"
+      "new": "Neu"
     },
     "identity": {
       "hostNotFound": "Host nicht gefunden"
@@ -3762,8 +3625,9 @@
     }
   },
   "newWorkspace": {
-    "hostPicker": {
-      "newWorkspaceOn": "Arbeitsbereich auf Host erstellen"
+    "sent": {
+      "ready": "Bereit",
+      "unconfirmed": "Arbeitsbereich konnte nicht bestätigt werden"
     },
     "loadingDrawer": {
       "downloadProgress": "Wird heruntergeladen… {{progress}}",
@@ -3773,6 +3637,7 @@
     "createdSetupReview": {
       "hostUnsupported": "Genehmigt. Orca auf dem Host des Arbeitsbereichs aktualisieren, um die Einrichtung für einen bestehenden Arbeitsbereich auszuführen.",
       "changedAgain": "Die Einrichtung wurde nicht ausgeführt: Die orca.yaml dieses Arbeitsbereichs hat sich seit der Prüfung erneut geändert.",
+      "changedAfterClose": "Die Einrichtung wurde nicht ausgeführt: Die orca.yaml dieses Arbeitsbereichs unterscheidet sich von der genehmigten.",
       "runFailed": "Die Einrichtung konnte nicht gestartet werden."
     },
     "groupProjects_one": "Gruppe · {{count}} Projekt",
@@ -3790,6 +3655,61 @@
     },
     "projectTargets": {
       "hostsConfigured": "{{count}} Hosts konfiguriert"
+    },
+    "launcher": {
+      "draftLoadFailed": "Dein Entwurf konnte nicht geladen werden",
+      "taskUnconfirmed": "Orca konnte nicht bestätigen, dass die Aufgabe gesendet wurde. Vor dem erneuten Senden den Arbeitsbereich prüfen.",
+      "draftSaveFailed": "Änderungen am Entwurf konnten nicht gespeichert werden. Prüfe vor dem erneuten Senden den Arbeitsbereich.",
+      "draftKept": "Der Entwurf ist unter „Neuer Arbeitsbereich“ zu finden.",
+      "promptNeedsUpdate": "Aktualisiere Orca auf diesem Computer, um beim Start eine Aufgabe zu senden.",
+      "taskNotSent": "Die Aufgabe wurde nicht gesendet. Der Entwurf ist unter „Neuer Arbeitsbereich“ zu finden.",
+      "newWorkspace": "Neuer Arbeitsbereich",
+      "messageBot": "Nachricht an {{name}}",
+      "terminalTakesNoTask": "Öffnet ein leeres Terminal",
+      "prompt": "Aufgabe beschreiben",
+      "promptOrBot": "Aufgabe beschreiben oder Bot mit @ wählen",
+      "allProjects": "Alle Projekte",
+      "placeGone": "Arbeitsbereich auswählen",
+      "noteTag": "Notiz: {{note}}",
+      "placeGoneNotice": "Diesen Arbeitsbereich gibt es nicht mehr. Wähle aus, wo du starten möchtest.",
+      "searchProjects": "Projekte suchen",
+      "searchWorkspaces": "Arbeitsbereiche suchen",
+      "projectLabel": "Projekt: {{name}}",
+      "runsOn": "Läuft auf {{name}}",
+      "startIn": "Starten in: {{name}}",
+      "detailsChanged": "Arbeitsbereichseinstellungen, geändert",
+      "details": "Arbeitsbereichseinstellungen",
+      "removeTag": "{{name}} entfernen",
+      "add": "Dateien, Issues und mehr hinzufügen",
+      "gitlab": "GitLab-Issues und -MRs",
+      "branches": "Branches",
+      "attachmentHostChanged": "Diese Dateien liegen auf einem anderen Computer. Wechsle zurück oder entferne sie und hänge sie erneut an.",
+      "filesStayed": "Die Dateien sind noch auf {{name}}.",
+      "machine": "Computer: {{name}}",
+      "agent": "Agent und Modell: {{name}}",
+      "setupAsk": "Einrichtungsskript ausführen?",
+      "setupRun": "Ausführen",
+      "setupSkip": "Überspringen",
+      "defaultBranch": "Standard-Branch",
+      "bot": "Bot",
+      "searchModelsAndBots": "Modelle und Bots suchen",
+      "searchModels": "Modelle suchen",
+      "bots": "Bots",
+      "defaultModel": "Standardmodell",
+      "noAgent": "Kein Agent",
+      "noMatches": "Keine Treffer für „{{query}}“",
+      "mainCheckout": "Haupt-Checkout",
+      "projectFolder": "Projektordner",
+      "messageABot": "Einem Bot schreiben",
+      "threadNeedsNewerOrca": "Das Starten eines Agenten in einem vorhandenen Arbeitsbereich erfordert eine neuere Version.",
+      "botGone": "Dieser Bot ist nicht mehr verfügbar. Wähle aus, wer das übernehmen soll.",
+      "mayHaveOpened": "Der Thread wurde möglicherweise geöffnet. Prüfe den Arbeitsbereich, bevor du es erneut versuchst.",
+      "start": "Starten",
+      "noProject": "Kein Projekt",
+      "noProjectNeedsNewerOrca": "Zum Starten ohne Projekt wird eine neuere Version benötigt.",
+      "noProjectNeedsUpdate": "Orca aktualisieren",
+      "startWithoutProject": "Ohne Projekt starten",
+      "updateForNoProject": "Aktualisiere Orca auf diesem Computer, um ohne Projekt zu starten."
     }
   },
   "notifications": {
@@ -4771,11 +4691,8 @@
     },
     "terminalLiveInputStatus": {
       "listening": "Hört zu",
-      "preparingMic": "Mikrofon wird vorbereitet",
       "uploading": "Wird hochgeladen…",
-      "processing": "Wird verarbeitet",
-      "releaseMicHint": "Zum Stoppen Mikrofon loslassen",
-      "startingMic": "Mikrofon wird gestartet"
+      "processing": "Wird verarbeitet"
     },
     "terminalRecords": {
       "defaultTitle": "Terminal"
@@ -4868,13 +4785,6 @@
       "saveNoteFailed": "{{name}} konnte nicht gespeichert werden",
       "saveNotesFailed": "{{count}} Notizen konnten nicht gespeichert werden",
       "saved": "Gespeichert"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "Diktat konnte nicht eingefügt werden",
-      "insertFailedCopied": "Diktat konnte nicht eingefügt werden und wurde daher in die Zwischenablage kopiert",
-      "inserted": "Diktat eingefügt",
-      "stoppedAtCloudLimit": "Diktat am 10-Minuten-Limit der Cloud gestoppt.",
-      "stoppedAfterSilenceSeconds": "Nach {{seconds}} Sekunden Stille gestoppt"
     },
     "useNativeChatStop": {
       "stopNotSent": "Stoppbefehl nicht gesendet",
@@ -5216,8 +5126,7 @@
       "subtitle": "Tippe auf einen Eintrag, um ihn direkt ans Terminal zu senden.",
       "clear": "Verlauf leeren",
       "emptyTitle": "Noch kein Verlauf",
-      "emptyMessage": "Diktate und gesendete Chat-Nachrichten erscheinen hier.",
-      "dictation": "Diktat",
+      "emptyMessage": "Gesendete Chat-Nachrichten erscheinen hier.",
       "chat": "Chat",
       "delete": "Löschen",
       "deleteEntry": "Eintrag löschen",
@@ -5322,8 +5231,7 @@
       "browser": "Browser",
       "notifications": "Benachrichtigungen",
       "terminal": "Terminal",
-      "troubleshooting": "Fehlerbehebung",
-      "voice": "Spracheingabe"
+      "troubleshooting": "Fehlerbehebung"
     },
     "defaultAgentView": {
       "title": "Standardansicht für Agenten",
@@ -5407,45 +5315,6 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Pseudosprache (en-XA)"
-    },
-    "voiceSettingsScreen": {
-      "connectDesktop": "Mit einem Desktop verbinden, um die Einstellungen für die Spracheingabe zu verwalten.",
-      "deleteFailed": "Löschen fehlgeschlagen",
-      "autoMode": "Automatisch",
-      "downloadFailed": "Download fehlgeschlagen",
-      "holdMode": "Gedrückt halten",
-      "loadFailed": "Einstellungen für die Spracheingabe konnten nicht geladen werden.",
-      "loadFailedMessage": "Die Einstellungen für die Spracheingabe konnten nicht geladen werden.",
-      "noneSelected": "Keines ausgewählt",
-      "selectModelFailed": "Modell konnte nicht ausgewählt werden",
-      "loading": "Einstellungen für die Spracheingabe werden geladen…",
-      "toggleModeHint": "Zum Starten tippen, zum Stoppen erneut tippen",
-      "holdModeHint": "Sprechen, solange du gedrückt hältst",
-      "autoModeHint": "Zum Starten und Stoppen tippen; auf dem Computer das Tastenkürzel gedrückt halten",
-      "dictation": "Diktieren",
-      "mode": "Modus",
-      "model": "Modell",
-      "runsOn": "Läuft auf {{name}}",
-      "dictationOffFooter": "In Chats und Terminals sprechen statt tippen.",
-      "swipeToDelete": "Ein heruntergeladenes Modell zum Löschen nach links wischen.",
-      "hostUpdateFeature": "Die Einstellungen für die Spracheingabe erfordern eine neuere Version.",
-      "title": "Spracheingabe",
-      "toggleMode": "Umschalten",
-      "updateFailed": "Aktualisierung fehlgeschlagen"
-    },
-    "voiceTranscribeOn": {
-      "heading": "Transkribieren auf",
-      "automatic": "Automatisch",
-      "phone": "Dieses Telefon",
-      "computer": "Computer",
-      "phoneReady": "Auf diesem Telefon bereit",
-      "phoneNeedsDownload": "Sprachdownload erforderlich",
-      "phoneDownloading": "Wird geladen… {{progress}} %",
-      "phoneUnsupported": "Auf diesem Telefon nicht verfügbar",
-      "download": "Für dieses Telefon herunterladen",
-      "downloadSize": "Etwa {{size}} MB",
-      "phoneChecking": "Wird geprüft…",
-      "footer": "„Automatisch“ nutzt nach Möglichkeit dieses Telefon."
     },
     "bots": {
       "memoryAlreadySaved": "Diese Erinnerung ist bereits gespeichert.",
@@ -5963,13 +5832,9 @@
       "planModelUnavailable": "Modell „{{model}}“ ist für {{label}} nicht verfügbar.",
       "planModelWithoutThinking": "Modell „{{model}}“ unterstützt keine Einstellung des Denkaufwands.",
       "planThinkingLevelInvalid": "Die Denkstufe „{{level}}“ ist für {{model}} nicht gültig.",
-      "commandTemplateEmptyDictationCleanup": "Die Befehlsvorlage für die Diktatnachbearbeitung ist leer.",
       "claudeCliCannotRunToolFree": "Claude Code braucht ein Update.",
-      "dictationCleanupAgentUnsupported": "Unter Einstellungen -> Chat und Sprache -> Spracheingabe -> Nachbearbeitung einen unterstützten Agenten für die KI-Nachbearbeitung auswählen. Unterstützte Agenten: {{agents}} oder „Benutzerdefinierter Befehl“.",
-      "agentCannotGenerateDictationCleanup": "Agent „{{agent}}“ unterstützt keine Diktatnachbearbeitung. Unterstützte Agenten: {{agents}} oder „Benutzerdefinierter Befehl“.",
       "agentAccountPrepareFailed": "Das ausgewählte Agent-Konto konnte nicht für die Generierung von Commit-Nachrichten vorbereitet werden.",
-      "branchNameEmptyAfterSanitization": "Der generierte Branch-Name war nach der Bereinigung leer.",
-      "dictationReturnedNoText": "{{agent}} hat keinen Text zurückgegeben."
+      "branchNameEmptyAfterSanitization": "Der generierte Branch-Name war nach der Bereinigung leer."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Agent konnte nicht gestartet werden."
@@ -9251,6 +9116,10 @@
       },
       "telegram": {
         "message": "Bei einer Telegram-Nachricht"
+      },
+      "teams": {
+        "mentioned": "Wenn du in Microsoft Teams erwähnt wirst",
+        "message": "Bei einer Microsoft Teams-Nachricht"
       }
     },
     "chatStartFailed": "Chat konnte nicht gestartet werden",
@@ -10358,6 +10227,13 @@
         "groupsHeading": "{{service}}-Gruppen",
         "peopleIn": "Personen in {{org}}",
         "noMatchWithGroups": "Keine Gruppe oder Person für „{{query}}“ gefunden"
+      }
+    },
+    "teams": {
+      "whoCanAsk": {
+        "place": "den Teams von {{name}}",
+        "notYet": "Schließe zuerst die Einrichtung ab, um auszuwählen, wer {{name}} in Teams fragen kann.",
+        "noMatchDetail": "Nur Personen aus einem Team, in dem du mit {{name}} bist, können hinzugefügt werden. Alle anderen erhalten eine private Nachricht mit dem Hinweis, dich um Zugriff zu bitten."
       }
     }
   },

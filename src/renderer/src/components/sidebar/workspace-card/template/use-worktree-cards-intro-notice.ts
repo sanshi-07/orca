@@ -10,10 +10,6 @@ import {
   selectSavedWorktreeCardStyle
 } from '@/store/appearance/worktree-card-style'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
-import {
-  selectOnboardingSettled,
-  selectProactiveSurfaceBusy
-} from '@/store/onboarding/onboarding-settled-gate'
 import { selectRailPageHidesWorkspaceList } from '@/components/app-rail/app-rail-layout'
 import type { WorktreeCardsIntroChoice } from '@/store/slices/ui/ui-slice-contract-contextual'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
@@ -57,19 +53,13 @@ export function useWorktreeCardsIntroNotice(): WorktreeCardsIntroNoticeState | n
       agentStatusByPaneKey.size > 0 ||
       settings?.telemetry?.protectedMilestones?.firstAgentInteractionDay !== undefined
   )
-  const onboardingSettled = useAppStoreFields(
-    ['persistedUIReady', 'onboardingSettled'],
-    selectOnboardingSettled
-  )
+  const onboardingSettled = useAppStoreKey('persistedUIReady')
   const hiddenByRailPage = useAppStoreFields(
     ['settings', 'activeView', 'appRailIntroStage'],
     selectRailPageHidesWorkspaceList
   )
   const railIntroOpen = useAppStoreKey('appRailIntroStage', (stage) => stage != null)
-  const proactiveSurfaceBusy = useAppStoreFields(
-    ['activeContextualTourId', 'activeModal', 'contextualToursOnboardingVisible'],
-    selectProactiveSurfaceBusy
-  )
+  const proactiveSurfaceBusy = useAppStoreFields(['activeModal'], (s) => s.activeModal !== 'none')
   // Card details only matter once there are several cards to tell apart.
   const hasTwoWorkspaces = useAppStoreFieldsWhen(
     !minimalDisplaySeen &&

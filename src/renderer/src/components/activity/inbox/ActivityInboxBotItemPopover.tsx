@@ -25,7 +25,6 @@ import {
   canBotItemPaneTakeFocus,
   typeIntoBotItemComment
 } from '@/components/bots/items/comments/bot-item-comment-typing'
-import { registerDictationInputOwner } from '@/components/dictation/dictation-insertion-target'
 import { BotItemAnswerSentContext } from '@/components/bots/items/questions/bot-item-answer-sent'
 import { BotItemOfflineContext } from '@/components/bots/items/bot-item-offline-context'
 import { BotItemLinkOpenedContext } from '@/components/bots/items/links/bot-item-link-opened'
@@ -311,13 +310,6 @@ function ActivityInboxBotItemPopoverPane({
     getShortcutPlatform() === 'darwin'
       ? t('activityInbox.openInBotMacHint', 'Open in bot (⌘-click)')
       : t('activityInbox.openInBotOtherHint', 'Open in bot (Ctrl-click)')
-
-  useEffect(() => {
-    const pane = paneRef.current
-    return pane
-      ? registerDictationInputOwner(pane, { focusInput: () => commentRef.current?.focus() })
-      : undefined
-  }, [paneRef, commentRef])
 
   return (
     <div

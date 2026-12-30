@@ -5540,8 +5540,6 @@ M 1874 src/cli/specs/agent-conversations.ts
 F 1874 0 b0 - 1:1
 M 1875 src/cli/specs/diagnostics.ts
 F 1875 0 b0 - 1:1
-M 1876 src/cli/specs/speech.ts
-F 1876 0 b0 - 1:1
 M 1877 src/cli/specs/terminal-daemon.ts
 F 1877 0 b0 - 1:1
 M 1878 src/cli/specs/emulator.ts

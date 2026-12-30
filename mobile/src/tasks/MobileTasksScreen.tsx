@@ -27,7 +27,6 @@ import { useMobileTasksHostedMetadataActions } from './item-detail/use-mobile-ta
 import { useMobileTasksHostedCommentReviewActions } from './item-detail/use-mobile-tasks-hosted-comment-review-actions'
 import { useMobileTasksGithubCheckFileActions } from './item-detail/use-mobile-tasks-github-check-file-actions'
 import { useMobileTasksGithubReplyMergeActions } from './item-detail/use-mobile-tasks-github-reply-merge-actions'
-import { useMobileTasksLinearItemActions } from './providers/linear/use-mobile-tasks-linear-item-actions'
 import { useMobileTasksTaskCreateActions } from './task-list/use-mobile-tasks-task-create-actions'
 import { useMobileTasksDetailCommentRenderers } from './item-detail/use-mobile-tasks-detail-comment-renderers'
 import { useMobileTasksPickerProjection } from './project-board/use-mobile-tasks-picker-projection'
@@ -82,8 +81,7 @@ export function MobileTasksScreen() {
   const stage23 = useMobileTasksHostedCommentReviewActions(stage22)
   const stage24 = useMobileTasksGithubCheckFileActions(stage23)
   const stage25 = useMobileTasksGithubReplyMergeActions(stage24)
-  const stage26 = useMobileTasksLinearItemActions(stage25)
-  const stage27 = useMobileTasksTaskCreateActions(stage26)
+  const stage27 = useMobileTasksTaskCreateActions(stage25)
   const stage28 = useMobileTasksDetailCommentRenderers(stage27)
   const stage29 = useMobileTasksPickerProjection(stage28)
   const stage30 = useMobileTasksProviderViewProjection(stage29)

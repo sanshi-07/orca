@@ -19,7 +19,6 @@ import {
   canBotItemPaneTakeFocus,
   handleBotItemPaneKeyDown
 } from './comments/bot-item-comment-typing'
-import { registerDictationInputOwner } from '../../dictation/dictation-insertion-target'
 import { BotItemsReadFailed } from './list/BotItemsReadFailed'
 import { BotAvatar } from '../avatars/BotAvatar'
 import type { BotItemRestoreResult, BotItemWalkState } from './use-bot-item-walk'
@@ -163,12 +162,6 @@ export function BotItemPaneFrame({
       root.current?.focus({ preventScroll: true })
     }
   }, [walk.coldPhase])
-  useEffect(() => {
-    const pane = root.current
-    return pane
-      ? registerDictationInputOwner(pane, { focusInput: () => comment.current?.focus() })
-      : undefined
-  }, [])
   const nav = walk.place ? (
     <BotItemStepper
       pane={root}

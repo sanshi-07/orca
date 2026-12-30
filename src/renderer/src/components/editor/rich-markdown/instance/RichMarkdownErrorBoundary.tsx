@@ -1,7 +1,6 @@
 import React from 'react'
 import { recordRendererCrashBreadcrumb } from '@/diagnostics/crash-reporting/crash-breadcrumb-recorder'
 import { isLazyChunkLoadError } from '@/app-shell/startup/lazy-with-retry'
-import { reportReactErrorBoundaryCrash } from '@/diagnostics/crash-reporting/react-error-boundary-reporting'
 import { translate } from '@/i18n/i18n'
 
 type Props = {
@@ -55,12 +54,6 @@ export class RichMarkdownErrorBoundary extends React.Component<Props, State> {
       }
       return
     }
-    void reportReactErrorBoundaryCrash({
-      boundaryId: 'editor.rich-markdown',
-      surface: 'rich-markdown-editor',
-      error,
-      errorInfo: info
-    })
   }
 
   handleReset = (): void => {

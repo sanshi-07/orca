@@ -1,33 +1,13 @@
-import { createContext } from 'react'
 import {
   BOT_CHAT_MENTION_PREFIX,
   botMentionLabel
 } from '../../../../../src/shared/bots/turns/bot-mention-context'
 import { BOT_ADDRESS_PREFIX } from '../../../../../src/shared/bot-roster'
-import { SLACK_MENTION_HREF } from '../../../../../src/shared/connectors/slack-message-markup'
-import type { ChatPeople } from '../../../../../src/shared/connectors/slack-mention-tokens'
-
-/** The people the chat knows; with them, `<@U…>` tokens in its text draw as names. */
-export const MobileMarkdownSlackPeopleContext = createContext<ChatPeople | null>(null)
 
 type MarkdownNode = { type: string; value?: string; url?: string; children?: MarkdownNode[] }
 
 function plainText(node: MarkdownNode): string {
   return node.value ?? node.children?.map(plainText).join('') ?? ''
-}
-
-/** A Slack message's drawn form writes each mention as a link to the marker: drawn as a mention. */
-export function drawMobileMarkdownSlackMentions(node: MarkdownNode): void {
-  if (!node.children) {
-    return
-  }
-  node.children = node.children.map((child) => {
-    if (child.type === 'link' && child.url === SLACK_MENTION_HREF) {
-      return { type: 'mention', value: plainText(child) }
-    }
-    drawMobileMarkdownSlackMentions(child)
-    return child
-  })
 }
 
 const BOT_TOKEN_TEXT = 'Bot: '

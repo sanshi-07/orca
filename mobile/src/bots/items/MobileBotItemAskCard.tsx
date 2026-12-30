@@ -2,7 +2,7 @@
 // with its options (detail, Recommended, pick several where the agent asked so), Other… for your own
 // words, one question at a time when there are several. The answers post as one comment naming the ask,
 // so the agent wakes once; lines left unanswered close as skipped. Not now folds it to the chat's strip.
-import { useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Alert, Keyboard, Pressable, Text } from 'react-native'
 import { ChevronUp } from 'lucide-react-native'
 import {
@@ -29,8 +29,6 @@ import {
   useMobileComposerFocused
 } from '../../session/native-chat/composer/drafts/mobile-native-chat-draft-inputs'
 import { useMobilePromptTypingDeferral } from '../../session/native-chat/input/prompts/use-mobile-prompt-typing-deferral'
-import { MobileDictationHostContext } from '../../dictation/mobile-dictation-host-context'
-import { BotItemCommentMicContext } from './bot-item-comment-mic'
 import {
   readBotItemAskCardDraft,
   retireBotItemAskCardDraft,
@@ -187,36 +185,19 @@ export function useMobileBotItemAskSlot({
   askOpen: boolean
   /** The card shows in the comment box's place. */
   askShown: boolean
-  /** Not now, offline or dictating: the strip shows in the card's place, which stays mounted. */
+  /** Not now or offline: the strip shows in the card's place, which stays mounted. */
   strip: MobileNativeChatCollapsedPrompt | null
   /** Folds the card to its strip, as Not now does. */
   fold: () => void
 } {
   const t = useMobileTranslation()
   const [folded, setFolded] = useState<string | null>(null)
-  // As chat's card, it waits while dictation runs or lands in the comment box (never when dictating in this card).
-  const mic = useContext(BotItemCommentMicContext)
-  const dictationHost = useContext(MobileDictationHostContext)
-  const askScopePrefix = ask ? `bot-item-ask:${itemKey}:${ask.askId}` : null
-  const micBusy = mic?.micActive === true || mic?.micProcessing === true
-  const ownerTarget = dictationHost?.owner?.target
-  const activeQuestionKey =
-    micBusy &&
-    askScopePrefix !== null &&
-    ownerTarget?.field === 'chat' &&
-    ownerTarget.scope.startsWith(`${askScopePrefix}:`)
-      ? ownerTarget.scope.slice(askScopePrefix.length + 1)
-      : null
-  const commentMicBusy = micBusy && activeQuestionKey === null
   const commentFocused = useMobileComposerFocused(commentScope)
   const key = ask?.askId ?? null
-  const typingDeferral = useMobilePromptTypingDeferral(
-    key,
-    commentFocused || hasDraft || commentMicBusy
-  )
+  const typingDeferral = useMobilePromptTypingDeferral(key, commentFocused || hasDraft)
   const askOpen = ask !== null && !replying
   const hidden = folded === key || typingDeferral.deferred
-  const askShown = askOpen && !hidden && online && !commentMicBusy
+  const askShown = askOpen && !hidden && online
   useEffect(() => {
     // The card takes the comment box's place: a keyboard up for the box would type into it unseen.
     if (askShown) {
@@ -284,11 +265,6 @@ export function useMobileBotItemAskSlot({
         answerLines={ANSWER_LINES}
         progressLabel={(count, total) =>
           t('bots.items.ask.answeredCount', '{{count}} of {{total}} answered', { count, total })
-        }
-        dictation={
-          mic?.onMicPress && askScopePrefix
-            ? { mic, scopePrefix: askScopePrefix, activeQuestionKey, disabled: !online }
-            : null
         }
       />
     )

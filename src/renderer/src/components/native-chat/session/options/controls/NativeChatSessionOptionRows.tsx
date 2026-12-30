@@ -8,7 +8,6 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { translateClaudeBuiltinModelDescription } from '../../../../../../../shared/agent-session/options/catalog-providers/agent-session-option-catalog-claude-codex'
-import { translateGrokBuiltinModelDescription } from '../../../../../../../shared/agent-session/options/catalog-providers/agent-session-option-catalog-grok'
 import { sortNativeChatSessionOptions } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-snapshot'
 import {
   isReadOnlySessionOptionValue,
@@ -83,11 +82,7 @@ function LevelSegment(props: {
   const label = nativeChatSessionChoiceLabel(choice, say, optionId)
   const shortLabel = nativeChatSessionChoiceShortLabel(choice, say, optionId)
   const description = isModel
-    ? translateGrokBuiltinModelDescription(
-        choice.value,
-        translateClaudeBuiltinModelDescription(choice.value, choice.description, t),
-        t
-      )
+    ? translateClaudeBuiltinModelDescription(choice.value, choice.description, t)
     : choice.description
   // What the segment's text leaves out: the full name behind an abbreviation, and the description.
   const detail = [label === shortLabel ? null : label, description].filter(Boolean).join(' ')
@@ -98,7 +93,6 @@ function LevelSegment(props: {
   }
   return (
     <Tooltip>
-      {/* Wrap the tooltip trigger so its data-state cannot replace the segment’s on/off state. */}
       <TooltipTrigger asChild>
         <span className="inline-flex">
           {/* Link the full description directly; the tooltip links only its wrapper while open. */}

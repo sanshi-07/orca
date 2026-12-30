@@ -1,6 +1,5 @@
 import { HOST_COPY, hostCopyStatusRowCode } from '../../../../src/shared/host-copy/host-copy'
 import { translate, type Translate } from '../../i18n/mobile-i18n'
-import { googleHostCopyText } from '../../../../src/shared/google/google-host-copy-text'
 import { toolInputHostCopyText } from '../../../../src/shared/host-copy/tool-input-host-copy'
 import { accountSignInHostCopyText } from './account-sign-in-host-copy-text'
 
@@ -71,9 +70,7 @@ export function hostCopyCodeText(
       return t('hostCopy.claudeAccountAlreadyAdded', HOST_COPY.claudeAccountAlreadyAdded)
     default:
       return (
-        accountSignInHostCopyText(code, t, params) ??
-        googleHostCopyText(code, t) ??
-        toolInputHostCopyText(code, t)
+        accountSignInHostCopyText(code, t, params) ?? toolInputHostCopyText(code, t)
       )
   }
 }

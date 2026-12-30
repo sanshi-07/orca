@@ -147,10 +147,21 @@ function getEsbuild() {
   return esbuildPromise
 }
 
+function manifestArtifactNames(distDir) {
+  const manifestPath = join(distDir, 'hyperframe.manifest.json')
+  if (!existsSync(manifestPath)) {
+    return new Set()
+  }
+  const artifacts = JSON.parse(readFileSync(manifestPath, 'utf8')).artifacts ?? {}
+  return new Set(Object.values(artifacts))
+}
+
 async function minifyDistJs(distDir) {
   const esbuild = await getEsbuild()
+  // Manifest artifacts are sha256-checked by the runtime loader; minifying them breaks verification.
+  const artifacts = manifestArtifactNames(distDir)
   const files = collectFiles(distDir, null).filter(
-    (file) => file.endsWith('.js') && !file.startsWith('studio/')
+    (file) => file.endsWith('.js') && !file.startsWith('studio/') && !artifacts.has(file)
   )
   await mapLimit(files, MINIFY_CONCURRENCY, async (file) => {
     const path = join(distDir, ...file.split('/'))

@@ -28,7 +28,6 @@ import type { BrowserLoadFailureAutoRetry } from '../navigate/browser-load-failu
 import BrowserFind from './find/BrowserFind'
 import { BrowserNewTabPage } from '../new-tab/BrowserNewTabPage'
 import { BrowserGuestAnnotateOverlays } from '../annotate/browser-guest-annotate-overlays'
-import { BrowserPasswordFillDropdown } from '../passwords/BrowserPasswordFillDropdown'
 import type { MarkupModeController } from '../annotate/capture/useMarkupMode'
 import type { GrabModeHook } from '../annotate/grab/useGrabMode'
 import type { BrowserOverlayViewport } from '../describe-page/browser-annotation-geometry'
@@ -123,12 +122,6 @@ export function BrowserPageViewportOverlays({
         isActive={isActive}
       />
       <BrowserPageFeedbackBadge ref={feedbackBadgeRef} />
-      <BrowserPasswordFillDropdown
-        isActive={isActive}
-        browserPageId={browserTab.id}
-        containerRef={containerRef}
-        webviewRef={webviewRef}
-      />
       <BrowserFind
         browserPageId={browserTab.id}
         isOpen={findOpen}

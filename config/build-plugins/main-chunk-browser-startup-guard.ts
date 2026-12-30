@@ -60,8 +60,6 @@ const IDLE_ROOTS = [
   ...WSL_STARTUP_ROOT_SUFFIXES,
   '/src/main/ipc/ssh/ssh-host-server-on-connect-wiring.ts',
   '/src/main/updater/releases/remote-server-release-policy.ts',
-  '/src/main/hang-watchdog/unrecovered-stall-report.ts',
-  '/src/main/hang-watchdog/previous-native-hang-telemetry.ts',
   '/src/main/updater/windows-bridge-onehop/startup.ts',
   '/src/main/skills/transaction-state/skill-transaction-startup-recovery.ts',
   '/src/main/plugins/catalog/required-team-plugin-installation.ts',

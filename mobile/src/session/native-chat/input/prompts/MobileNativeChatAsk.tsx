@@ -43,7 +43,7 @@ import { useMobileNativeChatAskHold } from './use-mobile-native-chat-ask-hold'
 import type { MobileNativeChatAskFiles } from './use-mobile-native-chat-ask-attachments'
 import { useMobileNativeChatHiddenCharacters } from '../../composer/hidden-characters/use-mobile-native-chat-hidden-characters'
 import { hiddenCharacterRemovalNotice } from '../../../../../../src/shared/text/prompt-hidden-characters'
-import { AskOtherInput, isAskMicLive, type AskDictation } from './MobileNativeChatAskOtherInput'
+import { AskOtherInput } from './MobileNativeChatAskOtherInput'
 
 type Props = {
   prompt: AskPrompt
@@ -72,8 +72,6 @@ type Props = {
   autoFocus?: boolean
   /** Where files on a typed answer upload; absent where the host takes none on an answer. */
   files?: MobileNativeChatAskFiles | null
-  /** Optional voice dictation for the free-text / "Other…" input. */
-  dictation?: AskDictation | null
   onStepChange?: (index: number) => void
   /** Footer text by answered count, instead of the step position, where Send closes open questions. */
   progressLabel?: (answered: number, total: number) => string
@@ -97,19 +95,14 @@ export function MobileNativeChatAsk({
   answerLines,
   autoFocus = true,
   files: askFiles = null,
-  dictation: askDictation = null,
   onStepChange,
   progressLabel
 }: Props): React.JSX.Element | null {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
   const t = useMobileTranslation()
-  const micLive = isAskMicLive(askDictation)
   const [index, setIndex] = useState(() => drafts?.step ?? 0)
-  const questionKey = questionKeys?.[index] ?? String(index)
-  const { scrollRef, inputRef, revealReply, scrollProps } = useMobileNativeChatReplyScroll(
-    askDictation?.activeQuestionKey === questionKey
-  )
+  const { scrollRef, inputRef, revealReply, scrollProps } = useMobileNativeChatReplyScroll()
   const [viewedOption, setViewedOption] = useState<number | null>(null)
   // Which footer control started the in-flight operation, so its busy state lands there.
   const [busyControl, setBusyControl] = useState<'confirm' | 'cancel'>('confirm')
@@ -279,11 +272,10 @@ export function MobileNativeChatAsk({
     submitting ||
     confirmBlocked ||
     (confirmSkips && isLast) ||
-    askFiles?.uploading === true ||
-    micLive
+    askFiles?.uploading === true
   // Send and Return only move on: leaving is Cancel's, so an empty Return never cancels.
   const confirm = (): void => {
-    if (!micLive && !confirmBlocked) {
+    if (!confirmBlocked) {
       void advance()
     }
   }
@@ -307,7 +299,7 @@ export function MobileNativeChatAsk({
                 i === index && styles.tabActive,
                 pressed && pressedStyle
               ]}
-              disabled={submitting || micLive}
+              disabled={submitting}
               onPress={() => {
                 showStep(() => i)
               }}
@@ -347,7 +339,7 @@ export function MobileNativeChatAsk({
                 }}
                 selected={(selections[index] ?? []).includes(optIndex)}
                 multi={q.multiSelect}
-                disabled={submitting || micLive}
+                disabled={submitting}
                 onPress={() => toggle(index, optIndex, q.multiSelect)}
               />
             ))}
@@ -357,7 +349,7 @@ export function MobileNativeChatAsk({
                 label={t('chat.ask.other', 'Other…')}
                 selected={otherSelected}
                 multi={q.multiSelect}
-                disabled={submitting || micLive}
+                disabled={submitting}
                 onPress={() => toggle(index, OTHER, q.multiSelect)}
               />
             ) : null}
@@ -369,18 +361,14 @@ export function MobileNativeChatAsk({
             style={styles.other}
             value={otherText[index] ?? ''}
             index={index}
-            questionKey={questionKey}
             freeTextInput={freeTextInputs?.[index]}
             answerLines={answerLines}
             autoFocus={autoFocus}
-            submitting={submitting}
             attachButton={askFiles && takesFiles(index) ? askFiles.button(submitting) : null}
-            dictation={askDictation}
             onFocus={revealReply}
             onSubmitEditing={confirm}
             stripEdit={hidden.stripEdit}
             setOther={answers.setOther}
-            setOtherByKey={answers.setOtherByKey}
           />
         ) : null}
         {askFiles?.strip(submitting)}

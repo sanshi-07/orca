@@ -63,6 +63,6 @@ export function connectorConnectedMessage(source: CopiedSource): string {
 export const CONNECTOR_SETTINGS_PANE = {
   linear: 'bots',
   github: 'bots',
-  slack: 'orca-account',
+  slack: 'bots',
   discord: 'bots'
 } as const satisfies Record<CopiedSource, string>

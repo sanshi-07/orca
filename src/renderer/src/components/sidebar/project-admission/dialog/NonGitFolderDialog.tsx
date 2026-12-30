@@ -11,11 +11,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import {
-  resolveDismissedOnboardingFolderAgentLaunch,
-  revealOnboardingFolderWithAgentLaunch
-} from '@/store/onboarding/onboarding-folder-agent-launch'
-import { markOnboardingProjectAdded } from '@/store/onboarding/onboarding-project-checklist'
+import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
@@ -126,15 +122,12 @@ const NonGitFolderDialog = React.memo(function NonGitFolderDialog({
     if (connectionId) {
       void (async () => {
         try {
-          const stateBeforeAdd = useAppStore.getState()
           const { repo, ownerOptions } = await addSshFolderProject({
             connectionId,
             runtimeEnvironmentId: runtimeEnvironmentId || null,
             remotePath: folderPath,
             displayName
           })
-          const hadProjectBeforeAdd = stateBeforeAdd.repos.length > 0
-          const onboardingBeforeAdd = await markOnboardingProjectAdded('addedFolder')
           await appStoreActions.fetchWorktrees(repo.id, ownerOptions)
           if (folderHandoff) {
             await folderHandoff.onProjectAdded(repo.id, ownerOptions.executionHostId)
@@ -145,18 +138,12 @@ const NonGitFolderDialog = React.memo(function NonGitFolderDialog({
             (worktree) => worktree.hostId === ownerOptions.executionHostId
           )
           if (folderWorktree) {
-            // SSH adds can bypass addNonGitFolder after onboarding dismissal; resolve the default agent here too.
-            const launch = await resolveDismissedOnboardingFolderAgentLaunch({
-              worktreeId: folderWorktree.id,
-              store: useAppStore.getState(),
-              onboarding: onboardingBeforeAdd,
-              hasExistingProject: hadProjectBeforeAdd,
-              executionHostId: ownerOptions.executionHostId ?? connectionId
-            })
-            await revealOnboardingFolderWithAgentLaunch({
-              worktreeId: folderWorktree.id,
-              executionHostId: ownerOptions.executionHostId,
-              launch
+            activateAndRevealWorktree(folderWorktree.id, {
+              navigationIntent: 'user-open',
+              sidebarRevealBehavior: 'auto',
+              ...(ownerOptions.executionHostId
+                ? { executionHostId: ownerOptions.executionHostId }
+                : {})
             })
           }
         } catch (err) {

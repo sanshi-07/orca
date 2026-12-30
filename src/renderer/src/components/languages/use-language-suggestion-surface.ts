@@ -1,6 +1,4 @@
 import { useSyncExternalStore } from 'react'
-import { useAppStore } from '@/store'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
 
 function isLanguageSuggestionDomBlocked(): boolean {
   return (
@@ -14,7 +12,7 @@ function isLanguageSuggestionDomBlocked(): boolean {
 }
 
 export function isLanguageSuggestionSurfaceBlocked(): boolean {
-  return isLanguageSuggestionDomBlocked() || useAppStore.getState().activeContextualTourId !== null
+  return isLanguageSuggestionDomBlocked()
 }
 
 function subscribe(listener: () => void): () => void {
@@ -32,7 +30,5 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useLanguageSuggestionSurfaceBlocked(): boolean {
-  const domBlocked = useSyncExternalStore(subscribe, isLanguageSuggestionDomBlocked, () => true)
-  const tourActive = useAppStoreKey('activeContextualTourId', (id) => id !== null)
-  return domBlocked || tourActive
+  return useSyncExternalStore(subscribe, isLanguageSuggestionDomBlocked, () => true)
 }

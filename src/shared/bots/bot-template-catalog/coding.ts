@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Pull requests waiting on your review, in the repos you pick',
     does: 'Reviews each one and lists risky changes and missing tests, with file and line.',
     reports: 'Here, when a review is requested',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
     events: [
       {
@@ -41,18 +41,9 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Bug reports you hand it, and Linear issues assigned to you',
     does: 'Reproduces the bug in a new workspace, finds where it starts, and proposes a fix.',
     reports: 'Here, when it has a repro and a cause',
-    connectors: ['github', 'linear'],
+    connectors: [],
     schedules: [],
-    events: [
-      {
-        id: 'linear-assigned',
-        name: 'When a Linear issue is assigned to you: investigate it',
-        source: 'linear',
-        event: 'assigned',
-        prompt:
-          'A Linear issue was assigned to my owner. If it is a bug, reproduce it with the bug-reproduction skill in a new workspace and report the steps and the cause here. Don’t start a fix until my owner agrees.'
-      }
-    ],
+    events: [],
     skills: ['bug-reproduction'],
     example: [
       'Reproduced ORC-640 on Windows: paste drops the last line when it has no newline.',
@@ -70,7 +61,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Packages in the repos you pick',
     does: 'Lists advisories and outdated packages, most urgent first; upgrades one group per pull request once agreed.',
     reports: 'Here, Mondays at 9 AM',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-check',
@@ -128,7 +119,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Your Orca workspaces and their pull requests',
     does: 'Lists workspaces that are done or abandoned, with uncommitted changes; removes only the ones you pick.',
     reports: 'Here, Fridays at 4 PM',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-list',
@@ -157,7 +148,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Merged pull requests in the repos you pick',
     does: 'Checks them for leaked secrets, injection, missing auth and unsafe defaults.',
     reports: 'Here, Mondays at 9 AM and when a pull request merges',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-review',

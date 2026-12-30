@@ -44,16 +44,12 @@ import { withoutRemovedProject } from './start-page-resume'
 import { START_PAGE_FRAME_ID, StartPageFrame } from './StartPageFrame'
 import type { StartPageTaskBoxProps } from '@/lib/workspace/creation/start-page-composer-props'
 import { StartPageTaskBox } from './StartPageTaskBox'
-import { registerDictationInputOwner } from '../dictation/dictation-insertion-target'
-import { LandingSetupIssues } from '../onboarding/landing/LandingSetupIssues'
 import { useGroupIdBehindStartPage } from '@/lib/workspace/creation/use-start-page-group'
 
 type StartPageProps = {
   page: StartPageState
   /** The page left last stays mounted, so going back to it is instant; older ones rest. */
   rests: boolean
-  /** Nothing is open behind the page, so it says what the setup lacks, as the empty screen does. */
-  showsSetupIssues: boolean
   reserveCollapsedSidebarHeaderSpace: boolean
 }
 
@@ -70,7 +66,6 @@ export default function StartPage(props: StartPageProps): React.JSX.Element {
 function StartPageContent({
   page,
   rests,
-  showsSetupIssues,
   reserveCollapsedSidebarHeaderSpace
 }: StartPageProps): React.JSX.Element {
   const { id, shown, opened, handingOver = false } = page
@@ -196,11 +191,6 @@ function StartPageContent({
                   {/* Moves alone, on every showing: the pane's surface behind it never flashes. */}
                   <div className="w-full max-w-[calc(var(--chat-content-max-width)*0.92)] shrink-0 animate-in duration-200 ease-out fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none">
                     {form}
-                    {shown && showsSetupIssues ? (
-                      <div className="@container mt-6 flex justify-center empty:hidden">
-                        <LandingSetupIssues />
-                      </div>
-                    ) : null}
                   </div>
                 </div>
               </PaneCard>
@@ -232,17 +222,6 @@ function StartPageFieldFocus({
     () => (shown && root.current ? routeStartPageMenuPaste(root.current) : undefined),
     [root, shown]
   )
-  useEffect(() => {
-    const page = root.current
-    return shown && page
-      ? registerDictationInputOwner(page, {
-          focusInput: () => focusStartPageField(page),
-          // A press on nothing leaves focus on the body or a wrapper around the page.
-          ownsOutsideFocus: (active) =>
-            active?.contains(page) === true && !hasVisibleOverlay({ ignoreDismissed: true })
-        })
-      : undefined
-  }, [root, shown])
   useTypeOnAfterOverlay(root, shown)
   return null
 }
