@@ -6,6 +6,11 @@ import { holdsRestoredHostQueryData } from '../../query/host-query-persistence'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { settingsRead } from '../../settings/mobile-settings-read-operations'
 import {
+  readJiraConnectionProbeReply,
+  type MobileJiraConnection
+} from '../providers/jira/jira-mobile-connection'
+import { jiraConnectionStatusProbe } from '../providers/jira/mobile-jira-operations'
+import {
   taskLinearStatusRead,
   taskPreflightRead,
   taskUiStateRead
@@ -23,6 +28,7 @@ import {
   TASKS_TARGET,
   taskCacheParams,
   taskHydrationStorage,
+  taskJiraStatusStorage,
   taskListStorage,
   taskStreamStorage
 } from './task-query-storage'
@@ -84,14 +90,29 @@ export const taskHydrationQuery = defineHostQuery<typeof NO_INPUT, TaskHydration
   retry: false
 })
 
-/** The hydration last read for the host; `stored` when it is an earlier launch's copy, which only draws the view. */
+// Jira is advisory: its own read, so it never holds up the other providers.
+export const taskJiraStatusQuery = defineHostQuery<typeof NO_INPUT, MobileJiraConnection>({
+  ...taskJiraStatusStorage,
+  fetch: (client) =>
+    jiraConnectionStatusProbe
+      .request(client)
+      .catch(() => null)
+      .then(readJiraConnectionProbeReply),
+  gcTime: 10 * 60_000,
+  retry: false
+})
+
+/** The hydration and Jira status last read for the host; `stored` when it is an earlier launch's copy, which only draws the view. */
 export function readKeptTaskHydration(
   queryClient: QueryClient,
   hostId: string
-): { hydration?: TaskHydration; stored: boolean } {
+): { hydration?: TaskHydration; jira?: MobileJiraConnection; stored: boolean } {
   const hydrationKey = hostQueryKey(hostId, taskHydrationQuery.family, TASKS_TARGET, NO_INPUT)
   return {
     hydration: queryClient.getQueryData(hydrationKey),
+    jira: queryClient.getQueryData(
+      hostQueryKey(hostId, taskJiraStatusQuery.family, TASKS_TARGET, NO_INPUT)
+    ),
     stored: holdsRestoredHostQueryData(queryClient, hashKey(hydrationKey))
   }
 }
@@ -104,6 +125,17 @@ export function readTaskHydration(queryClient: QueryClient, hostId: string, clie
     TASKS_TARGET,
     NO_INPUT,
     // Each connection reads its own; a read still out belongs to the previous one.
+    { replace: true }
+  )
+}
+
+export function readTaskJiraStatus(queryClient: QueryClient, hostId: string, client: RpcClient) {
+  return readHostQueryLive(
+    queryClient,
+    taskJiraStatusQuery,
+    { hostId, client },
+    TASKS_TARGET,
+    NO_INPUT,
     { replace: true }
   )
 }

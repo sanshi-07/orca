@@ -3,6 +3,7 @@ import type { TextInputProps, TextInputInstance } from 'react-native'
 import { themedStyleSheet } from '../../../../theme/themed-styles'
 import type { ComposerRoomMention } from '../menus/MobileNativeChatComposerMenu'
 import type { MentionBots } from '../menus/use-mobile-native-chat-mention-bots'
+import type { MobileSelectionEvent } from '../../../../dictation/mobile-dictation-text-insertion'
 
 export type MobileNativeChatComposerFieldProps = Omit<
   TextInputProps,
@@ -15,14 +16,14 @@ export type MobileNativeChatComposerFieldProps = Omit<
   onAcceptSuggestion?: () => void
   /** The page's DOM paste event; native fields have none. */
   onWebPaste?: (event: ClipboardEvent) => void
+  // Dictation heard so far, shown between the draft's halves without becoming part of its value.
+  dictationPreview?: { before: string; text: string; after: string } | null
   ref?: RefObject<TextInputInstance | null>
   /** Raises the empty field's floor to fit a multi-line ghost suggestion without clipping. */
   minHeight?: number
   /** Lowers the field's height cap (never raises it, on either platform); it scrolls past it. */
   maxHeight?: number
-  onSelectionChange?: (event: {
-    nativeEvent: { selection: { start: number; end: number }; text?: string }
-  }) => void
+  onSelectionChange?: (event: MobileSelectionEvent) => void
   onFocus?: () => void
   onBlur?: () => void
   /** The host's bots, whose current name and picture a picked bot's pill shows on the page. */
@@ -38,5 +39,8 @@ export const mobileNativeChatComposerSkillStylesSheet = themedStyleSheet((colors
   token: {
     color: colors.skillToken,
     backgroundColor: colors.skillTokenSurface
+  },
+  dictationPreview: {
+    color: colors.textMuted
   }
 }))

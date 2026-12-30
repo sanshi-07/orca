@@ -400,11 +400,32 @@ function ChecksList({ model }: { model: ConnectionPresentationModel }) {
   )
 }
 
-function SubIssueList(_props: {
+function SubIssueList({
+  model,
+  item
+}: {
   model: ConnectionPresentationModel
   item: ActionableTaskItem
-}): null {
-  return null
+}) {
+  const styles = useThemedStyles(stylesSheet)
+  const payload = model.detailPayload
+  if (payload?.provider !== 'linear' || item.provider !== 'linear') {
+    return null
+  }
+  return (
+    <ListGroup style={styles.group}>
+      {payload.children.map((child) => (
+        <ListRow
+          key={child.id}
+          titlePrefix={child.identifier}
+          title={child.title}
+          navigates
+          disabled={model.mutatingStatus}
+          onPress={() => void model.openLinearSubIssue(child, item)}
+        />
+      ))}
+    </ListGroup>
+  )
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({

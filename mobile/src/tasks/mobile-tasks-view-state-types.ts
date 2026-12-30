@@ -4,6 +4,7 @@ import type { TaskProvider } from '../../../src/shared/work-items/task-providers
 import type { GitHubProjectSettings } from './project-board/github-project-reference'
 import type { GitHubProjectIdentity as GitHubProjectRef } from '../../../src/shared/github/projects/project-identity'
 import type { GitHubProjectSortDirection } from '../../../src/shared/github/projects/project-types'
+import type { JiraIssueFilter } from '../../../src/shared/jira/jira-types'
 
 export type GitHubTaskKind = 'issues' | 'prs'
 
@@ -40,6 +41,8 @@ export type TaskResumeState = {
   githubProjectHiddenFieldIdsByView?: Record<string, string[]>
   linearPreset?: LinearFilter
   linearQuery?: string
+  jiraPreset?: JiraIssueFilter
+  jiraQuery?: string
 }
 
 export type RuntimeTaskSettings = {

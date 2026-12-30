@@ -6,6 +6,7 @@ import { translate } from '../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { useWorkspaceExecutionHost } from '../../navigation/workspace-execution-host'
 import { keepReturnedFile } from '../../session/tabs/pending-session-selection'
+import { useSessionLeaveGuard } from '../../session/session-leave-guard'
 import { markdownTabSave } from './mobile-markdown-tab-operations'
 import { dropMarkdownTabDraft } from '../../drafts/document-edit-draft-rows'
 import { triggerError, triggerSelection } from '../../platform/haptics/haptics'
@@ -34,6 +35,7 @@ export function useMobileSessionMarkdownActions(
     | 'selection'
     | 'markdownSaves'
     | 'feedback'
+    | 'dictationControls'
     | 'tabApplication'
     | 'documentReaders'
   >
@@ -43,6 +45,8 @@ export function useMobileSessionMarkdownActions(
   const { sessionTabs } = scope.tabState
   const { setMarkdownDocs, markdownDocs } = scope.documents
   const { markdownSaveInFlightRef } = scope.markdownSaves
+  const { hold: holdLeaveForDictation, holdsLeave: dictationHoldsLeave } =
+    scope.dictationControls.dictationLeaveHold
   const clipboard = useClipboardWriter()
   const executionHost = useWorkspaceExecutionHost()
   const draftScope = useMemo(
@@ -138,6 +142,9 @@ export function useMobileSessionMarkdownActions(
 
   const requestLeaveSession = useCallback(
     (pending?: DirtyMarkdownDraft[]) => {
+      if (holdLeaveForDictation()) {
+        return
+      }
       const dirtyDrafts = pending ?? getDirtyMarkdownDrafts()
       if (dirtyDrafts.length === 0) {
         leaveSession()
@@ -146,9 +153,10 @@ export function useMobileSessionMarkdownActions(
       Keyboard.dismiss()
       scopeRef.current.documents.setLeaveDrafts(dirtyDrafts)
     },
-    [getDirtyMarkdownDrafts, leaveSession]
+    [getDirtyMarkdownDrafts, holdLeaveForDictation, leaveSession]
   )
 
+  useSessionLeaveGuard(dictationHoldsLeave ? holdLeaveForDictation : null)
 
   const discardMarkdownLocalContent = useCallback(
     (tab: Extract<MobileSessionTab, { type: 'markdown' }>) => {

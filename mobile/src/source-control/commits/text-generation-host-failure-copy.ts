@@ -15,6 +15,12 @@ export const TEXT_GENERATION_HOST_FAILURE_COPY = {
       'Generated branch name was empty after sanitization.',
       values
     ),
+  dictationReturnedNoText: (values) =>
+    translate(
+      'sourceControl.textGenerationFailure.dictationReturnedNoText',
+      '{{agent}} returned no text.',
+      values
+    )
 } satisfies Partial<
   Record<TextGenerationFailureCode, (values: Record<string, string | number>) => string>
 >

@@ -12,6 +12,10 @@ import type {
 } from './mobile-native-chat-saved-drafts'
 import { MobileNativeChatDraftDestination } from './mobile-native-chat-draft-destination'
 export { MobileNativeChatDraftDestination }
+import type {
+  MobileDictationAnchor,
+  MobileDictationPreview
+} from '../../../../dictation/mobile-dictation-text-insertion'
 import { createListenerSet } from '../../../../../../src/shared/collections/listener-set'
 
 export type MobileNativeChatDraftInputs = {
@@ -202,6 +206,47 @@ export function pruneMobileNativeChatTabInputs(
   return retired
 }
 
+// Read when dictation starts: where its text will land and how to put it there.
+export type MobileNativeChatTextDestination = {
+  scope: string | null
+  /** The question its draft answers, if any. */
+  question?: string | null
+  anchor: MobileDictationAnchor | null
+  insert: (text: string) => boolean | void
+}
+// The words heard so far, drawn in grey where the destination will put them.
+export type MobileNativeChatDictationPreview = MobileDictationPreview & {
+  scope: string | null
+  question?: string | null
+}
+const textDestinations = new Map<string, () => MobileNativeChatTextDestination>()
+let focusedScope: string | null = null
+export function registerMobileNativeChatTextDestination(
+  scope: string,
+  capture: () => MobileNativeChatTextDestination
+): () => void {
+  textDestinations.set(scope, capture)
+  return () => {
+    if (textDestinations.get(scope) === capture) {
+      textDestinations.delete(scope)
+    }
+  }
+}
+export function focusMobileNativeChatTextDestination(scope: string): void {
+  focusedScope = scope
+}
+// A closed field gives up the dictation target, so the next one falls back to the chat on screen.
+export function blurMobileNativeChatTextDestination(scope: string): void {
+  if (focusedScope === scope) {
+    focusedScope = null
+  }
+}
+export function captureMobileNativeChatTextDestination():
+  | MobileNativeChatTextDestination
+  | undefined {
+  return focusedScope ? textDestinations.get(focusedScope)?.() : undefined
+}
+
 const focusedComposerScopes = new Set<string>()
 const composerFocusListeners = createListenerSet()
 
@@ -222,7 +267,7 @@ export function useMobileComposerFocused(scope: string | null | undefined): bool
   return useSyncExternalStore(composerFocusListeners.subscribe, read, read)
 }
 
-/** Tracks live composer focus and clears on hide/unmount. */
+/** Tracks live composer focus (separate from dictation's sticky destination) and clears on hide/unmount. */
 export function useMobileComposerFocus(scope: string | null | undefined): {
   focused: boolean
   fieldFocusProps: { onFocus: () => void; onBlur: () => void }
@@ -245,6 +290,7 @@ export function useMobileComposerFocus(scope: string | null | undefined): {
   useEffect(
     () => () => {
       if (scope) {
+        blurMobileNativeChatTextDestination(scope)
         setMobileComposerFocused(scope, false)
       }
     },
@@ -257,6 +303,7 @@ export function useMobileComposerFocus(scope: string | null | undefined): {
         focusedRef.current = true
         setLocalFocused(true)
         if (scope) {
+          focusMobileNativeChatTextDestination(scope)
           setMobileComposerFocused(scope, true)
         }
       },

@@ -66,7 +66,7 @@ export function MobileBotItemsScreen() {
       router.replace(workspaceRouteHref(target, executionHost))
     }
   }, [hostId, worktreeId, executionHost, restored, router])
-  // In front, the session stays mounted beneath this page.
+  // In front, the session's mic beneath serves an item's comment.
   useShowBotItemsPage(key, shown)
   return page
 }

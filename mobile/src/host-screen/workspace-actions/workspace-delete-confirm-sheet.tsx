@@ -112,6 +112,21 @@ export function WorkspaceDeleteConfirmSheet(props: {
               )}
         </Text>
         {props.computer ? <Text style={styles.confirmMessage}>{props.computer}</Text> : null}
+        {row.recipeEnvironment ? (
+          <Text style={styles.confirmMessage}>
+            {row.recipeEnvironment.destroys === false
+              ? t(
+                  'hostScreen.hostScreenOverlays.deleteKeepsEnvironment',
+                  'The environment "{{environment}}" that Orca created for it keeps running: its recipe has no destroy step.',
+                  { environment: row.recipeEnvironment.name }
+                )
+              : t(
+                  'hostScreen.hostScreenOverlays.deleteDestroysEnvironment',
+                  'This also destroys the environment "{{environment}}" that Orca created for it, with any uncommitted work and running terminals on it.',
+                  { environment: row.recipeEnvironment.name }
+                )}
+          </Text>
+        ) : null}
         {line ? <Text style={[styles.confirmMessage, styles.confirmLoss]}>{line}</Text> : null}
         {detail ? (
           <Text style={styles.confirmDetail} numberOfLines={2}>

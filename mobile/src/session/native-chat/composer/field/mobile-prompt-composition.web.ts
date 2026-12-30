@@ -116,7 +116,7 @@ export function createPromptComposition() {
       if (flush === 'reset') {
         return
       }
-      // Input can legitimately omit compositionstart. Only a reset can leave an old candidate.
+      // Dictation can legitimately omit compositionstart. Only a reset can leave an old candidate.
       if (guard && !confirmed) {
         if (!candidate) {
           // Keep pending edits, but ignore the keyboard moving just the selection to an old marked range.

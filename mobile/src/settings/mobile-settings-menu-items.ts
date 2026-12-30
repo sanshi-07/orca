@@ -4,6 +4,7 @@ import {
   Info,
   LifeBuoy,
   MessageSquare,
+  Mic,
   MonitorSmartphone,
   Shield,
   SunMoon,
@@ -54,6 +55,12 @@ export function mobileSettingsMenuGroups({
         label: t('settings.menuItems.notifications', 'Notifications'),
         icon: Bell,
         onPress: () => push('/notifications')
+      },
+      {
+        id: 'voice',
+        label: t('settings.menuItems.voice', 'Voice'),
+        icon: Mic,
+        onPress: () => push('/voice-settings')
       }
     ],
     [

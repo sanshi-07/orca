@@ -22,6 +22,7 @@ import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { BOTTOM_DRAWER_EASING } from '../bottom-drawer/bottom-drawer-constants'
 import { MobileSearchField } from '../controls/MobileSearchField'
+import { useMobileDictationClearance } from '../../dictation/mobile-dictation-host-context'
 import { MENU_SHADOW } from '../../ui/theme/ui-theme'
 
 const FADE_TOP_HEIGHT = 36
@@ -140,6 +141,7 @@ export function BottomSearchBar({
       setFocused(false)
     }
   }, [hidden, focused])
+  useMobileDictationClearance(hidden ? 0 : coveredHeight)
   // Close stays until the keyboard is down: iOS's late click at the tapped spot would otherwise hit the primary action that replaced it.
   const searching = focused || keyboardUp || (hasSearch ?? value.trim() !== '')
 

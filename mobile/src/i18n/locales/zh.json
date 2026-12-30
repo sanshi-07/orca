@@ -1980,6 +1980,25 @@
       "name": "按键上的名称",
       "labelPlaceholder": "例如：构建"
     },
+    "dictationSetupSheet": {
+      "description": "在此即可下载或选择模型，并在已配对的电脑上启用听写",
+      "download": "下载",
+      "hostUpdateFeature": "语音听写需要更高版本。",
+      "downloadFailed": "下载失败",
+      "downloadModel": "下载 {{model}}",
+      "enabled": "已启用听写",
+      "inUse": "使用中",
+      "loadFailed": "加载失败",
+      "modelExtracting": "{{details}} · 正在解压…",
+      "modelProgress": "{{details}} · {{progress}}%",
+      "modelSize": "{{size}} MB",
+      "recommended": "推荐",
+      "selectFailed": "无法选择模型",
+      "title": "设置语音听写",
+      "updateFailed": "无法更新",
+      "use": "使用",
+      "useModel": "使用 {{model}}"
+    },
     "diffReviewBody": {
       "binaryDiff": "二进制差异",
       "binaryMessage": "无法在移动端将此文件显示为文本",
@@ -2307,6 +2326,15 @@
       "wslAccountConfirmMessage": "这会为 WSL {{distro}} 上的 {{identity}} 消耗一次已获得的重置额度，并立即重置符合条件的用量窗口",
       "wslSelectedAccount": "WSL {{distro}} 上选定的托管账户",
       "wslSelectedAccountConfirmMessage": "这会为 WSL {{distro}} 上选定的托管账户消耗一次已获得的重置额度，并立即重置符合条件的用量窗口"
+    },
+    "voiceModelList": {
+      "deleteModel": "删除 {{label}}",
+      "downloadModel": "下载 {{label}}",
+      "delete": "删除",
+      "modelExtracting": "{{size}} · 解压中…",
+      "modelProgress": "{{size}} · {{progress}}%",
+      "modelSize": "{{size}} MB",
+      "recommended": "推荐"
     },
     "workspaceDetailPlaceholder": {
       "description": "从侧边栏选择一个工作区，即可在此处打开其终端",
@@ -2870,6 +2898,86 @@
       "invalidEndpoint": "无效端点"
     }
   },
+  "dictation": {
+    "setup": {
+      "alreadyActive": "电脑或另一部手机正在使用听写。请更新电脑上的 Orca，以便在多台设备上同时听写",
+      "cloudModelNeedsKey": "需要 OpenAI 密钥",
+      "openAiCompatibleLabel": "OpenAI 兼容",
+      "inUseNeedsUpdate": "另一台设备正在使用听写。{{update}}，即可在两台设备上同时听写。",
+      "deleteFailed": "删除模型失败",
+      "desktopUpdateRequired": "请更新已配对的 Orca 桌面应用，以使用移动端语音设置",
+      "downloadFailed": "启动下载失败",
+      "loadFailed": "加载听写模型失败",
+      "modelBusy": "另一台设备正在使用不同的语音模型听写。请等它结束后再试",
+      "repairRequired": "请将此手机与电脑重新配对，以使用听写",
+      "serverUpdateRequired": "请更新此服务器上的 Orca，以使用语音听写",
+      "sessionLimit": "这台电脑上正在听写的设备过多。请等其中一台结束后再试",
+      "sessionLost": "听写与电脑的连接已断开。请重试",
+      "updateFailed": "更新听写设置失败",
+      "connectionTooSlow": "当前连接过慢，无法使用语音听写。请在网络改善后重试。",
+      "modelInUse": "此语音模型正忙。请稍候再试。",
+      "modelNotDownloadable": "无法下载此语音模型。",
+      "modelUnknown": "此语音模型已不可用。",
+      "modelNotDeletable": "无法删除此语音模型。",
+      "dictationUnavailable": "语音听写当前不可用。"
+    },
+    "controls": {
+      "start": "听写",
+      "starting": "正在开始听写",
+      "stop": "停止并插入",
+      "finishing": "正在完成听写",
+      "cancel": "取消听写",
+      "meterOnPhone": "正在录音，{{duration}}，在此手机上",
+      "meterOn": "正在录音，{{duration}}，在 {{computer}} 上",
+      "meterOnComputer": "正在录音，{{duration}}，在电脑上",
+      "meter": "正在录音，{{duration}}",
+      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
+      "durationSeconds_one": "{{count}} 秒",
+      "durationSeconds_other": "{{count}} 秒",
+      "durationMinutes_one": "{{count}} 分钟",
+      "durationMinutes_other": "{{count}} 分钟",
+      "discard": "丢弃录音",
+      "retry": "重试听写",
+      "retryShort": "重试"
+    },
+    "status": {
+      "finishingOn": "正在 {{computer}} 上完成",
+      "finishingOnComputer": "正在电脑上完成",
+      "movedTo": "已转到 {{computer}}",
+      "movedToComputer": "已转到电脑"
+    },
+    "failure": {
+      "connectionLost": "连接已断开",
+      "connectionSlow": "连接太慢",
+      "phoneStopped": "已在此手机上停止",
+      "stopped": "听写已停止",
+      "recordingKept": "录音已保留"
+    },
+    "announce": {
+      "typedInto": "已输入到 {{target}}",
+      "insertedIn": "已插入到 {{target}}",
+      "listeningOnPhone": "正在听。正在此手机上转写",
+      "listeningOn": "正在听。正在 {{computer}} 上转写",
+      "listeningOnComputer": "正在听。正在电脑上转写",
+      "finishing": "正在完成",
+      "inserted": "已插入",
+      "cancelled": "已取消听写",
+      "movedTo": "此手机已停止转写。在 {{computer}} 上继续",
+      "movedToComputer": "此手机已停止转写。在电脑上继续",
+      "stoppedKept": "听写已停止。{{reason}}。录音已保留",
+      "stoppedKeptGeneric": "听写已停止。录音已保留",
+      "stillListening": "仍在听"
+    },
+    "pill": {
+      "open": "打开",
+      "listening": "正在听",
+      "starting": "正在开始",
+      "finishing": "正在完成",
+      "stopped": "听写已停止",
+      "label": "听写到 {{target}}，{{duration}}",
+      "hint": "轻点两下返回"
+    }
+  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "返回会话",
@@ -3253,6 +3361,21 @@
     },
     "bottomBar": {
       "new": "新建"
+    }
+  },
+  "hooks": {
+    "dictationDesktopStart": {
+      "recordingFailed": "麦克风录音启动失败"
+    },
+    "useMobileDictation": {
+      "inputClosed": "此会话已不再接受输入，语音听写已停止。请重试",
+      "microphoneInitFailed": "麦克风初始化失败",
+      "microphoneInterrupted": "麦克风录音中断，语音听写已停止。请重试",
+      "microphonePermissionDenied": "麦克风权限被拒绝",
+      "noSpeech": "未检测到语音",
+      "phoneUnavailable": "此手机上的听写尚未就绪。请在语音设置中下载，或选择“自动”",
+      "phoneFailed": "此手机上的听写已停止工作。请重试",
+      "phoneBusy": "此手机上的听写仍在启动。请稍后再试"
     }
   },
   "host": {
@@ -4616,8 +4739,11 @@
     },
     "terminalLiveInputStatus": {
       "listening": "正在聆听",
+      "preparingMic": "正在准备麦克风",
       "uploading": "正在上传…",
-      "processing": "处理中"
+      "processing": "处理中",
+      "releaseMicHint": "松开麦克风按钮即可停止",
+      "startingMic": "正在启动麦克风"
     },
     "terminalRecords": {
       "defaultTitle": "终端"
@@ -4710,6 +4836,13 @@
       "saveNoteFailed": "无法保存 {{name}}",
       "saveNotesFailed": "无法保存 {{count}} 份笔记",
       "saved": "已保存"
+    },
+    "useNativeChatDictation": {
+      "insertFailed": "无法插入听写文本",
+      "insertFailedCopied": "无法插入听写文本，已复制到剪贴板",
+      "inserted": "已插入听写文本",
+      "stoppedAtCloudLimit": "已达 10 分钟云端上限。听写已停止",
+      "stoppedAfterSilenceSeconds": "静音 {{seconds}} 秒后已停止"
     },
     "useNativeChatStop": {
       "stopNotSent": "停止指令未发送",
@@ -5051,7 +5184,8 @@
       "subtitle": "轻按一条记录即可直接发送到终端。",
       "clear": "清除历史",
       "emptyTitle": "暂无历史记录",
-      "emptyMessage": "已发送的聊天消息将显示在这里。",
+      "emptyMessage": "语音听写和已发送的聊天消息将显示在这里。",
+      "dictation": "听写",
       "chat": "聊天",
       "delete": "删除",
       "deleteEntry": "删除条目",
@@ -5156,7 +5290,8 @@
       "browser": "浏览器",
       "notifications": "通知",
       "terminal": "终端",
-      "troubleshooting": "故障排查"
+      "troubleshooting": "故障排查",
+      "voice": "语音"
     },
     "defaultAgentView": {
       "title": "智能体默认视图",
@@ -5240,6 +5375,45 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "伪本地化（en-XA）"
+    },
+    "voiceSettingsScreen": {
+      "connectDesktop": "连接到桌面后即可管理语音设置",
+      "deleteFailed": "删除失败",
+      "autoMode": "自动",
+      "downloadFailed": "下载失败",
+      "holdMode": "按住",
+      "loadFailed": "加载语音设置失败",
+      "loadFailedMessage": "加载语音设置失败",
+      "noneSelected": "未选择",
+      "selectModelFailed": "无法选择模型",
+      "loading": "正在加载语音设置…",
+      "toggleModeHint": "轻按开始，再按一次停止",
+      "holdModeHint": "按住时说话",
+      "autoModeHint": "轻按开始和停止；在电脑上按住快捷键",
+      "dictation": "听写",
+      "mode": "模式",
+      "model": "模型",
+      "runsOn": "在 {{name}} 上运行",
+      "dictationOffFooter": "在聊天和终端中用说话代替打字",
+      "swipeToDelete": "将已下载的模型向左滑动即可删除",
+      "hostUpdateFeature": "语音设置需要更高版本。",
+      "title": "语音",
+      "toggleMode": "切换",
+      "updateFailed": "无法更新"
+    },
+    "voiceTranscribeOn": {
+      "heading": "转写位置",
+      "automatic": "自动",
+      "phone": "此手机",
+      "computer": "电脑",
+      "phoneReady": "已可在此手机上使用",
+      "phoneNeedsDownload": "需要下载语言",
+      "phoneDownloading": "正在下载… {{progress}}%",
+      "phoneUnsupported": "此手机不支持",
+      "download": "下载到此手机",
+      "downloadSize": "约 {{size}} MB",
+      "phoneChecking": "正在检查…",
+      "footer": "选择“自动”时，会尽可能使用此手机"
     },
     "bots": {
       "slackStatus": {
@@ -5757,9 +5931,13 @@
       "planModelUnavailable": "模型“{{model}}”不可用于 {{label}}",
       "planModelWithoutThinking": "模型“{{model}}”不支持思考强度设置",
       "planThinkingLevelInvalid": "思考级别“{{level}}”对 {{model}} 无效",
+      "commandTemplateEmptyDictationCleanup": "听写整理的命令模板为空",
       "claudeCliCannotRunToolFree": "Claude Code 需要更新",
+      "dictationCleanupAgentUnsupported": "请在“设置 -> 语音 -> 整理”中为 AI 整理选择受支持的智能体；支持的智能体：{{agents}}，或选择“自定义命令”",
+      "agentCannotGenerateDictationCleanup": "智能体“{{agent}}”不支持听写整理，支持的智能体：{{agents}}，或选择“自定义命令”",
       "agentAccountPrepareFailed": "无法为提交信息生成准备所选的智能体账号。",
-      "branchNameEmptyAfterSanitization": "生成的分支名称在清理后为空。"
+      "branchNameEmptyAfterSanitization": "生成的分支名称在清理后为空。",
+      "dictationReturnedNoText": "{{agent}} 未返回任何文本。"
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "启动智能体失败"

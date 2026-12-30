@@ -44,7 +44,8 @@ const ISOLATED_LAZY_CHUNKS = [
     name: 'packed-backend-deferred',
     roots: [
       '/src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts',
-      '/src/main/runtime/rpc/methods/host-management/host-capabilities.ts'
+      '/src/main/runtime/rpc/methods/host-management/host-capabilities.ts',
+      '/src/main/runtime/rpc/methods/host-management/stats.ts'
     ],
     rootsName: 'DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES',
     why: 'Every launch loads the relay service; Windows adds the shell checks and Settings the stats. From packed-backend-lazy-misc, each would load most lazy domains.'

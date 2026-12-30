@@ -1,7 +1,9 @@
 import { MobileNativeChatLiveSheetProvider } from './input/live-rail/mobile-native-chat-live-sheet-context'
 import { MobileNativeChatLaunchedTasksProvider } from './transcript/tool-results/mobile-native-chat-launched-tasks'
 import type { ChatAccountSignIn } from '../../accounts/sign-in/use-chat-account-sign-in'
+import { slackPeopleOf } from '../../../../src/shared/connectors/slack-mention-tokens'
 import { MobileQueuedMessageComposerContext } from './input/queued-messages/mobile-queued-message-composer-context'
+import { MobileMarkdownSlackPeopleContext } from '../../components/markdown/parsing/mobile-markdown-mentions'
 import { useCallback, useContext, useLayoutEffect, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { MobileNativeChatView, type MobileNativeChatInputLockReason } from './MobileNativeChatView'
@@ -52,6 +54,13 @@ export type MobileNativeChatOverlayProps = {
   onOpenFile?: (pathText: string, cwd?: string) => void
   images: MobileNativeChatImageAttachments
   structuredComposer?: MobileNativeChatStructuredComposer | null
+  onMicPress: (() => void) | undefined
+  micActive: boolean
+  micStarting: boolean
+  micProcessing: boolean
+  dictationMode: string | undefined
+  onMicPressIn: () => void
+  onMicPressOut: () => void
   inputLockReason: MobileNativeChatInputLockReason | null
   sendErrorMessage: string | null
   onClearSendError: () => void
@@ -87,6 +96,13 @@ export function MobileNativeChatOverlayContent({
   onOpenFile,
   images,
   structuredComposer = null,
+  onMicPress,
+  micActive,
+  micStarting,
+  micProcessing,
+  dictationMode,
+  onMicPressIn,
+  onMicPressOut,
   inputLockReason,
   sendErrorMessage,
   onClearSendError,
@@ -109,6 +125,7 @@ export function MobileNativeChatOverlayContent({
     session.messages,
     controller.nativeChatItemSource
   )
+  const slackPeople = useMemo(() => slackPeopleOf(session.messages), [session.messages])
   const folded = useMobileNativeChatProjection(
     fullContent.messages,
     agent,
@@ -152,7 +169,14 @@ export function MobileNativeChatOverlayContent({
       skillDiscovery: controller.nativeChatSkills,
       onNeedSkills: controller.loadNativeChatSkills,
       ...mentionFiles,
-      onError: (message: string) => controller.reportQueuedEditError?.(message)
+      onError: (message: string) => controller.reportQueuedEditError?.(message),
+      onMicPress,
+      micActive,
+      micStarting,
+      micProcessing,
+      dictationMode,
+      onMicPressIn,
+      onMicPressOut
     }),
     [
       agent,
@@ -162,7 +186,14 @@ export function MobileNativeChatOverlayContent({
       controller.nativeChatSkills,
       controller.loadNativeChatSkills,
       mentionFiles,
-      controller.reportQueuedEditError
+      controller.reportQueuedEditError,
+      onMicPress,
+      micActive,
+      micStarting,
+      micProcessing,
+      dictationMode,
+      onMicPressIn,
+      onMicPressOut
     ]
   )
   // Why a ref: rows read this through context, and the route's callback changes every render.
@@ -316,6 +347,13 @@ export function MobileNativeChatOverlayContent({
                       attachments={images.attachments}
                       onRemoveAttachment={images.removeAttachment}
                       isAttaching={images.isAttaching}
+                      onMicPress={onMicPress}
+                      micActive={micActive}
+                      micStarting={micStarting}
+                      micProcessing={micProcessing}
+                      dictationMode={dictationMode}
+                      onMicPressIn={onMicPressIn}
+                      onMicPressOut={onMicPressOut}
                       inputLockReason={inputLockReason}
                       hostOutage={hostOutage}
                       sendErrorMessage={
@@ -347,14 +385,14 @@ export function MobileNativeChatOverlayContent({
     </MobileNativeChatRowOverlaysHost>
   )
   return (
-    <>
+    <MobileMarkdownSlackPeopleContext.Provider value={slackPeople}>
       <MobileNativeChatLiveSheetProvider>
         <MobileNativeChatLaunchedTasksProvider rows={session.messages}>
           {chat}
         </MobileNativeChatLaunchedTasksProvider>
       </MobileNativeChatLiveSheetProvider>
       {accounts.sheets}
-    </>
+    </MobileMarkdownSlackPeopleContext.Provider>
   )
 }
 

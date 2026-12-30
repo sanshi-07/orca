@@ -43,6 +43,7 @@ import {
   MobileWorkerApprovalReceiptsContext,
   useMobileWorkerApprovalReceiptPlacement
 } from './transcript/messages/MobileNativeChatWorkerApprovalReceipts'
+import type { MobileNativeChatMicProps } from './composer/dictation/MobileNativeChatComposerMic'
 import {
   NO_COMPOSER_TRAY,
   type ComposerTrayProps
@@ -63,7 +64,7 @@ import { useThemedStyles } from '../../theme/themed-styles'
 
 export type { MobileNativeChatInputLockReason } from './mobile-native-chat-view-props'
 
-type Props = ComposerTrayProps & MobileNativeChatViewProps
+type Props = ComposerTrayProps & MobileNativeChatMicProps & MobileNativeChatViewProps
 
 export function MobileNativeChatView({
   itemNavigation,
@@ -110,6 +111,13 @@ export function MobileNativeChatView({
   attachments,
   onRemoveAttachment,
   isAttaching,
+  onMicPress,
+  micActive,
+  micStarting,
+  micProcessing,
+  dictationMode,
+  onMicPressIn,
+  onMicPressOut,
   inputLockReason,
   hostOutage = null,
   sendErrorMessage,
@@ -181,7 +189,7 @@ export function MobileNativeChatView({
     notice,
     banner
   } = useMobileNativeChatPromptSlot(
-    { sendSurfaceId, composerScopeKey, draftKey, hasAttachments },
+    { sendSurfaceId, composerScopeKey, draftKey, hasAttachments, micActive, micProcessing },
     { ask, askKey, askRequiresTerminal, permission, promptKey, question, collapsedPrompt },
     { workerApprovals, sendErrorMessage, onDismissSendError },
     inputRef
@@ -229,9 +237,10 @@ export function MobileNativeChatView({
     [sendMessage, onClearSendError, sendWithPin]
   )
 
+  const dictating = Boolean(micActive || micStarting || micProcessing)
   const questionAnswer = useMobileBotQuestionAnswering(
     handleSend,
-    { scope: sendSurfaceId, agent, draftKey, inputRef, hasAttachments },
+    { scope: sendSurfaceId, agent, draftKey, inputRef, hasAttachments, dictating },
     !promptOwnsInput && !offlineQueue.composerHidden
   )
 
@@ -382,7 +391,8 @@ export function MobileNativeChatView({
           steerHead={tray.steerHead}
           {...{ agent, sessionOptions, contextUsage }}
           {...{ onAttachImage, onPasteImages, attachments, onRemoveAttachment }}
-          {...{ isAttaching }}
+          {...{ isAttaching, onMicPress, micActive, micStarting, micProcessing }}
+          {...{ dictationMode, onMicPressIn, onMicPressOut }}
           {...offlineQueue.composerLock}
           sendDisabled={!structuredActivityUi && hasPrompt}
           placeholder={questionAnswer.placeholder ?? composerPlaceholder}

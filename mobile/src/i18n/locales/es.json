@@ -2112,6 +2112,25 @@
       "text": "Texto",
       "name": "Nombre en la tecla"
     },
+    "dictationSetupSheet": {
+      "description": "Descarga o elige un modelo y activa el dictado en el equipo emparejado. Todo desde aquí.",
+      "download": "Descargar",
+      "hostUpdateFeature": "El dictado por voz requiere una versión más reciente.",
+      "downloadFailed": "Falló la descarga",
+      "downloadModel": "Descargar {{model}}",
+      "enabled": "Dictado activado",
+      "inUse": "En uso",
+      "loadFailed": "No se pudo cargar",
+      "modelExtracting": "{{details}} · extrayendo…",
+      "modelProgress": "{{details}} · {{progress}} %",
+      "modelSize": "{{size}} MB",
+      "recommended": "Recomendado",
+      "selectFailed": "No se pudo seleccionar el modelo",
+      "title": "Configurar el dictado por voz",
+      "updateFailed": "No se pudo actualizar",
+      "use": "Usar",
+      "useModel": "Usar {{model}}"
+    },
     "diffReviewBody": {
       "binaryDiff": "Diff binario",
       "binaryMessage": "Este archivo no se puede mostrar como texto en el móvil.",
@@ -2445,6 +2464,15 @@
       "wslAccountConfirmMessage": "Esto consume un restablecimiento ganado para {{identity}} en WSL {{distro}} y restablece de inmediato los límites de los períodos de uso que cumplan los requisitos.",
       "wslSelectedAccount": "la cuenta administrada seleccionada en WSL {{distro}}",
       "wslSelectedAccountConfirmMessage": "Esto consume un restablecimiento ganado para la cuenta administrada seleccionada en WSL {{distro}} y restablece de inmediato los límites de los períodos de uso que cumplan los requisitos."
+    },
+    "voiceModelList": {
+      "deleteModel": "Eliminar {{label}}",
+      "downloadModel": "Descargar {{label}}",
+      "delete": "Eliminar",
+      "modelExtracting": "{{size}} · extrayendo…",
+      "modelProgress": "{{size}} · {{progress}} %",
+      "modelSize": "{{size}} MB",
+      "recommended": "Recomendado"
     },
     "workspaceDetailPlaceholder": {
       "description": "Elige un espacio de trabajo de la barra lateral para abrir su terminal aquí.",
@@ -3020,6 +3048,88 @@
       "invalidEndpoint": "punto de conexión no válido"
     }
   },
+  "dictation": {
+    "setup": {
+      "alreadyActive": "El dictado ya se está usando en el ordenador o en otro teléfono. Actualiza Orca en el ordenador para dictar desde varios dispositivos a la vez.",
+      "cloudModelNeedsKey": "Requiere una clave de OpenAI",
+      "openAiCompatibleLabel": "Compatible con OpenAI",
+      "inUseNeedsUpdate": "El dictado ya se está usando en otro dispositivo. Para dictar desde ambos, actualiza Orca ({{update}}).",
+      "deleteFailed": "No se pudo eliminar el modelo",
+      "desktopUpdateRequired": "Actualiza la app de Orca en el escritorio emparejado para usar los ajustes de voz del móvil.",
+      "downloadFailed": "No se pudo iniciar la descarga",
+      "loadFailed": "No se pudieron cargar los modelos de dictado",
+      "modelBusy": "Otro dispositivo está dictando con un modelo de voz distinto. Inténtalo de nuevo cuando termine.",
+      "repairRequired": "Vuelve a emparejar este teléfono con el ordenador para usar el dictado.",
+      "serverUpdateRequired": "Actualiza Orca en este servidor para usar el dictado por voz.",
+      "sessionLimit": "Hay demasiados dispositivos dictando en este ordenador. Inténtalo de nuevo cuando termine uno.",
+      "sessionLost": "El dictado perdió la conexión con el ordenador. Inténtalo de nuevo.",
+      "updateFailed": "No se pudieron actualizar los ajustes de dictado",
+      "connectionTooSlow": "La conexión es demasiado lenta para el dictado por voz. Inténtalo de nuevo cuando mejore la conexión.",
+      "modelInUse": "Este modelo de voz está ocupado. Espera un momento e inténtalo de nuevo.",
+      "modelNotDownloadable": "No se puede descargar este modelo de voz.",
+      "modelUnknown": "Este modelo de voz ya no está disponible.",
+      "modelNotDeletable": "No se puede eliminar este modelo de voz.",
+      "dictationUnavailable": "El dictado por voz no está disponible en este momento."
+    },
+    "controls": {
+      "start": "Dictar",
+      "starting": "Iniciando el dictado",
+      "stop": "Detener e insertar",
+      "finishing": "Terminando el dictado",
+      "cancel": "Cancelar dictado",
+      "meterOnPhone": "Grabando, {{duration}}, en este teléfono",
+      "meterOn": "Grabando, {{duration}}, en {{computer}}",
+      "meterOnComputer": "Grabando, {{duration}}, en el ordenador",
+      "meter": "Grabando, {{duration}}",
+      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
+      "durationSeconds_one": "{{count}} segundo",
+      "durationSeconds_other": "{{count}} segundos",
+      "durationSeconds_many": "{{count}} segundos",
+      "durationMinutes_one": "{{count}} minuto",
+      "durationMinutes_other": "{{count}} minutos",
+      "durationMinutes_many": "{{count}} minutos",
+      "discard": "Descartar grabación",
+      "retry": "Reintentar dictado",
+      "retryShort": "Reintentar"
+    },
+    "status": {
+      "finishingOn": "Terminando en {{computer}}",
+      "finishingOnComputer": "Terminando en el ordenador",
+      "movedTo": "Pasado a {{computer}}",
+      "movedToComputer": "Pasado al ordenador"
+    },
+    "failure": {
+      "connectionLost": "Conexión perdida",
+      "connectionSlow": "Conexión demasiado lenta",
+      "phoneStopped": "Detenido en este teléfono",
+      "stopped": "Dictado detenido",
+      "recordingKept": "Grabación guardada"
+    },
+    "announce": {
+      "typedInto": "Escrito en {{target}}",
+      "insertedIn": "Insertado en {{target}}",
+      "listeningOnPhone": "Escuchando. Transcribiendo en este teléfono.",
+      "listeningOn": "Escuchando. Transcribiendo en {{computer}}.",
+      "listeningOnComputer": "Escuchando. Transcribiendo en el ordenador.",
+      "finishing": "Terminando.",
+      "inserted": "Insertado.",
+      "cancelled": "Dictado cancelado.",
+      "movedTo": "Este teléfono dejó de transcribir. Continúa en {{computer}}.",
+      "movedToComputer": "Este teléfono dejó de transcribir. Continúa en el ordenador.",
+      "stoppedKept": "Dictado detenido. {{reason}}. Tu grabación se conserva.",
+      "stoppedKeptGeneric": "Dictado detenido. Tu grabación se conserva.",
+      "stillListening": "Sigue escuchando."
+    },
+    "pill": {
+      "open": "Abrir",
+      "listening": "Escuchando",
+      "starting": "Iniciando",
+      "finishing": "Terminando",
+      "stopped": "Dictado detenido",
+      "label": "Dictado en {{target}}, {{duration}}",
+      "hint": "Toca dos veces para volver"
+    }
+  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "Volver a la sesión",
@@ -3408,6 +3518,21 @@
     },
     "bottomBar": {
       "new": "Nuevo"
+    }
+  },
+  "hooks": {
+    "dictationDesktopStart": {
+      "recordingFailed": "No se pudo iniciar la grabación del micrófono"
+    },
+    "useMobileDictation": {
+      "inputClosed": "El dictado de voz se detuvo porque esta sesión ya no acepta entradas. Vuelve a intentarlo.",
+      "microphoneInitFailed": "No se pudo inicializar el micrófono",
+      "microphoneInterrupted": "El dictado de voz se detuvo porque se interrumpió el uso del micrófono. Vuelve a intentarlo.",
+      "microphonePermissionDenied": "Permiso de acceso al micrófono denegado",
+      "noSpeech": "No se detectó ninguna voz.",
+      "phoneUnavailable": "El dictado en este teléfono no está listo. Descárgalo en Ajustes de voz o elige Automático.",
+      "phoneFailed": "El dictado en este teléfono dejó de funcionar. Inténtalo de nuevo.",
+      "phoneBusy": "El dictado en este teléfono aún se está iniciando. Inténtalo de nuevo en un momento."
     }
   },
   "host": {
@@ -4807,8 +4932,11 @@
     },
     "terminalLiveInputStatus": {
       "listening": "Escuchando",
+      "preparingMic": "Preparando micrófono",
       "uploading": "Subiendo…",
-      "processing": "Procesando"
+      "processing": "Procesando",
+      "releaseMicHint": "Suelta el micrófono para detener la grabación",
+      "startingMic": "Iniciando micrófono"
     },
     "terminalRecords": {
       "defaultTitle": "Terminal"
@@ -4901,6 +5029,13 @@
       "saveNoteFailed": "No se pudo guardar {{name}}",
       "saveNotesFailed": "No se pudieron guardar {{count}} notas",
       "saved": "Guardado"
+    },
+    "useNativeChatDictation": {
+      "insertFailed": "No se pudo insertar el dictado",
+      "insertFailedCopied": "No se pudo insertar el dictado, así que se copió al portapapeles.",
+      "inserted": "Dictado insertado",
+      "stoppedAtCloudLimit": "Dictado detenido al llegar al límite de 10 minutos en la nube.",
+      "stoppedAfterSilenceSeconds": "Detenido tras {{seconds}} segundos de silencio"
     },
     "useNativeChatStop": {
       "stopNotSent": "No se envió la orden de detener",
@@ -5246,7 +5381,8 @@
       "subtitle": "Toca una entrada para enviarla directamente a la terminal.",
       "clear": "Borrar historial",
       "emptyTitle": "Aún no hay historial",
-      "emptyMessage": "Los mensajes de chat enviados aparecerán aquí.",
+      "emptyMessage": "El dictado y los mensajes de chat enviados aparecerán aquí.",
+      "dictation": "Dictado",
       "chat": "Chat",
       "delete": "Eliminar",
       "deleteEntry": "Eliminar entrada",
@@ -5354,7 +5490,8 @@
       "browser": "Navegador",
       "notifications": "Notificaciones",
       "terminal": "Terminal",
-      "troubleshooting": "Solución de problemas"
+      "troubleshooting": "Solución de problemas",
+      "voice": "Voz"
     },
     "defaultAgentView": {
       "title": "Vista predeterminada del agente",
@@ -5439,6 +5576,45 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Seudoidioma (en-XA)"
+    },
+    "voiceSettingsScreen": {
+      "connectDesktop": "Conéctate a un escritorio para gestionar los ajustes de voz.",
+      "deleteFailed": "Error al eliminar",
+      "autoMode": "Automático",
+      "downloadFailed": "Falló la descarga",
+      "holdMode": "Mantener",
+      "loadFailed": "No se pudo cargar la configuración de voz",
+      "loadFailedMessage": "No se pudieron cargar los ajustes de voz.",
+      "noneSelected": "Ninguno seleccionado",
+      "selectModelFailed": "No se pudo seleccionar el modelo",
+      "loading": "Cargando ajustes de voz…",
+      "toggleModeHint": "Toca para iniciar y vuelve a tocar para detener",
+      "holdModeHint": "Habla mientras mantienes pulsado",
+      "autoModeHint": "Toca para iniciar y detener; mantén pulsado el atajo en el ordenador",
+      "dictation": "Dictado",
+      "mode": "Modo",
+      "model": "Modelo",
+      "runsOn": "Se ejecuta en {{name}}",
+      "dictationOffFooter": "Habla en lugar de escribir en chats y terminales.",
+      "swipeToDelete": "Desliza un modelo descargado hacia la izquierda para eliminarlo.",
+      "hostUpdateFeature": "Los ajustes de voz requieren una versión más reciente.",
+      "title": "Voz",
+      "toggleMode": "Alternar",
+      "updateFailed": "No se pudo actualizar"
+    },
+    "voiceTranscribeOn": {
+      "heading": "Transcribir en",
+      "automatic": "Automático",
+      "phone": "Este teléfono",
+      "computer": "Ordenador",
+      "phoneReady": "Listo en este teléfono",
+      "phoneNeedsDownload": "Necesita descargar el idioma",
+      "phoneDownloading": "Descargando… {{progress}} %",
+      "phoneUnsupported": "No disponible en este teléfono",
+      "download": "Descargar para este teléfono",
+      "downloadSize": "Unos {{size}} MB",
+      "phoneChecking": "Comprobando…",
+      "footer": "«Automático» usa este teléfono cuando es posible."
     },
     "bots": {
       "memoryAlreadySaved": "Ese dato ya está en la memoria.",
@@ -5974,9 +6150,13 @@
       "planModelUnavailable": "El modelo «{{model}}» no está disponible para {{label}}.",
       "planModelWithoutThinking": "El modelo «{{model}}» no admite un nivel de esfuerzo de razonamiento.",
       "planThinkingLevelInvalid": "El nivel de razonamiento «{{level}}» no es válido para {{model}}.",
+      "commandTemplateEmptyDictationCleanup": "La plantilla de comando para la corrección del dictado está vacía.",
       "claudeCliCannotRunToolFree": "Claude Code necesita una actualización.",
+      "dictationCleanupAgentUnsupported": "Elige un agente compatible para la corrección con IA en Ajustes -> Voz -> Corrección. Agentes compatibles: {{agents}}, o Comando personalizado.",
+      "agentCannotGenerateDictationCleanup": "El agente «{{agent}}» no admite la corrección del dictado. Agentes compatibles: {{agents}}, o Comando personalizado.",
       "agentAccountPrepareFailed": "No se pudo preparar la cuenta del agente seleccionada para generar el mensaje de commit.",
-      "branchNameEmptyAfterSanitization": "El nombre de rama generado quedó vacío tras la limpieza."
+      "branchNameEmptyAfterSanitization": "El nombre de rama generado quedó vacío tras la limpieza.",
+      "dictationReturnedNoText": "{{agent}} no devolvió ningún texto."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "No se pudo iniciar el agente"

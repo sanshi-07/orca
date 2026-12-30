@@ -1,4 +1,5 @@
 import type { PickerProjectionModel } from './use-mobile-tasks-picker-projection'
+import { jiraSiteLabel } from '../providers/jira/jira-mobile-connection'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import type { PickerOption } from '../../components/sheets/PickerModal'
 import { useCallback, useMemo } from 'react'
@@ -33,7 +34,7 @@ export function useMobileTasksProviderViewProjection(model: PickerProjectionMode
       ? (jiraConnection.sites.find((site) => site.id === jiraConnection.selection) ?? null)
       : null
   const jiraSiteChipLabel = jiraSelectedSite
-    ? jiraSelectedSite.displayName.trim() || jiraSelectedSite.siteUrl
+    ? jiraSiteLabel(jiraSelectedSite)
     : t('tasks.providerViewProjection.allSites', 'All sites')
   const linearWorkspaceLabel =
     selectedLinearWorkspaceId === 'all'

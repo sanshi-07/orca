@@ -2,7 +2,7 @@ import { translate } from '../../i18n/mobile-i18n'
 import { triggerError } from '../../platform/haptics/haptics'
 import { describeLoadError } from '../../components/feedback/load-error-description'
 import { isWriteUnconfirmed, sendRememberedWrite } from '../../transport/rpc/remembered-write'
-import type { GithubReplyMergeActionsModel } from '../item-detail/use-mobile-tasks-github-reply-merge-actions'
+import type { LinearItemActionsModel } from '../providers/linear/use-mobile-tasks-linear-item-actions'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { RepoSummary } from '../mobile-tasks-provider-detail-types'
 import {
@@ -19,7 +19,7 @@ import { readGitHubListsFresh } from './github-work-item-client-slots'
 import { taskRepoPreferenceWrite } from './mobile-task-list-operations'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
-export function useMobileTasksTaskCreateActions(model: GithubReplyMergeActionsModel) {
+export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
   const colors = useMobileColors()
   const {
     client,

@@ -93,6 +93,7 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/crash-reporting/minidumps/minidump-crash-signature.ts',
   '/src/main/providers/accounts/agent-auth-restart-preservation.ts',
   '/src/main/core-desktop/update-restart-preservation.ts',
+  '/src/main/startup/profile-startup/dev-education-suppression.ts',
   '/src/main/startup/quit/installed-bundle-replaced-prompt.ts',
   '/src/main/startup/pty-startup/legacy-worker-renderer-recovery.ts',
   '/src/main/runtime/terminal/adoption/unshown-live-terminal-placement.ts',
@@ -109,6 +110,7 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/runtime/push/desktop-push-service.ts',
   '/src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts',
   '/src/main/notifications/execution-host-push-coverage.ts',
+  '/src/main/star-nag/service.ts',
   '/src/main/plugins/installation/plugin-git-temp-sweep.ts',
   '/src/main/ipc/skills/skills.ts',
   '/src/main/workspaces/removal/worktree-trash.ts',
@@ -134,6 +136,8 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/runtime/rpc/methods/host-management/managed-runtime-install.ts',
   // The new-tab menu's shell checks on Windows; packed-backend-lazy-misc would also load every lazy domain.
   '/src/main/runtime/rpc/methods/host-management/host-capabilities.ts',
+  // Stats & usage settings; the same reason.
+  '/src/main/runtime/rpc/methods/host-management/stats.ts',
   // Initial renderer requests, including the empty workspace.
   '/src/main/ipc/browser/desktop-browser-bridge-wiring.ts',
   // Shared with Windows move recovery before there is a browser client host.
@@ -144,10 +148,14 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/ipc/filesystem/downloads/filesystem-download-promotion.ts',
   '/src/main/ipc/mobile.ts',
   '/src/main/ipc/preflight/preflight.ts',
+  '/src/main/linear/accounts/linear-account-client.ts',
+  '/src/main/jira/client.ts',
   '/src/main/ipc/pty/ipc/pty-management.ts',
+  '/src/main/ipc/ephemeral-vm/ephemeral-vm.ts',
   '/src/main/ipc/crash-reporting/crash-reporting.ts',
   '/src/main/ipc/rate-limits.ts',
   '/src/main/ipc/keybindings.ts',
+  '/src/main/ipc/onboarding.ts',
   '/src/main/ipc/cli.ts',
   '/src/main/ipc/source-control/github-account-handlers.ts',
   '/src/main/ipc/worktrees/metadata/register-worktree-metadata-handlers.ts',

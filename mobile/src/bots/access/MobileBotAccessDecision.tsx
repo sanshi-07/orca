@@ -32,10 +32,7 @@ import {
 import { readConnectionStatusProbe } from '../../transport/connection/runtime-status-probe'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { BotAccessRequests } from './use-bot-access-requests'
-import {
-  isMobileConnectorSource,
-  MobileConnectorSourceIcon
-} from '../connectors/MobileConnectorSourceIcon'
+import { MobileConnectorSourceIcon } from '../connectors/MobileConnectorSourceIcon'
 import { mobileBotAccessCopy } from './mobile-bot-access-copy'
 import { SettingsNote } from '../../settings/settings-screen-frame'
 
@@ -49,7 +46,7 @@ const ROW_ICONS: Partial<Record<AccessDecisionRow['kind'], LucideIcon>> = {
 
 function RowIcon({ row }: { row: AccessDecisionRow }) {
   const colors = useMobileColors()
-  if (row.connector && isMobileConnectorSource(row.connector)) {
+  if (row.connector) {
     return <MobileConnectorSourceIcon source={row.connector} size={16} />
   }
   const Icon = ROW_ICONS[row.kind] ?? ShieldAlert

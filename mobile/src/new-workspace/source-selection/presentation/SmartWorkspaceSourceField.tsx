@@ -42,7 +42,7 @@ function SelectionIcon({ kind }: { kind: SmartNameSelection['kind'] }) {
   if (kind === 'branch') {
     return <GitBranch size={18} color={colors.textSecondary} />
   }
-  return <TaskProviderLogo provider="github" size={18} color={colors.textSecondary} />
+  return <TaskProviderLogo provider="linear" size={18} color={colors.textSecondary} />
 }
 
 /** The picked issue, PR or branch a workspace is created from; nothing until one is picked. */

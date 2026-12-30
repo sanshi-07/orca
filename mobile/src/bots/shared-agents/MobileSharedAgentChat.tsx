@@ -27,7 +27,9 @@ import {
 import { sharedAgentChatHref } from './MobileSharedAgentPage'
 import { sharedAgentChatInputLock, sharedAgentChatTranscriptHeld } from './shared-agent-chat-held'
 import { SHARED_AGENT_CHAT_CONNECTION, useSharedAgentChat } from './use-shared-agent-chat'
+import { useSharedAgentDictation } from './use-shared-agent-dictation'
 import { MobileChatViewerAccountContext } from '../../session/native-chat/transcript/messages/MobileNativeChatUserMessageMarks'
+import { MobileDictationSetupSheet } from '../../dictation/setup/MobileDictationSetupSheet'
 import { useSharedAgentPage } from './use-shared-agent-page'
 import { useSharedAgentSendAgain } from './use-shared-agent-views'
 
@@ -62,6 +64,16 @@ export function MobileSharedAgentChat() {
     showToast
   })
   const keyboardLift = useMobileSessionKeyboardLift(insets.bottom)
+  const dictation = useSharedAgentDictation({
+    pairedClient: paired,
+    hostId,
+    worktreeId: chat.worktreeId,
+    tab: chat.tab,
+    connState: state,
+    controller: chat.controller,
+    showToast,
+    href: sharedAgentChatHref(hostId, environmentId, sessionId, params.title)
+  })
   const sendAgain = useSharedAgentSendAgain(hostId)
   const held = agent?.view.held
   const ownerName = agent?.view.ownerName ?? ''
@@ -144,6 +156,7 @@ export function MobileSharedAgentChat() {
                 connState={SHARED_AGENT_CHAT_CONNECTION}
                 images={chat.images}
                 structuredComposer={chat.structuredComposer}
+                {...dictation.mic}
                 inputLockReason={sharedAgentChatInputLock(page.live, view.holds)}
                 sendErrorMessage={chat.sendError.message}
                 onClearSendError={chat.sendError.clear}
@@ -167,6 +180,12 @@ export function MobileSharedAgentChat() {
           </MobileNativeChatDeliveryContext.Provider>
         ) : null}
       </View>
+      <MobileDictationSetupSheet
+        visible={dictation.setup.visible}
+        client={paired}
+        onClose={dictation.setup.close}
+        onReady={dictation.setup.close}
+      />
       <TransientToast message={toast} bottomInset={insets.bottom} />
     </View>
   )

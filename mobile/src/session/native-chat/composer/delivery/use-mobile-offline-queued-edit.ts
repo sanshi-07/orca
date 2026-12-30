@@ -163,6 +163,14 @@ export function useMobileOfflineQueuedEdit(
       canSave: canSave(inputs),
       change,
       cancel,
+      insertDictation: (insert) => {
+        const current = active.current
+        if (current?.key !== edit.key) {
+          return false
+        }
+        change(insert(current.text))
+        return true
+      },
       save: async () => {
         const current = active.current
         const draft = readMobileNativeChatDraftInputs(edit.key)

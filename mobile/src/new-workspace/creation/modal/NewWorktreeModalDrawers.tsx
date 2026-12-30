@@ -15,6 +15,7 @@ import {
   type OrcaHookTrustPrompt
 } from '../../../components/hook-trust/OrcaHookTrustDrawer'
 import { SmartWorkspaceSourceDrawer } from '../../source-selection/presentation/SmartWorkspaceSourceDrawer'
+import type { JiraSite, JiraSiteSelection } from '../../../../../src/shared/jira/jira-types'
 import type { NewWorktreeDrawerView } from './use-new-worktree-drawer-navigation'
 
 type Composer = ReturnType<typeof useMobileComposerSource>
@@ -30,6 +31,8 @@ export function NewWorktreeModalDrawers(props: {
   /** The picked repo's host's repos: a source can switch repos only within that host. */
   repos: MobileWorkspaceRepo[]
   pasteRepos: PasteRepoCandidate[]
+  jiraSiteId: JiraSiteSelection | null
+  jiraSites: readonly JiraSite[]
   sshReady: boolean
   runTargetPickerItems: NewWorkspaceRunTargetOption<MobileWorkspaceRepo>[]
   setupTrustPrompt: OrcaHookTrustPrompt | null
@@ -55,6 +58,8 @@ export function NewWorktreeModalDrawers(props: {
         page={props.sourcePage}
         repoId={props.selectedRepo?.id ?? null}
         repos={props.pasteRepos}
+        jiraSiteId={props.jiraSiteId}
+        jiraSites={props.jiraSites}
         sshReady={props.sshReady}
         onRepoChange={(repoId) => {
           const nextRepo = props.repos.find((repo) => repo.id === repoId)

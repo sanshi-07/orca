@@ -1,5 +1,9 @@
 import type { PickerOption } from '../../components/sheets/PickerModal'
-import { resolveWorkItemAutoName } from '../../new-workspace/source-selection/composer-linked-work-item'
+import {
+  resolveJiraAutoName,
+  resolveLinearAutoName,
+  resolveWorkItemAutoName
+} from '../../new-workspace/source-selection/composer-linked-work-item'
 import type { GitHubProjectSettings } from '../project-board/github-project-reference'
 import type { GitHubProjectSortDirection } from '../../../../src/shared/github/projects/project-types'
 import type { ProjectGroup } from '../../../../src/shared/github/projects/project-group-sort'
@@ -12,7 +16,7 @@ import type {
   TaskSort
 } from '../mobile-tasks-view-state-types'
 import type { ActionableTaskItem } from '../mobile-tasks-project-workspace-types'
-import type { LinearMobileIssue as LinearIssue } from '../mobile-tasks-provider-detail-types'
+import type { LinearMobileIssue as LinearIssue } from '../providers/linear/linear-mobile-issue-read'
 import type { Translate } from '../../i18n/mobile-i18n'
 
 export function linearFilterOptions(t: Translate): PickerOption<LinearFilter>[] {
@@ -62,9 +66,9 @@ function taskWorkspaceSeedName(item: ActionableTaskItem): string {
         provider: item.provider
       })
     case 'linear':
-      return item.source.identifier
+      return resolveLinearAutoName(item.source)
     case 'jira':
-      return item.source.key
+      return resolveJiraAutoName(item.source)
   }
 }
 

@@ -21,10 +21,7 @@ import { pressedStyle, spacing, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { lookedText } from './bot-up-next-copy'
-import {
-  isMobileConnectorSource,
-  MobileConnectorSourceIcon
-} from '../connectors/MobileConnectorSourceIcon'
+import { MobileConnectorSourceIcon } from '../connectors/MobileConnectorSourceIcon'
 
 export type UpNextActions = {
   /** Null while no chat shows to put the request in. */
@@ -45,7 +42,6 @@ function UpNextRow({ item, actions }: { item: Suggestion; actions: UpNextActions
   const colors = useMobileColors()
   const styles = useThemedStyles(upNextStylesSheet)
   const { link, source } = item
-  const iconSource = source && isMobileConnectorSource(source) ? source : null
   const start = actions.start
   const linkLabel = link ? suggestionLinkLabel(link) : null
   const dismissLabel = t('bots.upNext.dismissTitle', 'Dismiss {{title}}', { title: item.title })
@@ -69,7 +65,7 @@ function UpNextRow({ item, actions }: { item: Suggestion; actions: UpNextActions
           title={item.title}
           emphasis="content"
           subtitle={item.why}
-          leading={iconSource ? <MobileConnectorSourceIcon source={iconSource} /> : <View />}
+          leading={source ? <MobileConnectorSourceIcon source={source} /> : <View />}
           leadingAlign="firstLine"
           accessory={
             actions.starting === item.id ? (

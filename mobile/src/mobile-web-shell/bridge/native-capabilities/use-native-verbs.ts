@@ -17,6 +17,12 @@ import {
   type BridgeMediaSource
 } from './bridge-media-verbs'
 import {
+  audioReadResultSchema,
+  audioStartResultSchema,
+  audioStopResultSchema,
+  type BridgeAudioChunk
+} from './bridge-audio-verbs'
+import {
   clipboardReadResultSchema,
   a11yAnnounceResultSchema,
   clipboardWriteResultSchema,
@@ -31,6 +37,18 @@ import {
 } from './bridge-native-verbs'
 import { imageResultSchema, type BridgeImageRunParams } from './bridge-image-verbs'
 import { videoSaveResultSchema } from './bridge-video-save-verb'
+import {
+  BRIDGE_SPEECH_VERB,
+  speechCancelResultSchema,
+  speechFinishResultSchema,
+  speechReadResultSchema,
+  speechStartResultSchema,
+  speechStatusResultSchema,
+  type BridgeSpeechFinish,
+  type BridgeSpeechRead,
+  type BridgeSpeechStartResult,
+  type BridgeSpeechStatusResult
+} from './bridge-speech-verbs'
 
 // Use ordinary request frames/caps, served only on-device. Refuse ungranted verbs before posting and parse results because the installed shell can differ from this page build.
 export type NativeVerbs = {
@@ -49,6 +67,10 @@ export type NativeVerbs = {
   releaseMedia: (handle: string) => Promise<boolean>
   nameMedia: (handle: string) => Promise<string | null>
   readMediaSkipped: () => Promise<BridgeMediaSkipped>
+  startAudio: (sampleRate: number) => Promise<z.infer<typeof audioStartResultSchema>>
+  readAudio: (maxBytes: number) => Promise<BridgeAudioChunk>
+  // Stop carries final ring audio; stopped:false is normal after a repeated stop or an OS-ended capture.
+  stopAudio: () => Promise<z.infer<typeof audioStopResultSchema>>
   canOpenPdf: boolean
   openPdf: (params: BridgePdfOpenParams) => Promise<void>
   cancelPdf: () => Promise<void>
@@ -64,6 +86,13 @@ export type NativeVerbs = {
   canActOnImages: boolean
   stageImage: (offset: number, base64: string) => Promise<void>
   runImageAction: (params: BridgeImageRunParams) => Promise<void>
+  // Without it dictation goes to the computer exactly as before.
+  canRecognizeSpeech: boolean
+  speechStatus: (locale: string) => Promise<BridgeSpeechStatusResult>
+  speechStart: (locale: string) => Promise<BridgeSpeechStartResult>
+  speechRead: () => Promise<BridgeSpeechRead>
+  speechFinish: () => Promise<BridgeSpeechFinish>
+  speechCancel: () => Promise<void>
   // Older shells lack it; the page then keeps its live region, which VoiceOver may not read.
   canAnnounce: boolean
   // True when the shell spoke it.
@@ -99,6 +128,7 @@ export const NATIVE_VERB_REASONS = [
   'native_media_too_large',
   'native_media_permission_denied',
   'native_verb_not_a_stream',
+  'native_audio_not_capturing',
   'native_pdf_no_viewer',
   'native_document_no_viewer',
   'native_pdf_host_outdated',
@@ -183,6 +213,10 @@ export function useNativeVerbs(): NativeVerbs {
       nameMedia: async (handle) =>
         (await call('native.media.name', { handle }, mediaNameResultSchema)).name,
       readMediaSkipped: () => call('native.media.skipped', {}, mediaSkippedResultSchema),
+      startAudio: (sampleRate) =>
+        call('native.audio.start', { sampleRate }, audioStartResultSchema),
+      readAudio: (maxBytes) => call('native.audio.read', { maxBytes }, audioReadResultSchema),
+      stopAudio: () => call('native.audio.stop', {}, audioStopResultSchema),
       canOpenPdf: has('native.pdf.view'),
       openPdf: async (params) => {
         await call('native.pdf.view', { action: 'open', ...params }, pdfViewResultSchema)
@@ -217,6 +251,16 @@ export function useNativeVerbs(): NativeVerbs {
       },
       runImageAction: async (params) => {
         await call('native.image.act', { action: 'run', ...params }, imageResultSchema)
+      },
+      canRecognizeSpeech: has(BRIDGE_SPEECH_VERB),
+      speechStatus: (locale) =>
+        call(BRIDGE_SPEECH_VERB, { action: 'status', locale }, speechStatusResultSchema),
+      speechStart: (locale) =>
+        call(BRIDGE_SPEECH_VERB, { action: 'start', locale }, speechStartResultSchema),
+      speechRead: () => call(BRIDGE_SPEECH_VERB, { action: 'read' }, speechReadResultSchema),
+      speechFinish: () => call(BRIDGE_SPEECH_VERB, { action: 'finish' }, speechFinishResultSchema),
+      speechCancel: async () => {
+        await call(BRIDGE_SPEECH_VERB, { action: 'cancel' }, speechCancelResultSchema)
       },
       canAnnounce: has('native.a11y.announce'),
       announce: async (message) =>

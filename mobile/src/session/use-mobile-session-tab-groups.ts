@@ -41,6 +41,7 @@ export function useMobileSessionTabGroups(
     deferredActions,
     hostFeatures,
     feedback,
+    dictationControls,
     nativeChat,
     subscriptions
   } = groups
@@ -116,6 +117,7 @@ export function useMobileSessionTabGroups(
     selection,
     markdownSaves,
     feedback,
+    dictationControls,
     tabApplication,
     documentReaders
   })

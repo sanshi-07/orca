@@ -42,7 +42,7 @@ export const terminalToolbarStylesSheet = themedStyleSheet((colors) => ({
     minWidth: 0,
     height: COMPOSER_CONTROL_SIZE
   },
-  // Items that fit spread across the pill, so no hole opens before the keyboard on a wide phone.
+  // Items that fit spread across the pill, so no hole opens before the mic on a wide phone.
   itemsContent: {
     flexGrow: 1,
     justifyContent: 'space-between',
@@ -117,7 +117,7 @@ export const terminalToolbarStylesSheet = themedStyleSheet((colors) => ({
   disabled: {
     opacity: feedback.disabledOpacity
   },
-  // An upload covers the items in place, so the pill never changes size.
+  // Dictation or an upload covers the items in place, so the pill never changes size.
   status: {
     ...StyleSheet.absoluteFill,
     justifyContent: 'center'

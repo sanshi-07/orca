@@ -93,5 +93,11 @@ export function defaultVerbAnswer(verb: BridgeNativeVerb): unknown {
       return { name: null }
     case 'native.media.skipped':
       return { count: 0, reason: null }
+    case 'native.audio.start':
+      return { started: true, sampleRate: 16_000, permission: 'granted' }
+    case 'native.audio.read':
+      return { base64: '', droppedBytes: 0, recording: true, interruption: null }
+    case 'native.audio.stop':
+      return { stopped: true, base64: '', droppedBytes: 0 }
   }
 }

@@ -51,6 +51,10 @@ import { useMobileBotGroupDraft } from './use-mobile-bot-group-draft'
 import { useMobileBotGroupRoomError, useMobileBotGroupSend } from './use-mobile-bot-group-send'
 import { MobileNativeChatInputLockStatus } from '../session/native-chat/composer/field/MobileNativeChatInputLockStatus'
 import type { MobileNativeChatHostOutage } from '../session/native-chat/status/mobile-native-chat-host-outage'
+import {
+  MobileBotGroupDictationScope,
+  useMobileBotGroupDictation
+} from './use-mobile-bot-group-dictation'
 import { useThemedStyles } from '../theme/themed-styles'
 
 /** The group's picture before its name, a chat avatar's 24pt slot. */
@@ -77,6 +81,7 @@ export function MobileBotGroupRoom({
   client: RpcClient
   pairedHostClient?: RpcClient
   place: BotGroupRoomPlace
+  /** The thread a dictation's pill reopens. */
   initialThreadId?: string
   visible?: boolean
   connected?: boolean
@@ -156,9 +161,21 @@ export function MobileBotGroupRoom({
     setError: roomError.setPostError,
     clearError: roomError.clearPostError
   })
+  const dictation = useMobileBotGroupDictation({
+    client,
+    connected,
+    hostId,
+    executionHost,
+    groupId,
+    threadId: threads.threadId,
+    title: anyRoomGroup?.name ?? '',
+    draft: composerDraft,
+    deferSetupSheet: itemsOpen
+  })
   const composer = {
     draftKey: composerDraft.key,
-    photos: { images: photos.images, uploading: photos.uploading }
+    photos: { images: photos.images, uploading: photos.uploading },
+    mic: dictation.mic
   }
   const selectedMember = group?.members.find((member) => member.botId === recipientId)
   const stop = async (botId?: string) => {
@@ -210,7 +227,7 @@ export function MobileBotGroupRoom({
           <NavBarButton
             icon={ChevronLeft}
             accessibilityLabel={t('bots.groups.back', 'Back')}
-            onPress={() => router.back()}
+            onPress={dictation.back}
           />
         }
         title={anyRoomGroup?.name ?? t('bots.groups.group', 'Group')}
@@ -294,7 +311,9 @@ export function MobileBotGroupRoom({
           message={roomError.message}
           onDismiss={() => setError(null)}
         />
+        <MobileBotGroupDictationScope dictation={dictation} client={client}>
           <MobileNativeChatComposer
+            {...dictation.mic}
             value={draft}
             onChangeText={setDraft}
             draftScopeKey={composerDraft.key}
@@ -331,6 +350,7 @@ export function MobileBotGroupRoom({
             stop={workingCount > 0 ? { held: false, onStop: () => void stop() } : null}
             onSend={send}
           />
+        </MobileBotGroupDictationScope>
       </MobileNativeChatComposerMenuHost>
       <ActionSheetModal
         visible={menu === 'actions'}
@@ -385,6 +405,7 @@ export function MobileBotGroupRoom({
           online={connected}
           hostName={hostName}
           onOpenRoom={threads.openRoom}
+          dictation={dictation}
         />
       ) : null}
       {menu === 'members' && group ? (

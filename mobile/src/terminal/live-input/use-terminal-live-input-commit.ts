@@ -147,7 +147,7 @@ export function useTerminalLiveInputCommit<TTabType extends string>({
         clearPendingLiveInputCommit()
         return waitForPendingLiveInputFlush()
       }
-      // External bytes follow field echo; end the field session so later diffs cannot erase typed/pasted text.
+      // External bytes follow field echo; end the field session so later diffs cannot erase dictation/paste.
       if (pendingHandle === handle) {
         return flushPendingLiveInputText(handle)
       }
@@ -182,7 +182,7 @@ export function useTerminalLiveInputCommit<TTabType extends string>({
         clearPendingLiveInputCommit()
         return
       }
-      // Echo native field text verbatim so iOS keeps IME input alive; normalize only the PTY mirror.
+      // Echo native field text verbatim so iOS keeps dictation/IME alive; normalize only the PTY mirror.
       advanceLiveInputInteractionGeneration()
       // DOM input signals fresh edits even when mobile keyboards omit key events.
       if (nativeEvent.inputType) {

@@ -24,6 +24,8 @@ import { HostAreaServingContext } from '../../src/mobile-web-shell/host-gates/ho
 import { usePageOwnsHostArea } from '../../src/mobile-web-shell/routing/page-owns-host-area'
 import { NEW_WORKSPACE_OVERLAY_PATH } from '../../src/new-workspace/new-workspace-overlay-route'
 import { isOverlayPageRoute } from '../../src/new-workspace/overlay-page-route'
+import { MobileDictationHostProvider } from '../../src/dictation/mobile-dictation-host'
+import { MobileDictationPillLayer } from '../../src/dictation/MobileDictationPill'
 
 // Keep at least this much room for the detail pane when resizing the sidebar.
 const MIN_DETAIL_WIDTH = 320
@@ -171,6 +173,8 @@ export default function HostGroupLayout() {
   return (
     <HostProtocolGate hostId={hostId} transparentWhilePending={overlayRoute}>
       <HostConnectionRecorder hostId={hostId} />
+      {/* One dictation per host document, outliving the session screen that started it. */}
+      <MobileDictationHostProvider>
         <View style={[styles.row, overlayRoute && styles.transparent]}>
           {sidebarMounted ? (
             <View
@@ -217,6 +221,8 @@ export default function HostGroupLayout() {
             </HostAreaServingContext.Provider>
           </View>
         </View>
+        <MobileDictationPillLayer />
+      </MobileDictationHostProvider>
     </HostProtocolGate>
   )
 }

@@ -1,6 +1,13 @@
 import type { MobileSessionGroups } from './mobile-session-groups'
-import { useEffect, useLayoutEffect, type ReactNode } from 'react'
-import { Platform, View, useWindowDimensions } from 'react-native'
+import { useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import {
+  Platform,
+  View,
+  useWindowDimensions,
+  type HostInstance,
+  type StyleProp,
+  type ViewStyle
+} from 'react-native'
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -9,7 +16,9 @@ import Animated, {
 } from 'react-native-reanimated'
 import { composerInputStylesSheet } from '../components/composer-input/composer-input-styles'
 import { TextField } from '../components/composer-input/TextField'
+import { MobileTerminalLiveInputStatus } from '../terminal/session/input-controls/MobileTerminalLiveInputStatus'
 import {
+  MobileTerminalInputActions,
   MobileTerminalKeyboardToggle,
   MobileTerminalLeadingButton
 } from '../terminal/session/input-controls/MobileTerminalInputActions'
@@ -36,6 +45,7 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useMobileSessionKeyboardLift } from '../terminal/session/input-controls/use-mobile-session-keyboard-lift'
 import { useLiveInputCaptureText } from '../terminal/session/input-controls/live-input-capture'
 import { useKeyboardPersistingTaps } from '../platform/keyboard/keyboard-persisting-taps'
+import { MobileDictationLiveContext } from '../dictation/mobile-dictation-live-context'
 import { getResponsiveLayoutMetrics } from '../layout/responsive-layout-metrics'
 import { useTerminalInInstalledApp } from '../terminal/session/accessory-keys/terminal-in-installed-app'
 import {
@@ -49,7 +59,9 @@ const IOS_KEYBOARD_MOTION_MS = 250
 export type MobileSessionCommandDockController = Pick<
   MobileSessionGroups,
   | 'screenLayout'
+  | 'dictationSettings'
   | 'liveInput'
+  | 'dictationControls'
   | 'terminalSend'
   | 'attachments'
   | 'presentation'
@@ -75,6 +87,7 @@ export function MobileSessionCommandDock({
   const inputStyles = useThemedStyles(composerInputStylesSheet)
   const dockStyles = useThemedStyles(terminalDockStylesSheet)
   const rail = useSessionTerminalKeyRail(controller)
+  const live = useContext(MobileDictationLiveContext)
   const keyboardLift = useMobileSessionKeyboardLift(controller.presentation.dockBottomInset)
   // Ride the keyboard's curve instead of jumping to where it will stop.
   const lift = useSharedValue(keyboardLift)
@@ -86,7 +99,9 @@ export function MobileSessionCommandDock({
   }, [keyboardLift, lift])
   // The page build has no worklet plugin, so the style names what it reads.
   const liftStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -lift.value }] }), [lift])
-  // The attach button keeps the field focused, like the key row: a closing keyboard ends the transition.
+  // The field's ✕, which the held mic may be released over.
+  const dictationCancelRef = useRef<HostInstance>(null)
+  // The mic and attach buttons keep the field focused, like the key row: a closing keyboard ends a held mic.
   const keepsKeyboard = useKeyboardPersistingTaps('always')
   // The installed app on a phone-class window gets the fixed bar (its sessions run as the page in
   // its WebView, so Platform.OS is 'web' there); tablets keep the scrolling row.
@@ -115,13 +130,55 @@ export function MobileSessionCommandDock({
   useLayoutEffect(() => {
     onOverlapChange?.(overlap)
   }, [onOverlapChange, overlap])
+  const { dictationMode, dictationEnabled } = controller.dictationSettings
   const { canSend } = controller.liveInput
+  const {
+    dictation,
+    liveDictationText,
+    cancelDictation,
+    handleDictationToggle,
+    handleDictationPressIn,
+    handleDictationPressOut
+  } = controller.dictationControls
   const { isAttaching, isAttachmentBusy, attachImage } = controller.attachments
   if (!dockShown) {
     return null
   }
+  const dictating =
+    dictation.isStarting ||
+    dictation.isRecording ||
+    dictation.isProcessing ||
+    live?.failureReason != null
+  const liveStatus = (
+    <MobileTerminalLiveInputStatus
+      dictation={dictation}
+      cancelRef={dictationCancelRef}
+      dictationMode={dictationMode}
+      heard={liveDictationText}
+      isAttaching={isAttaching}
+    />
+  )
+  const mic = (buttonStyle: StyleProp<ViewStyle>) => (
+    <MobileTerminalInputActions
+      canSend={canSend}
+      dictation={dictation}
+      dictationMode={dictationMode}
+      dictationEnabled={dictationEnabled}
+      buttonStyle={buttonStyle}
+      dictationCancelRef={dictationCancelRef}
+      disabledButtonStyle={inputStyles.disabled}
+      onDictationToggle={handleDictationToggle}
+      onDictationPressIn={handleDictationPressIn}
+      onDictationPressOut={handleDictationPressOut}
+      onDictationCancel={cancelDictation}
+    />
+  )
   const liveField = (
-    <LiveInputField controller={controller} onFocus={expansion.cancelAwait} trailing={null} />
+    <LiveInputField
+      controller={controller}
+      onFocus={expansion.cancelAwait}
+      trailing={phoneDock ? null : liveStatus}
+    />
   )
   return (
     <Animated.View
@@ -156,6 +213,7 @@ export function MobileSessionCommandDock({
               ? {
                   trailing: (
                     <View ref={keepsKeyboard} style={dockStyles.toolbarTrailing}>
+                      {mic(inputStyles.ghostButton)}
                       <MobileTerminalKeyboardToggle
                         canSend={canSend}
                         keyboardUp={keyboardLift > 0}
@@ -166,8 +224,8 @@ export function MobileSessionCommandDock({
                       />
                     </View>
                   ),
-                  status: null,
-                  statusShown: isAttaching,
+                  status: liveStatus,
+                  statusShown: dictating || isAttaching,
                   width: windowSize.width - insets.left - insets.right,
                   maxPadBottom: terminalHeight
                 }
@@ -186,6 +244,7 @@ export function MobileSessionCommandDock({
             canSend={canSend && !isAttachmentBusy}
             isAttaching={isAttaching}
             keyboardUp={keyboardLift > 0}
+            dictating={dictating}
             buttonStyle={inputStyles.controlButton}
             disabledButtonStyle={inputStyles.disabled}
             onAttachImage={() => void attachImage('library')}
@@ -193,6 +252,7 @@ export function MobileSessionCommandDock({
             onDismissKeyboard={controller.terminalSend.dismissSoftwareKeyboard}
           />
           {liveField}
+          {mic(inputStyles.controlButton)}
         </View>
       )}
     </Animated.View>

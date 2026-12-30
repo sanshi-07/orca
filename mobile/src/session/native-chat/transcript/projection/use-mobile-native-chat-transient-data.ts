@@ -1,4 +1,5 @@
 import { useContext, useMemo, useState } from 'react'
+import { noteMobileNativeChatSetupRowsTail } from '../bot-cards/mobile-native-chat-setup-run'
 import { MobileNativeChatDeliveryContext } from '../notices/mobile-native-chat-delivery'
 import {
   buildMobileNativeChatTransientData,
@@ -102,6 +103,10 @@ export function projectMobileNativeChatTransientData(
     data.every((row, index) => row === before.data[index])
       ? before.data
       : data
+  if (result !== before?.data && result !== input.folded) {
+    // Preview wrapping only replaces user rows, so system Google setup cards match input.folded.
+    noteMobileNativeChatSetupRowsTail(result, input.folded, input.folded.length)
+  }
   return {
     input,
     previews,

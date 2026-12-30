@@ -226,6 +226,7 @@
     "i18next": "^26.7.2",
     "jsonc-parser": "^3.3.1",
     "node-pty": "^1.1.0",
+    "opencc-js": "1.4.2",
     "serve-sim": "0.1.50",
     "smol-toml": "1.9.1",
     "ssh2": "^1.17.0",
@@ -233,8 +234,7 @@
     "undici": "7.30.5",
     "ws": "^8.23.2",
     "yaml": "^2.9.1",
-    "zod": "~4.6.7",
-    "opencc-js": "1.4.2"
+    "zod": "~4.6.7"
   },
   "devDependencies": {
     "@ast-grep/cli": "0.51.4",
@@ -303,6 +303,7 @@
     "dompurify": "3.5.1",
     "electron": "45.8.2",
     "electron-builder": "26.15.3",
+    "electron-updater": "^6.8.12",
     "electron-vite": "^6.0.0",
     "es-module-lexer": "3.0.5",
     "esbuild": "^0.28.2",
@@ -339,6 +340,7 @@
     "pdfjs-dist": "^6.3.289",
     "pele": "1.13.0",
     "pngjs": "^7.0.0",
+    "posthog-node": "^5.74.0",
     "qrcode": "^1.5.4",
     "radix-ui": "^1.6.7",
     "react": "~19.3.1",
@@ -385,12 +387,12 @@
     "@orca/windows-power": "workspace:*",
     "@orca/windows-registry": "workspace:*",
     "@orca/windows-security": "workspace:*",
-    "@vscode/windows-process-tree": "0.8.0",
     "@transcribe-cpp/darwin-arm64-metal": "0.6.0",
     "@transcribe-cpp/darwin-x64-cpu": "0.6.0",
     "@transcribe-cpp/linux-arm64-cpu-vulkan": "0.6.0",
     "@transcribe-cpp/linux-x64-cpu-vulkan": "0.6.0",
     "@transcribe-cpp/win32-x64-cpu-vulkan": "0.6.0",
+    "@vscode/windows-process-tree": "0.8.0",
     "transcribe-cpp": "0.6.0"
   },
   "lint-staged": {

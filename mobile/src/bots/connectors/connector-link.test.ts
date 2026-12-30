@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('../../platform/external-links/external-link', () => ({ openExternalLink: vi.fn() }))
-import { connectorLinkTarget, GITHUB_LINK_HOSTS } from './connector-link'
+import { connectorLinkTarget, GITHUB_LINK_HOSTS, GOOGLE_LINK_HOSTS } from './connector-link'
 
 describe('connectorLinkTarget', () => {
   it('refuses non-https schemes and malformed URLs', () => {
@@ -24,5 +24,11 @@ describe('connectorLinkTarget', () => {
     expect(
       connectorLinkTarget('https://github.com/apps/orca/installations/new', GITHUB_LINK_HOSTS)
     ).toBe('https://github.com/apps/orca/installations/new')
+    expect(connectorLinkTarget('https://console.cloud.google.com/apis', GOOGLE_LINK_HOSTS)).toBe(
+      'https://console.cloud.google.com/apis'
+    )
+    expect(connectorLinkTarget('https://backend.composio.dev/connect?x=1')).toBe(
+      'https://backend.composio.dev/connect?x=1'
+    )
   })
 })

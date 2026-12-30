@@ -2098,6 +2098,25 @@
       "text": "Текст",
       "name": "Надпись на клавише"
     },
+    "dictationSetupSheet": {
+      "description": "Скачайте или выберите модель и включите диктовку на сопряжённом компьютере прямо здесь.",
+      "download": "Скачать",
+      "hostUpdateFeature": "Для диктовки нужна более новая версия.",
+      "downloadFailed": "Не удалось скачать",
+      "downloadModel": "Скачать {{model}}",
+      "enabled": "Диктовка включена",
+      "inUse": "Используется",
+      "loadFailed": "Не удалось загрузить",
+      "modelExtracting": "{{details}} · распаковка…",
+      "modelProgress": "{{details}} · {{progress}}%",
+      "modelSize": "{{size}} МБ",
+      "recommended": "Рекомендуется",
+      "selectFailed": "Не удалось выбрать модель",
+      "title": "Настройка диктовки",
+      "updateFailed": "Не удалось обновить",
+      "use": "Использовать",
+      "useModel": "Использовать {{model}}"
+    },
     "diffReviewBody": {
       "binaryDiff": "Различия двоичных файлов",
       "binaryMessage": "Этот файл нельзя отобразить как текст на мобильном устройстве.",
@@ -2437,6 +2456,15 @@
       "wslAccountConfirmMessage": "Будет использован один бонусный сброс лимитов для учётной записи {{identity}} в WSL {{distro}}. Все лимиты, для которых доступен сброс, будут сброшены сразу.",
       "wslSelectedAccount": "выбранная управляемая учётная запись в WSL {{distro}}",
       "wslSelectedAccountConfirmMessage": "Будет использован один бонусный сброс лимитов для выбранной управляемой учётной записи в WSL {{distro}}. Все лимиты, для которых доступен сброс, будут сброшены сразу."
+    },
+    "voiceModelList": {
+      "deleteModel": "Удалить {{label}}",
+      "downloadModel": "Скачать {{label}}",
+      "delete": "Удалить",
+      "modelExtracting": "{{size}} · распаковка…",
+      "modelProgress": "{{size}} · {{progress}}%",
+      "modelSize": "{{size}} МБ",
+      "recommended": "Рекомендуется"
     },
     "workspaceDetailPlaceholder": {
       "description": "Выберите рабочее пространство на боковой панели, чтобы открыть его терминал здесь.",
@@ -3024,6 +3052,90 @@
       "invalidEndpoint": "недопустимая конечная точка"
     }
   },
+  "dictation": {
+    "setup": {
+      "alreadyActive": "Диктовка уже используется на компьютере или другом телефоне. Обновите Orca на компьютере, чтобы диктовать с нескольких устройств одновременно.",
+      "cloudModelNeedsKey": "Нужен ключ OpenAI",
+      "openAiCompatibleLabel": "Совместимо с OpenAI",
+      "inUseNeedsUpdate": "Диктовка уже используется на другом устройстве. Чтобы диктовать с обоих, обновите Orca ({{update}}).",
+      "deleteFailed": "Не удалось удалить модель",
+      "desktopUpdateRequired": "Чтобы использовать настройки диктовки на телефоне, обновите Orca на сопряжённом компьютере.",
+      "downloadFailed": "Не удалось начать загрузку",
+      "loadFailed": "Не удалось загрузить модели для диктовки",
+      "modelBusy": "Другое устройство диктует с другой речевой моделью. Повторите попытку, когда оно закончит.",
+      "repairRequired": "Повторите сопряжение этого телефона с компьютером, чтобы использовать диктовку.",
+      "serverUpdateRequired": "Обновите Orca на этом сервере, чтобы использовать диктовку.",
+      "sessionLimit": "На этом компьютере диктует слишком много устройств. Повторите попытку, когда одно из них закончит.",
+      "sessionLost": "Во время диктовки потеряно соединение с компьютером. Попробуйте ещё раз.",
+      "updateFailed": "Не удалось обновить настройки диктовки",
+      "connectionTooSlow": "Соединение слишком медленное для голосового ввода. Попробуйте снова, когда связь улучшится.",
+      "modelInUse": "Эта речевая модель сейчас занята. Подождите немного и попробуйте снова.",
+      "modelNotDownloadable": "Эту речевую модель нельзя загрузить.",
+      "modelUnknown": "Эта речевая модель больше недоступна.",
+      "modelNotDeletable": "Эту речевую модель нельзя удалить.",
+      "dictationUnavailable": "Голосовой ввод сейчас недоступен."
+    },
+    "controls": {
+      "start": "Диктовать",
+      "starting": "Диктовка запускается",
+      "stop": "Остановить и вставить",
+      "finishing": "Диктовка завершается",
+      "cancel": "Отменить диктовку",
+      "meterOnPhone": "Запись, {{duration}}, на этом телефоне",
+      "meterOn": "Запись, {{duration}}, на {{computer}}",
+      "meterOnComputer": "Запись, {{duration}}, на компьютере",
+      "meter": "Запись, {{duration}}",
+      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
+      "durationSeconds_one": "{{count}} секунда",
+      "durationSeconds_other": "{{count}} секунды",
+      "durationSeconds_few": "{{count}} секунды",
+      "durationSeconds_many": "{{count}} секунд",
+      "durationMinutes_one": "{{count}} минута",
+      "durationMinutes_other": "{{count}} минуты",
+      "durationMinutes_few": "{{count}} минуты",
+      "durationMinutes_many": "{{count}} минут",
+      "discard": "Удалить запись",
+      "retry": "Повторить диктовку",
+      "retryShort": "Повторить"
+    },
+    "status": {
+      "finishingOn": "Завершается на {{computer}}",
+      "finishingOnComputer": "Завершается на компьютере",
+      "movedTo": "Перешло на {{computer}}",
+      "movedToComputer": "Перешло на компьютер"
+    },
+    "failure": {
+      "connectionLost": "Соединение потеряно",
+      "connectionSlow": "Соединение слишком медленное",
+      "phoneStopped": "Остановлено на этом телефоне",
+      "stopped": "Диктовка остановлена",
+      "recordingKept": "Запись сохранена"
+    },
+    "announce": {
+      "typedInto": "Введено в {{target}}",
+      "insertedIn": "Вставлено в {{target}}",
+      "listeningOnPhone": "Слушаю. Распознавание на этом телефоне.",
+      "listeningOn": "Слушаю. Распознавание на {{computer}}.",
+      "listeningOnComputer": "Слушаю. Распознавание на компьютере.",
+      "finishing": "Завершение.",
+      "inserted": "Вставлено.",
+      "cancelled": "Диктовка отменена.",
+      "movedTo": "Этот телефон перестал распознавать. Продолжение на {{computer}}.",
+      "movedToComputer": "Этот телефон перестал распознавать. Продолжение на компьютере.",
+      "stoppedKept": "Диктовка остановлена. {{reason}}. Запись сохранена.",
+      "stoppedKeptGeneric": "Диктовка остановлена. Запись сохранена.",
+      "stillListening": "Продолжаю слушать."
+    },
+    "pill": {
+      "open": "Открыть",
+      "listening": "Слушаю",
+      "starting": "Запуск",
+      "finishing": "Завершение",
+      "stopped": "Диктовка остановлена",
+      "label": "Диктовка в {{target}}, {{duration}}",
+      "hint": "Дважды коснитесь, чтобы вернуться"
+    }
+  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "Вернуться к сессии",
@@ -3423,6 +3535,21 @@
     },
     "bottomBar": {
       "new": "Создать"
+    }
+  },
+  "hooks": {
+    "dictationDesktopStart": {
+      "recordingFailed": "Не удалось начать запись с микрофона"
+    },
+    "useMobileDictation": {
+      "inputClosed": "Диктовка остановлена: эта сессия больше не принимает ввод. Попробуйте ещё раз.",
+      "microphoneInitFailed": "Не удалось инициализировать микрофон",
+      "microphoneInterrupted": "Диктовка остановлена из-за прерывания работы микрофона. Попробуйте ещё раз.",
+      "microphonePermissionDenied": "Доступ к микрофону запрещён",
+      "noSpeech": "Речь не обнаружена.",
+      "phoneUnavailable": "Диктовка на этом телефоне не готова. Скачайте её в настройках голоса или выберите «Автоматически».",
+      "phoneFailed": "Диктовка на этом телефоне перестала работать. Попробуйте ещё раз.",
+      "phoneBusy": "Диктовка на этом телефоне ещё запускается. Попробуйте ещё раз через минуту."
     }
   },
   "host": {
@@ -4858,8 +4985,11 @@
     },
     "terminalLiveInputStatus": {
       "listening": "Прослушивание",
+      "preparingMic": "Подготовка микрофона",
       "uploading": "Загрузка…",
-      "processing": "Обработка"
+      "processing": "Обработка",
+      "releaseMicHint": "Отпустите кнопку микрофона, чтобы остановить запись",
+      "startingMic": "Включение микрофона"
     },
     "terminalRecords": {
       "defaultTitle": "Терминал"
@@ -4952,6 +5082,13 @@
       "saveNoteFailed": "Не удалось сохранить заметку «{{name}}»",
       "saveNotesFailed": "Не удалось сохранить заметки: {{count}}",
       "saved": "Сохранено"
+    },
+    "useNativeChatDictation": {
+      "insertFailed": "Не удалось вставить текст диктовки",
+      "insertFailedCopied": "Не удалось вставить текст диктовки — он скопирован в буфер обмена",
+      "inserted": "Текст диктовки вставлен",
+      "stoppedAtCloudLimit": "Диктовка остановлена: достигнут 10-минутный облачный лимит.",
+      "stoppedAfterSilenceSeconds": "Остановлено после {{seconds}} с тишины"
     },
     "useNativeChatStop": {
       "stopNotSent": "Команда остановки не отправлена",
@@ -5301,7 +5438,8 @@
       "subtitle": "Нажмите на запись, чтобы сразу отправить её в терминал.",
       "clear": "Очистить историю",
       "emptyTitle": "Истории пока нет",
-      "emptyMessage": "Здесь появятся отправленные сообщения чата.",
+      "emptyMessage": "Здесь появятся диктовки и отправленные сообщения чата.",
+      "dictation": "Диктовка",
       "chat": "Чат",
       "delete": "Удалить",
       "deleteEntry": "Удалить запись",
@@ -5412,7 +5550,8 @@
       "browser": "Браузер",
       "notifications": "Уведомления",
       "terminal": "Терминал",
-      "troubleshooting": "Устранение неполадок"
+      "troubleshooting": "Устранение неполадок",
+      "voice": "Голос"
     },
     "defaultAgentView": {
       "title": "Вид агента по умолчанию",
@@ -5479,6 +5618,45 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Псевдоязык (en-XA)"
+    },
+    "voiceSettingsScreen": {
+      "connectDesktop": "Подключитесь к компьютеру, чтобы управлять настройками голоса.",
+      "deleteFailed": "Не удалось удалить",
+      "autoMode": "Авто",
+      "downloadFailed": "Не удалось скачать",
+      "holdMode": "Удержание",
+      "loadFailed": "Не удалось загрузить настройки голоса",
+      "loadFailedMessage": "Не удалось загрузить настройки голоса.",
+      "noneSelected": "Не выбрана",
+      "selectModelFailed": "Не удалось выбрать модель",
+      "title": "Голос",
+      "toggleMode": "Переключение",
+      "updateFailed": "Не удалось обновить",
+      "loading": "Загрузка настроек голоса…",
+      "toggleModeHint": "Нажмите, чтобы начать, и ещё раз, чтобы остановить",
+      "holdModeHint": "Говорите, удерживая кнопку",
+      "autoModeHint": "Нажатие начинает и останавливает диктовку; на компьютере удерживайте сочетание клавиш",
+      "dictation": "Диктовка",
+      "mode": "Режим",
+      "model": "Модель",
+      "runsOn": "Работает на {{name}}",
+      "dictationOffFooter": "Говорите вместо ввода текста в чатах и терминалах.",
+      "swipeToDelete": "Смахните скачанную модель влево, чтобы удалить её.",
+      "hostUpdateFeature": "Для настроек голоса нужна более новая версия."
+    },
+    "voiceTranscribeOn": {
+      "heading": "Где распознавать",
+      "automatic": "Автоматически",
+      "phone": "Этот телефон",
+      "computer": "Компьютер",
+      "phoneReady": "Готово на этом телефоне",
+      "phoneNeedsDownload": "Нужно скачать язык",
+      "phoneDownloading": "Загрузка… {{progress}}%",
+      "phoneUnsupported": "Недоступно на этом телефоне",
+      "download": "Скачать на этот телефон",
+      "downloadSize": "Около {{size}} МБ",
+      "phoneChecking": "Проверка…",
+      "footer": "В режиме «Автоматически» по возможности используется этот телефон."
     },
     "nativeChatText": {
       "heading": "Текст",
@@ -6035,9 +6213,13 @@
       "planModelUnavailable": "Модель «{{model}}» недоступна для {{label}}.",
       "planModelWithoutThinking": "Модель «{{model}}» не поддерживает настройку глубины рассуждений.",
       "planThinkingLevelInvalid": "Глубина рассуждений «{{level}}» недопустима для {{model}}.",
+      "commandTemplateEmptyDictationCleanup": "Не задан шаблон команды для правки диктовки.",
       "claudeCliCannotRunToolFree": "Нужно обновить Claude Code.",
+      "dictationCleanupAgentUnsupported": "Выберите поддерживаемого агента для правки с ИИ в разделе «Настройки -> Голос -> Правка текста». Поддерживаемые агенты: {{agents}} или «Своя команда».",
+      "agentCannotGenerateDictationCleanup": "Агент «{{agent}}» не поддерживает правку диктовки. Поддерживаемые агенты: {{agents}} или «Своя команда».",
       "agentAccountPrepareFailed": "Не удалось подготовить выбранный аккаунт агента для генерации сообщения коммита.",
-      "branchNameEmptyAfterSanitization": "Сгенерированное имя ветки оказалось пустым после очистки."
+      "branchNameEmptyAfterSanitization": "Сгенерированное имя ветки оказалось пустым после очистки.",
+      "dictationReturnedNoText": "{{agent}} не вернул текст."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Не удалось запустить агента"

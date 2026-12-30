@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native'
 import { Eye, Laptop, Mail, Moon, UserRound, Users, type LucideIcon } from 'lucide-react-native'
 import type { SharedBotPhoneRequest } from '../../../../src/shared/bots/sharing/bot-share-phone'
+import type { AgentCardService } from '../../../../src/shared/bots/sharing/agent-card-contract'
 import {
   agentCardAvatar,
   agentCardServices
@@ -18,8 +19,10 @@ import { ListGroup, ListRow } from '../../components/list/ListGroup'
 import { ConfirmContent } from '../../components/sheets/ConfirmModal'
 import { mobileBotAvatarSource } from '../../bots/host-bot-row-facts'
 import { MobileBotAvatar } from '../../bots/avatars/MobileBotAvatar'
-import { MobileConnectorSourceIcon } from '../../bots/connectors/MobileConnectorSourceIcon'
-import { CONNECTOR_SOURCES, type ConnectorSource } from '../../../../src/shared/connectors/external-conversation-link'
+import {
+  MobileConnectorSourceIcon,
+  MobileGoogleMark
+} from '../../bots/connectors/MobileConnectorSourceIcon'
 import { answerShareRequest, watchShareRequests } from './home-shared-agents'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { feedback, radii, spacing, typography } from '../../theme/mobile-theme'
@@ -123,10 +126,12 @@ function InviteSheetContent({
               <Text style={styles.usesLabel}>{t('bots.share.invite.uses', 'Uses')}</Text>
               {services.map((service) => (
                 <View key={service} style={styles.chip}>
-                  {CONNECTOR_SOURCES.includes(service as ConnectorSource) ? (
-                    <MobileConnectorSourceIcon source={service as ConnectorSource} size={12} />
-                  ) : null}
-                  <Text style={styles.chipText}>{SERVICE_NAMES[service] ?? service}</Text>
+                  {service === 'google' ? (
+                    <MobileGoogleMark size={12} />
+                  ) : (
+                    <MobileConnectorSourceIcon source={service} size={12} />
+                  )}
+                  <Text style={styles.chipText}>{SERVICE_NAMES[service]}</Text>
                 </View>
               ))}
             </View>
@@ -142,11 +147,11 @@ function InviteSheetContent({
   )
 }
 
-const SERVICE_NAMES: Record<string, string> = {
+const SERVICE_NAMES: Record<AgentCardService, string> = {
   github: 'GitHub',
-  discord: 'Discord',
-  teams: 'Teams',
-  lark: 'Feishu / Lark'
+  slack: 'Slack',
+  linear: 'Linear',
+  google: 'Google'
 }
 
 function RequestRow({ pairedHostId, request, divider }: HostRequest & { divider: boolean }) {

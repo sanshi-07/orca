@@ -2112,6 +2112,25 @@
       "name": "Nome na tecla",
       "labelPlaceholder": "Ex.: Compilar"
     },
+    "dictationSetupSheet": {
+      "description": "Baixe ou selecione um modelo e ative o ditado no computador pareado — tudo por aqui.",
+      "download": "Baixar",
+      "hostUpdateFeature": "O ditado por voz requer uma versão mais recente.",
+      "downloadFailed": "Falha no download",
+      "downloadModel": "Baixar {{model}}",
+      "enabled": "Ditado ativado",
+      "inUse": "Em uso",
+      "loadFailed": "Falha ao carregar",
+      "modelExtracting": "{{details}} · extraindo…",
+      "modelProgress": "{{details}} · {{progress}}%",
+      "modelSize": "{{size}} MB",
+      "recommended": "Recomendado",
+      "selectFailed": "Não foi possível selecionar o modelo",
+      "title": "Configurar ditado por voz",
+      "updateFailed": "Não foi possível atualizar",
+      "use": "Usar",
+      "useModel": "Usar {{model}}"
+    },
     "diffReviewBody": {
       "binaryDiff": "Diff binário",
       "binaryMessage": "Este arquivo não pode ser exibido como texto no celular.",
@@ -2445,6 +2464,15 @@
       "wslAccountConfirmMessage": "Isso usa um crédito de redefinição ganho por {{identity}} no WSL {{distro}} e redefine imediatamente as janelas de limite de taxa elegíveis.",
       "wslSelectedAccount": "a conta gerenciada selecionada no WSL {{distro}}",
       "wslSelectedAccountConfirmMessage": "Isso usa um crédito de redefinição ganho pela conta gerenciada selecionada no WSL {{distro}} e redefine imediatamente as janelas de limite de taxa elegíveis."
+    },
+    "voiceModelList": {
+      "deleteModel": "Excluir {{label}}",
+      "downloadModel": "Baixar {{label}}",
+      "delete": "Excluir",
+      "modelExtracting": "{{size}} · extraindo…",
+      "modelProgress": "{{size}} · {{progress}}%",
+      "modelSize": "{{size}} MB",
+      "recommended": "Recomendado"
     },
     "workspaceDetailPlaceholder": {
       "description": "Selecione um espaço de trabalho na barra lateral para abrir seu terminal aqui.",
@@ -3020,6 +3048,88 @@
       "invalidEndpoint": "endpoint inválido"
     }
   },
+  "dictation": {
+    "setup": {
+      "alreadyActive": "O ditado já está em uso no computador ou em outro celular. Atualize o Orca no computador para ditar em vários dispositivos ao mesmo tempo.",
+      "cloudModelNeedsKey": "Requer uma chave da OpenAI",
+      "openAiCompatibleLabel": "Compatível com OpenAI",
+      "inUseNeedsUpdate": "O ditado já está em uso em outro dispositivo. Para ditar nos dois, atualize o Orca ({{update}}).",
+      "deleteFailed": "Falha ao excluir o modelo",
+      "desktopUpdateRequired": "Atualize o app Orca no desktop pareado para usar as configurações de voz do celular.",
+      "downloadFailed": "Falha ao iniciar o download",
+      "loadFailed": "Falha ao carregar os modelos de ditado",
+      "modelBusy": "Outro dispositivo está ditando com um modelo de voz diferente. Tente de novo quando ele terminar.",
+      "repairRequired": "Pareie este celular novamente com o computador para usar o ditado.",
+      "serverUpdateRequired": "Atualize o Orca neste servidor para usar o ditado por voz.",
+      "sessionLimit": "Há dispositivos demais ditando neste computador. Tente de novo quando um deles terminar.",
+      "sessionLost": "O ditado perdeu a conexão com o computador. Tente novamente.",
+      "updateFailed": "Falha ao atualizar as configurações de ditado",
+      "connectionTooSlow": "A conexão está lenta demais para ditado por voz. Tente novamente quando a conexão melhorar.",
+      "modelInUse": "Este modelo de voz está ocupado. Aguarde um momento e tente novamente.",
+      "modelNotDownloadable": "Este modelo de voz não pode ser baixado.",
+      "modelUnknown": "Este modelo de voz não está mais disponível.",
+      "modelNotDeletable": "Este modelo de voz não pode ser excluído.",
+      "dictationUnavailable": "O ditado por voz não está disponível no momento."
+    },
+    "controls": {
+      "start": "Ditar",
+      "starting": "Iniciando o ditado",
+      "stop": "Parar e inserir",
+      "finishing": "Finalizando o ditado",
+      "cancel": "Cancelar ditado",
+      "meterOnPhone": "Gravando, {{duration}}, neste telefone",
+      "meterOn": "Gravando, {{duration}}, em {{computer}}",
+      "meterOnComputer": "Gravando, {{duration}}, no computador",
+      "meter": "Gravando, {{duration}}",
+      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
+      "durationSeconds_one": "{{count}} segundo",
+      "durationSeconds_other": "{{count}} segundos",
+      "durationSeconds_many": "{{count}} segundos",
+      "durationMinutes_one": "{{count}} minuto",
+      "durationMinutes_other": "{{count}} minutos",
+      "durationMinutes_many": "{{count}} minutos",
+      "discard": "Descartar gravação",
+      "retry": "Tentar ditado novamente",
+      "retryShort": "Tentar novamente"
+    },
+    "status": {
+      "finishingOn": "Finalizando em {{computer}}",
+      "finishingOnComputer": "Finalizando no computador",
+      "movedTo": "Passou para {{computer}}",
+      "movedToComputer": "Passou para o computador"
+    },
+    "failure": {
+      "connectionLost": "Conexão perdida",
+      "connectionSlow": "Conexão muito lenta",
+      "phoneStopped": "Parou neste telefone",
+      "stopped": "Ditado interrompido",
+      "recordingKept": "Gravação mantida"
+    },
+    "announce": {
+      "typedInto": "Digitado em {{target}}",
+      "insertedIn": "Inserido em {{target}}",
+      "listeningOnPhone": "Ouvindo. Transcrevendo neste telefone.",
+      "listeningOn": "Ouvindo. Transcrevendo em {{computer}}.",
+      "listeningOnComputer": "Ouvindo. Transcrevendo no computador.",
+      "finishing": "Finalizando.",
+      "inserted": "Inserido.",
+      "cancelled": "Ditado cancelado.",
+      "movedTo": "Este telefone parou de transcrever. Continuando em {{computer}}.",
+      "movedToComputer": "Este telefone parou de transcrever. Continuando no computador.",
+      "stoppedKept": "Ditado interrompido. {{reason}}. Sua gravação foi mantida.",
+      "stoppedKeptGeneric": "Ditado interrompido. Sua gravação foi mantida.",
+      "stillListening": "Ainda ouvindo."
+    },
+    "pill": {
+      "open": "Abrir",
+      "listening": "Ouvindo",
+      "starting": "Iniciando",
+      "finishing": "Finalizando",
+      "stopped": "Ditado interrompido",
+      "label": "Ditado para {{target}}, {{duration}}",
+      "hint": "Toque duas vezes para voltar"
+    }
+  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "Voltar à sessão",
@@ -3408,6 +3518,21 @@
     },
     "bottomBar": {
       "new": "Novo"
+    }
+  },
+  "hooks": {
+    "dictationDesktopStart": {
+      "recordingFailed": "Falha ao iniciar a gravação pelo microfone"
+    },
+    "useMobileDictation": {
+      "inputClosed": "O ditado por voz parou porque esta sessão não aceita mais entrada de dados. Tente novamente.",
+      "microphoneInitFailed": "Falha ao inicializar o microfone",
+      "microphoneInterrupted": "O ditado por voz parou porque o uso do microfone foi interrompido. Tente novamente.",
+      "microphonePermissionDenied": "Permissão de acesso ao microfone negada",
+      "noSpeech": "Nenhuma fala detectada.",
+      "phoneUnavailable": "O ditado neste celular não está pronto. Baixe-o nos ajustes de Voz ou escolha Automático.",
+      "phoneFailed": "O ditado neste celular parou de funcionar. Tente novamente.",
+      "phoneBusy": "O ditado neste celular ainda está iniciando. Tente novamente em instantes."
     }
   },
   "host": {
@@ -4807,8 +4932,11 @@
     },
     "terminalLiveInputStatus": {
       "listening": "Ouvindo",
+      "preparingMic": "Preparando microfone",
       "uploading": "Enviando…",
-      "processing": "Processando"
+      "processing": "Processando",
+      "releaseMicHint": "Solte o microfone para parar",
+      "startingMic": "Ativando microfone"
     },
     "terminalRecords": {
       "defaultTitle": "Terminal"
@@ -4901,6 +5029,13 @@
       "saveNoteFailed": "Não foi possível salvar {{name}}",
       "saveNotesFailed": "Não foi possível salvar {{count}} notas",
       "saved": "Salvo"
+    },
+    "useNativeChatDictation": {
+      "insertFailed": "Não foi possível inserir o ditado",
+      "insertFailedCopied": "Não foi possível inserir o ditado, então ele foi copiado para a área de transferência",
+      "inserted": "Ditado inserido",
+      "stoppedAtCloudLimit": "O ditado foi interrompido no limite de 10 minutos da nuvem.",
+      "stoppedAfterSilenceSeconds": "Parado após {{seconds}} segundos de silêncio"
     },
     "useNativeChatStop": {
       "stopNotSent": "Comando de parada não enviado",
@@ -5246,7 +5381,8 @@
       "subtitle": "Toque em uma entrada para enviá-la diretamente ao terminal.",
       "clear": "Limpar histórico",
       "emptyTitle": "Nenhum histórico ainda",
-      "emptyMessage": "Mensagens enviadas no chat aparecerão aqui.",
+      "emptyMessage": "Ditados e mensagens enviadas no chat aparecerão aqui.",
+      "dictation": "Ditado",
       "chat": "Chat",
       "delete": "Excluir",
       "deleteEntry": "Excluir entrada",
@@ -5354,7 +5490,8 @@
       "browser": "Navegador",
       "notifications": "Notificações",
       "terminal": "Terminal",
-      "troubleshooting": "Solução de problemas"
+      "troubleshooting": "Solução de problemas",
+      "voice": "Voz"
     },
     "defaultAgentView": {
       "title": "Visualização padrão do agente",
@@ -5439,6 +5576,45 @@
     },
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Pseudoidioma (en-XA)"
+    },
+    "voiceSettingsScreen": {
+      "connectDesktop": "Conecte-se a um desktop para gerenciar as configurações de voz.",
+      "deleteFailed": "Falha ao excluir",
+      "autoMode": "Automático",
+      "downloadFailed": "Falha no download",
+      "holdMode": "Manter Pressionado",
+      "loadFailed": "Falha ao carregar as configurações de voz",
+      "loadFailedMessage": "Falha ao carregar as configurações de voz.",
+      "noneSelected": "Nenhum selecionado",
+      "selectModelFailed": "Não foi possível selecionar o modelo",
+      "title": "Voz",
+      "toggleMode": "Alternar",
+      "updateFailed": "Não foi possível atualizar",
+      "loading": "Carregando configurações de voz…",
+      "toggleModeHint": "Toque para iniciar e toque novamente para parar",
+      "holdModeHint": "Fale enquanto mantém pressionado",
+      "autoModeHint": "Toque para iniciar e parar; mantenha o atalho pressionado no computador",
+      "dictation": "Ditado",
+      "mode": "Modo",
+      "model": "Modelo",
+      "runsOn": "Executado em {{name}}",
+      "dictationOffFooter": "Fale em vez de digitar nos chats e terminais.",
+      "swipeToDelete": "Deslize um modelo baixado para a esquerda para excluí-lo.",
+      "hostUpdateFeature": "As configurações de voz requerem uma versão mais recente."
+    },
+    "voiceTranscribeOn": {
+      "heading": "Transcrever em",
+      "automatic": "Automático",
+      "phone": "Este celular",
+      "computer": "Computador",
+      "phoneReady": "Pronto neste celular",
+      "phoneNeedsDownload": "Precisa baixar o idioma",
+      "phoneDownloading": "Baixando… {{progress}}%",
+      "phoneUnsupported": "Indisponível neste celular",
+      "download": "Baixar para este celular",
+      "downloadSize": "Cerca de {{size}} MB",
+      "phoneChecking": "Verificando…",
+      "footer": "O modo Automático usa este celular quando possível."
     },
     "bots": {
       "memoryAlreadySaved": "Essa informação já está na memória.",
@@ -5974,9 +6150,13 @@
       "planModelUnavailable": "O modelo \"{{model}}\" não está disponível para {{label}}.",
       "planModelWithoutThinking": "O modelo \"{{model}}\" não suporta um nível de esforço de raciocínio.",
       "planThinkingLevelInvalid": "O nível de raciocínio \"{{level}}\" não é válido para {{model}}.",
+      "commandTemplateEmptyDictationCleanup": "O modelo de comando para a revisão do ditado está vazio.",
       "claudeCliCannotRunToolFree": "O Claude Code precisa de uma atualização.",
+      "dictationCleanupAgentUnsupported": "Escolha um agente compatível com a revisão por IA em Configurações -> Voz -> Revisão. Agentes compatíveis: {{agents}}, ou Comando personalizado.",
+      "agentCannotGenerateDictationCleanup": "O agente \"{{agent}}\" não é compatível com a revisão do ditado. Agentes compatíveis: {{agents}}, ou Comando personalizado.",
       "agentAccountPrepareFailed": "Falha ao preparar a conta de agente selecionada para gerar a mensagem de commit.",
-      "branchNameEmptyAfterSanitization": "O nome da branch gerado ficou vazio após a sanitização."
+      "branchNameEmptyAfterSanitization": "O nome da branch gerado ficou vazio após a sanitização.",
+      "dictationReturnedNoText": "{{agent}} não retornou nenhum texto."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Falha ao iniciar o agente"

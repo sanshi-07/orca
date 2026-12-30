@@ -1,13 +1,20 @@
 import { Clock, Hourglass, Play, Webhook, Zap, type LucideIcon } from 'lucide-react-native'
 import type { AutomationRowMark } from '../../../../../src/shared/automations/automation-chat-row'
-import { MobileConnectorSourceIcon } from '../../../bots/connectors/MobileConnectorSourceIcon'
+import {
+  MobileConnectorSourceIcon,
+  MobileGoogleMark
+} from '../../../bots/connectors/MobileConnectorSourceIcon'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
 import { NOTIFICATION_MARK } from './kit/MobileNativeChatNotificationRow'
 
 // Connectors draw their own logo; the rest a plain mark.
-const PLAIN: Partial<Record<AutomationRowMark, LucideIcon | null>> = {
+const PLAIN: Record<AutomationRowMark, LucideIcon | null> = {
   github: null,
+  slack: null,
+  linear: null,
   lark: null,
+  telegram: null,
+  google: null,
   schedule: Clock,
   webhook: Webhook,
   deadline: Hourglass,
@@ -22,10 +29,16 @@ export function MobileAutomationMark({
   mark: AutomationRowMark
 }): React.JSX.Element | null {
   const colors = useMobileColors()
-  const Icon = PLAIN[mark] ?? null
+  const Icon = PLAIN[mark]
   return Icon ? (
     <Icon size={NOTIFICATION_MARK} color={colors.textMuted} strokeWidth={2} />
-  ) : mark === 'github' || mark === 'lark' ? (
+  ) : mark === 'google' ? (
+    <MobileGoogleMark size={NOTIFICATION_MARK - 2} />
+  ) : mark === 'github' ||
+    mark === 'slack' ||
+    mark === 'linear' ||
+    mark === 'lark' ||
+    mark === 'telegram' ? (
     <MobileConnectorSourceIcon source={mark} size={NOTIFICATION_MARK - 2} />
   ) : null
 }

@@ -3,7 +3,7 @@ import type { useMobileSessionFoundation } from './use-mobile-session-foundation
 import type { useMobileSessionScreenState } from './use-mobile-session-screen-state'
 import type { useMobileSessionTerminalRuntime } from '../terminal/session/use-mobile-session-terminal-runtime'
 import type { useMobileSessionFeedbackCapabilities } from './use-mobile-session-feedback-capabilities'
-import type { useMobileSessionNativeChat } from './use-mobile-session-native-chat'
+import type { useMobileSessionNativeChatDictation } from './use-mobile-session-native-chat-dictation'
 import type { useMobileSessionTerminalSubscriptionFoundation } from '../terminal/session/streaming/use-mobile-session-terminal-subscription-foundation'
 import type { useMobileSessionTerminalSubscription } from '../terminal/session/streaming/use-mobile-session-terminal-subscription'
 import type { useMobileSessionTerminalStreamDisplay } from '../terminal/session/streaming/use-mobile-session-terminal-stream-display'
@@ -37,7 +37,7 @@ type Foundation = ReturnType<typeof useMobileSessionFoundation>
 type ScreenState = ReturnType<typeof useMobileSessionScreenState>
 type TerminalRuntime = ReturnType<typeof useMobileSessionTerminalRuntime>
 type FeedbackCapabilities = ReturnType<typeof useMobileSessionFeedbackCapabilities>
-type NativeChat = ReturnType<typeof useMobileSessionNativeChat>
+type NativeChatDictation = ReturnType<typeof useMobileSessionNativeChatDictation>
 
 // Each field has one owner. Hooks and views name the groups they read.
 export type MobileSessionStateGroups = {
@@ -53,12 +53,13 @@ export type MobileSessionStateGroups = {
   diffNotes: ScreenState['diffNotes']
   creation: ScreenState['creation']
   sheets: ScreenState['sheets']
+  dictationSettings: ScreenState['dictationSettings']
   toastState: ScreenState['toastState']
   liveInputDraft: ScreenState['liveInputDraft']
   hostDetails: TerminalRuntime['hostDetails']
   connectionRefs: TerminalRuntime['connectionRefs']
   panes: TerminalRuntime['panes']
-  visiblePanes: NativeChat['visiblePanes']
+  visiblePanes: NativeChatDictation['visiblePanes']
   streams: TerminalRuntime['streams']
   gestureQueues: TerminalRuntime['gestureQueues']
   selection: TerminalRuntime['selection']
@@ -68,7 +69,8 @@ export type MobileSessionStateGroups = {
   deferredActions: TerminalRuntime['deferredActions']
   hostFeatures: FeedbackCapabilities['hostFeatures']
   feedback: FeedbackCapabilities['feedback']
-  nativeChat: NativeChat['nativeChat']
+  dictationControls: NativeChatDictation['dictationControls']
+  nativeChat: NativeChatDictation['nativeChat']
   subscriptions: ReturnType<typeof useMobileSessionTerminalSubscriptionFoundation>
 }
 

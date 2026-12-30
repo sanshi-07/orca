@@ -105,6 +105,10 @@ export function useMobileSessionScreenState(scope: Pick<MobileSessionGroups, 'ro
   >(new Map())
   const [selectModeActive, setSelectModeActive] = useState(false)
   const [canPaste, setCanPaste] = useState(false)
+  const [showDictationSetup, setShowDictationSetup] = useState(false)
+  // Only known hold/toggle modes bind mic handlers; preserve unknown/absent host values as inert until setup resolves.
+  const [dictationMode, setDictationMode] = useState<string | undefined>('toggle')
+  const [dictationEnabled, setDictationEnabled] = useState(true)
   const [toast, setToast] = useState<ToastContent | null>(null)
   const toastHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   return {
@@ -215,6 +219,14 @@ export function useMobileSessionScreenState(scope: Pick<MobileSessionGroups, 'ro
       renameTarget,
       setRenameTarget,
       botItemsPageSlot
+    },
+    dictationSettings: {
+      showDictationSetup,
+      setShowDictationSetup,
+      dictationMode,
+      setDictationMode,
+      dictationEnabled,
+      setDictationEnabled
     },
     toastState: {
       toast,

@@ -1,11 +1,17 @@
 import type { GitLabProjectRef } from '../../../../src/shared/gitlab/gitlab-types'
+import { getLinearIssueWorkspaceName } from '../../../../src/shared/workspace/naming/workspace-name'
+import type { JiraIssue } from '../../../../src/shared/jira/jira-types'
 import {
   buildGitHubWorkspaceSource,
   buildGitLabWorkspaceSource,
+  buildJiraWorkspaceSource,
+  buildLinearWorkspaceSource,
   buildWorkspaceSourceSelection,
   getWorkspaceSourceName,
   shouldApplyWorkspaceSourceAutoName
 } from '../../../../src/shared/new-workspace/workspace-source'
+
+type JiraIssueSource = Pick<JiraIssue, 'key' | 'title' | 'url'>
 import { resolveComposerBranchPick as resolveSharedComposerBranchPick } from '../../../../src/shared/new-workspace/composer-branch-selection'
 import type {
   MobileComposerCreateSelection,
@@ -35,6 +41,16 @@ export function buildGitLabLinkedWorkItem(item: {
   return buildGitLabWorkspaceSource(item)
 }
 
+export function buildLinearLinkedWorkItem(issue: {
+  identifier: string
+  title: string
+  url: string
+  workspaceId?: string
+  branchName?: string
+}): MobileLinkedWorkItem {
+  return buildLinearWorkspaceSource(issue)
+}
+
 // Auto-names may replace empty, auto-filled or lookup-query text, never a deliberate user name.
 export function shouldApplyAutoName(args: {
   currentName: string
@@ -48,9 +64,22 @@ export function resolveWorkItemAutoName(item: {
   type: 'issue' | 'pr' | 'mr'
   number: number
   title: string
-  provider: 'github' | 'gitlab'
+  provider: 'github' | 'gitlab' | 'linear'
+  linearIdentifier?: string
 }): string {
   return getWorkspaceSourceName({ ...item, url: '' }).seedName
+}
+
+export function resolveLinearAutoName(issue: { identifier: string; title: string }): string {
+  return getLinearIssueWorkspaceName(issue)
+}
+
+export function buildJiraLinkedWorkItem(issue: JiraIssueSource): MobileLinkedWorkItem {
+  return buildJiraWorkspaceSource(issue)
+}
+
+export function resolveJiraAutoName(issue: JiraIssueSource): string {
+  return getWorkspaceSourceName(buildJiraWorkspaceSource(issue)).seedName
 }
 
 export function buildSmartNameSelection(args: {

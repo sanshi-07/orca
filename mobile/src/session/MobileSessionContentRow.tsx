@@ -19,6 +19,8 @@ import {
   MobileSessionConnectionBanner,
   type MobileSessionConnectionBannerController
 } from './MobileSessionConnectionBanner'
+import { MobileDictationLiveContext } from '../dictation/mobile-dictation-live-context'
+import { useMobileDictationLive } from '../dictation/use-mobile-dictation-live'
 import { useThemedStyles } from '../theme/themed-styles'
 import { HostUpdateNotice } from '../host-update-notice/HostUpdateNotice'
 import { MobileSessionDockOverlapContext } from './mobile-session-dock-overlap'
@@ -33,6 +35,7 @@ export type MobileSessionContentRowController = Pick<
   | 'sheets'
   | 'selection'
   | 'feedback'
+  | 'dictationControls'
   | 'nativeChat'
   | 'bulkClose'
   | 'panelRoutes'
@@ -59,10 +62,12 @@ export const MobileSessionContentRow = memo(function MobileSessionContentRow({
     controller.screenLayout
   const { setCreateWarningState } = controller.creation
   const { createWarning } = controller.feedback
+  const { dictation, cancelDictation } = controller.dictationControls
   const { handleSessionContentRowLayout } = controller.panelRoutes
   // Read before the JSX so the docked panel re-renders for these two values, not for their whole groups.
   const { botPanel } = controller.bot
   const { botItemsPageSlot } = controller.sheets
+  const dictationLive = useMobileDictationLive(dictation, cancelDictation, hostId)
   // The phone dock's open keys cover the terminal's bottom; its output lifts by that much.
   const [dockOverlap, setDockOverlap] = useState(0)
   const [terminalHeight, setTerminalHeight] = useState(0)
@@ -115,18 +120,20 @@ export const MobileSessionContentRow = memo(function MobileSessionContentRow({
             />
           </View>
         ) : null}
-        <MobileSessionDockOverlapContext.Provider value={dockOverlap}>
-          <MobileSessionActiveContent
-            controller={controller}
-            onTerminalHeightChange={setTerminalHeight}
-          />
+        <MobileDictationLiveContext.Provider value={dictationLive}>
+          <MobileSessionDockOverlapContext.Provider value={dockOverlap}>
+            <MobileSessionActiveContent
+              controller={controller}
+              onTerminalHeightChange={setTerminalHeight}
+            />
+          </MobileSessionDockOverlapContext.Provider>
           {/* Why: translate instead of resize so keyboard toggles don't trigger a server-side PTY viewport change. */}
           <MobileSessionCommandDock
             controller={controller}
             terminalHeight={terminalHeight}
             onOverlapChange={setDockOverlap}
           />
-        </MobileSessionDockOverlapContext.Provider>
+        </MobileDictationLiveContext.Provider>
         <MobileSessionConnectionBanner controller={controller} connectionIssue={connectionIssue} />
       </View>
       {canDockPanel && activePanel !== null && (

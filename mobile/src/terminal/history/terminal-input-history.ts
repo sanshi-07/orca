@@ -8,7 +8,7 @@ const HISTORY_LIMIT = 50
 // The page store refuses a longer value, which would stop History saving; one long message may not crowd out the rest.
 const MAX_ENTRY_CHARS = PAGE_STORAGE_MAX_VALUE_CHARS / 4
 
-export type TerminalInputHistorySource = 'chat'
+export type TerminalInputHistorySource = 'dictation' | 'chat'
 
 export type TerminalInputHistoryEntry = {
   id: string
@@ -26,7 +26,7 @@ function isEntry(value: unknown): value is TerminalInputHistoryEntry {
     'text' in value &&
     typeof value.text === 'string' &&
     'source' in value &&
-    value.source === 'chat' &&
+    (value.source === 'dictation' || value.source === 'chat') &&
     'at' in value &&
     typeof value.at === 'number'
   )

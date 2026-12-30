@@ -21,6 +21,9 @@ import { pressedStyle, radii, spacing, type } from '../../../../theme/mobile-the
 import { chatMetaType, chatRowType } from './mobile-native-chat-message-styles'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
+import { MobileSlackMirrorPostLine } from '../../slack-mirror/MobileSlackMirrorPost'
+import { useMobileSlackMirrorContext } from '../../slack-mirror/use-mobile-slack-mirror'
+import { slackMirrorPostedAsker } from '../../../../../../src/shared/connectors/slack-mirror-state'
 import {
   otherPersonTypistWords,
   typistOtherThanViewer,
@@ -127,7 +130,8 @@ function MobileNativeChatTypedByTag({
   )
 }
 
-/** A person's own Orca-typed message: who typed it when another person did, and who it is for. */
+/** A person's own Orca-typed message: who typed it when another person did, and once it is in the
+ *  chat's Slack thread "You via Slack" (just "via Slack" beside another person's name). */
 function MobileTypedMessageTags({
   message,
   fontScale
@@ -137,10 +141,12 @@ function MobileTypedMessageTags({
 }): React.JSX.Element | null {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
+  const mirror = useMobileSlackMirrorContext()
+  const posted = mirror?.link.mirrorPosts?.[message.id]?.state === 'posted'
   const typist = usePhoneOtherPersonTypist(message.typist)
   const itemOwnerName = resolveBotItemOwnerName(message.itemOwner)
   const tagText = [styles.tagText, chatMetaType(fontScale)]
-  if (!typist && !itemOwnerName) {
+  if (!posted && !typist && !itemOwnerName) {
     return null
   }
   return (
@@ -161,6 +167,13 @@ function MobileTypedMessageTags({
           </View>
         ) : null}
         {typist ? <MobileNativeChatTypedByTag typist={typist} fontScale={fontScale} /> : null}
+        {posted && mirror ? (
+          <MobileNativeChatConnectorAskerTag
+            asker={slackMirrorPostedAsker(mirror.link)}
+            fontScale={fontScale}
+            nameless={typist !== undefined}
+          />
+        ) : null}
       </View>
     </View>
   )
@@ -221,7 +234,7 @@ export function MobileNativeChatConnectorMarks({
   )
 }
 
-/** Under the person's bubble, as on desktop: "Sent as goal". */
+/** Under the person's bubble, as on desktop: its Slack post's line, then "Sent as goal". */
 export function MobileNativeChatUserMessageNotes({
   message,
   fontScale
@@ -231,6 +244,7 @@ export function MobileNativeChatUserMessageNotes({
 }): React.JSX.Element {
   return (
     <>
+      <MobileSlackMirrorPostLine message={message} fontScale={fontScale} />
       <MobileNativeChatMessageDelivery message={message} fontScale={fontScale} />
       {message.sentAs === 'goal' ? <MobileNativeChatSentAsGoal fontScale={fontScale} /> : null}
     </>

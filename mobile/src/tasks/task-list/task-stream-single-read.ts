@@ -3,12 +3,9 @@ import type { TaskProvider } from '../../../../src/shared/work-items/task-provid
 import { translate } from '../../i18n/mobile-i18n'
 import { hostQueryPersistenceOf } from '../../query/host-query-persistence'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import type {
-  LinearTeam,
-  MobileJiraConnection,
-  RepoSummary
-} from '../mobile-tasks-provider-detail-types'
+import type { LinearTeam, RepoSummary } from '../mobile-tasks-provider-detail-types'
 import type { GitLabView } from '../mobile-tasks-view-state-types'
+import type { MobileJiraConnection } from '../providers/jira/jira-mobile-connection'
 import {
   hostedReposSignature,
   resolveTaskStreamRepos,
@@ -26,6 +23,8 @@ import {
 } from './stream-snapshot-sources'
 import { streamFailure } from './task-stream-failures'
 import type { TaskStream } from './task-streams'
+
+const NO_TEAMS = new Set<string>()
 
 class UnavailableGitLabInboxError extends Error {
   constructor() {
@@ -72,7 +71,7 @@ export async function readSingleTaskStream(args: {
   wakeWslDistro?: TasksWslWake
 }): Promise<string> {
   const { client, hostId, queryClient, stream } = args
-  const { provider, query } = stream
+  const { provider, query, section } = stream
   const queryKey = taskStreamKey(hostId, stream.params)
   const queryHash = hashKey(queryKey)
   const startedEpoch = args.getInvalidationEpoch(provider, stream.gitlabView, queryHash)
@@ -135,6 +134,14 @@ export async function readSingleTaskStream(args: {
                   }),
                 gitlabFilter: stream.gitlabFilter,
                 gitlabView: stream.gitlabView,
+                jiraConnection: now.jiraConnection,
+                jiraFilter: stream.jiraFilter,
+                linearFilter: stream.linearFilter ?? 'all',
+                linearOrderBy: 'updated',
+                linearTeams: now.linearTeams,
+                // Yours are yours in any team; the team filter narrows Issues.
+                selectedLinearTeamIds: section ? NO_TEAMS : now.selectedLinearTeamIds,
+                selectedLinearWorkspaceId: now.selectedLinearWorkspaceId,
                 ...(args.wakeWslDistro ? { wakeWslDistro: args.wakeWslDistro } : {})
               },
               signal

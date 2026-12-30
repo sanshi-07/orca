@@ -1,5 +1,11 @@
 import type { RuntimeHydrationModel } from '../screen-state/use-mobile-tasks-runtime-hydration'
 import {
+  saveJiraAccount,
+  readJiraConnection,
+  reconcileJiraConnection,
+  type JiraRefreshOutcome
+} from '../providers/jira/jira-mobile-connection'
+import {
   CROSS_REPO_DISPLAY_LIMIT,
   PER_REPO_FETCH_LIMIT,
   getTaskPagePerRepoLimit,
@@ -14,6 +20,11 @@ import { mapWithConcurrency } from '../item-detail/mobile-tasks-item-mapping'
 import { scopeGitHubTaskSearch } from '../../../../src/shared/work-items/task-github-search'
 import { githubWorkItemCountRead } from './mobile-task-list-operations'
 import { useLinearWorkspaceContext } from './use-linear-workspace-context'
+import {
+  isCurrentTrackerTarget,
+  TrackerAccountDestinationError,
+  trackerAccountWriteClient
+} from './tracker-account-host'
 import { taskSettingsWrite } from '../screen-state/mobile-task-runtime-operations'
 import {
   fetchGitHubItemsBatchRequest,
@@ -54,13 +65,79 @@ export function useMobileTasksProviderLoadActions<Model extends ProviderLoadActi
   const {
     appliedQuery,
     client,
+    clientRef,
+    connState,
     defaultLinearTeamSelectionRef,
     githubKind,
+    hostCapabilities,
+    hostId,
     keepSettings,
-    taskUiReady
+    jiraAccountBindingRef,
+    setJiraConnection,
+    jiraStatusRequestIdRef,
+    taskUiReady,
+    tasksSupported
   } = model
-  // Jira setup is not offered on mobile; status refreshes report unavailable.
-  const refreshJiraConnection = useCallback(async (): Promise<'unavailable'> => 'unavailable', [])
+  // Mobile needs explicit status refreshes to observe desktop connection changes.
+  // Untagged like the issue lists, so both follow the same host; only a fresh connect reads its own.
+  const refreshJiraConnection = useCallback(
+    async (statusClient?: RpcClient, mode?: 'retry'): Promise<JiraRefreshOutcome> => {
+      if (!client || connState !== 'connected' || !tasksSupported) {
+        return 'unavailable'
+      }
+      const requestId = ++jiraStatusRequestIdRef.current
+      const read = await readJiraConnection(statusClient ?? client).catch((error: unknown) => ({
+        error
+      }))
+      // Checked even after a failed read: the saved computer may be offline because Tasks left it.
+      if (
+        mode === 'retry' &&
+        statusClient &&
+        !(await isCurrentTrackerTarget(client, statusClient))
+      ) {
+        return 'moved'
+      }
+      if ('error' in read) {
+        throw read.error
+      }
+      if (clientRef.current !== client || jiraStatusRequestIdRef.current !== requestId) {
+        return 'unavailable'
+      }
+      setJiraConnection((current) => reconcileJiraConnection(current, read))
+      return 'refreshed'
+    },
+    [client, clientRef, connState, tasksSupported, setJiraConnection, jiraStatusRequestIdRef]
+  )
+
+  // Throws the host's message (bad token, bad site URL) for the setup sheet to show.
+  const connectJiraAccount = useCallback(
+    async (args: { siteUrl: string; email: string; apiToken: string }) => {
+      if (!client || connState !== 'connected') {
+        throw new Error('Not connected to this host')
+      }
+      const target = await trackerAccountWriteClient(jiraAccountBindingRef, client, {
+        pairedHostId: hostId,
+        hostCapabilities
+      })
+      if (clientRef.current !== client) {
+        throw new TrackerAccountDestinationError('changed', true)
+      }
+      return saveJiraAccount(target, args, async () => {
+        if (clientRef.current === client) {
+          await refreshJiraConnection(target)
+        }
+      })
+    },
+    [
+      client,
+      clientRef,
+      connState,
+      hostCapabilities,
+      hostId,
+      jiraAccountBindingRef,
+      refreshJiraConnection
+    ]
+  )
 
   const { beginLinearWorkspaceSwitch, loadLinearContext } = useLinearWorkspaceContext(model)
 
@@ -169,6 +246,7 @@ export function useMobileTasksProviderLoadActions<Model extends ProviderLoadActi
   return {
     ...model,
     refreshJiraConnection,
+    connectJiraAccount,
     beginLinearWorkspaceSwitch,
     loadLinearContext,
     persistLinearTeamSelection,

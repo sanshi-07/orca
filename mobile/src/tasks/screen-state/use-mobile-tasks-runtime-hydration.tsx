@@ -1,4 +1,5 @@
 import { replaceEqualDeep, useQueryClient } from '@tanstack/react-query'
+import { reconcileJiraConnection } from '../providers/jira/jira-mobile-connection'
 import { restoreStoredHostQueries } from '../../query/host-query-persistence'
 import { connectionHostStatus } from '../../query/host-status-query'
 import type { ClientSettingsActionsModel } from './use-mobile-tasks-client-settings-actions'
@@ -11,6 +12,7 @@ import { firstPaintTaskKeys } from './task-query-storage'
 import {
   readKeptTaskHydration,
   readTaskHydration,
+  readTaskJiraStatus,
   taskHydrationWrites,
   type TaskHydration
 } from './task-queries'
@@ -62,8 +64,10 @@ export function useMobileTasksRuntimeHydration(
     setLinearApiKeyDraft,
     setLinearConnectError,
     setLinearConnectState,
+    setJiraConnection,
     jiraAccountBindingRef,
     linearAccountBindingRef,
+    jiraStatusRequestIdRef,
     setLinearFilter,
     setLinearStatusPickerItem,
     setLinearTeams,
@@ -130,6 +134,9 @@ export function useMobileTasksRuntimeHydration(
   // Until Tasks is ready the screen keeps the view it last had, from this document or an earlier launch.
   function applyKeptView(kept: ReturnType<typeof readKeptTaskHydration>): void {
     if (kept.hydration && !viewShownRef.current) {
+      if (kept.jira) {
+        setJiraConnection(kept.jira)
+      }
       applyView(kept.hydration)
     }
   }
@@ -223,6 +230,9 @@ export function useMobileTasksRuntimeHydration(
       taskRuntimeStatusRead.interpret(landed.reply).capabilities?.includes(MOBILE_TASKS_CAPABILITY)
     ) {
       setTasksSupportState({ kind: 'supported', client })
+      if (kept.jira) {
+        setJiraConnection(kept.jira)
+      }
       applyHydration(kept.hydration)
       applied = kept.hydration
     } else {
@@ -263,6 +273,21 @@ export function useMobileTasksRuntimeHydration(
       }
       setTasksSupportState({ kind: 'supported', client })
       setError('')
+      // Jira is advisory and must not delay the other providers.
+      const jiraRequestId = ++jiraStatusRequestIdRef.current
+      void readTaskJiraStatus(queryClient, hostId, client)
+        .then((connection) => {
+          if (!stale && jiraStatusRequestIdRef.current === jiraRequestId) {
+            // Unchanged keeps its identity, so the list read it feeds is not restarted.
+            setJiraConnection((current) =>
+              replaceEqualDeep(
+                current,
+                current.sitePicked ? reconcileJiraConnection(current, connection) : connection
+              )
+            )
+          }
+        })
+        .catch(() => {})
       const writes = taskHydrationWrites(queryClient, hostId)
       const fresh = await readTaskHydration(queryClient, hostId, client)
       if (stale) {

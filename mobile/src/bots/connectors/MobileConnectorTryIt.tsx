@@ -11,7 +11,7 @@ import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
 export function MobileConnectorTryIt(props: {
   /** Titled as the connector's own page, which Done opens. */
-  connector: 'github'
+  connector: 'slack' | 'github' | 'linear'
   /** The desktop's done title, e.g. "Ada is on GitHub". */
   subtitle: string
   heading: string

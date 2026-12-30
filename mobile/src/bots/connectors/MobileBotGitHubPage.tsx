@@ -33,11 +33,8 @@ import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { PhoneBot } from '../core/host-bots-operations'
 import type { TeammateConnection } from './use-teammate-connection'
 import type { BotAccessRequests } from '../access/use-bot-access-requests'
-import {
-  connectorHostCall,
-  gitHubSetDefaultBot,
-  gitHubUnlink
-} from './connector-host-operations'
+import { gitHubSetDefaultBot, gitHubUnlink } from './bot-connector-account-operations'
+import { slackCall } from './bot-slack-operations'
 import {
   ConnectorDefaultBotPage,
   useConnectorPeople,
@@ -216,7 +213,7 @@ export function MobileBotGitHubPage(props: {
           setPickingDefault(null)
           const client = props.client
           if (client) {
-            void connectorHostCall(
+            void slackCall(
               () =>
                 gitHubSetDefaultBot.request(
                   client,
@@ -248,7 +245,7 @@ export function MobileBotGitHubPage(props: {
     if (!client) {
       return
     }
-    void connectorHostCall(
+    void slackCall(
       () => gitHubUnlink.request(client, { userId }, { failWhenDisconnected: true }),
       gitHubUnlink.interpret
     ).then(report)

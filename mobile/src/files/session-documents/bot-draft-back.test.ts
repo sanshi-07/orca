@@ -65,6 +65,7 @@ function mount(only: boolean) {
     terminalWebview: {},
     liveInput: {},
     terminalInput: {},
+    dictationControls: { dictationLeaveHold: { holdsLeave: false } },
     markdownActions: {
       getDirtyMarkdownDrafts: () => [{ tabId: 'note', title: 'Notes', content: 'draft' }],
       requestLeaveSession: (pending) => {

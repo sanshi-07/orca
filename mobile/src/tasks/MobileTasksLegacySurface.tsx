@@ -30,15 +30,18 @@ import {
 } from './hosted-review/mobile-tasks-hosted-review'
 import { renderMobileTasksChrome } from './screen/mobile-tasks-screen-chrome'
 import { renderMobileTasksListSurface } from './task-list/mobile-tasks-list-surface'
+import { renderMobileTasksJiraConnectDrawer } from './providers/jira/MobileTasksJiraConnectDrawer'
 import { renderMobileTasksSearchControl } from './screen/mobile-tasks-search-control'
 import { MobileTasksFilterSheet } from './screen/mobile-tasks-filter-sheet'
 import {
   renderMobileTasksGitHubProjectPicker,
   renderMobileTasksGitHubProjectViewPicker
 } from './project-board/mobile-tasks-github-project-pickers'
+import { renderMobileTasksLinearStatusPicker } from './providers/linear/mobile-tasks-linear-status-picker'
 import {
   renderMobileTasksCreateDrawer,
-  renderMobileTasksCreateTargetPicker
+  renderMobileTasksCreateTargetPicker,
+  renderMobileTasksLinearConnectDrawer
 } from './workspace-creation/mobile-tasks-create-drawers'
 import type { WorkspaceCreation } from './workspace-creation/use-workspace-creation'
 import { WorkspaceCreationSheets } from './workspace-creation/workspace-creation-sheets'
@@ -216,11 +219,17 @@ export function MobileTasksLegacySurface({
 
         {renderMobileTasksGitHubProjectViewPicker(boardScreen)}
 
+        {renderMobileTasksLinearStatusPicker(screen)}
+
         <MobileTasksFilterSheet model={boardScreen} />
 
         {renderMobileTasksCreateDrawer(screen)}
 
         {renderMobileTasksCreateTargetPicker(screen)}
+
+        {renderMobileTasksLinearConnectDrawer(screen)}
+
+        {renderMobileTasksJiraConnectDrawer(screen)}
 
         <WorkspaceCreationSheets
           screen={screen}

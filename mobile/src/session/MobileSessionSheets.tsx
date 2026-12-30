@@ -17,6 +17,7 @@ import {
 } from './tabs/MobileSessionTabRenameModal'
 import { ConfirmModal } from '../components/sheets/ConfirmModal'
 import { CustomKeyModal } from '../terminal/shortcuts/settings/CustomKeyModal'
+import { MobileDictationSetupSheet } from '../dictation/setup/MobileDictationSetupSheet'
 import { useWorkspaceOnPairedHost } from '../navigation/workspace-execution-host'
 import { MobileSessionBotItemsHost } from './MobileSessionBotItemsHost'
 import {
@@ -44,8 +45,10 @@ export type MobileSessionSheetsController = Pick<
   | 'documents'
   | 'diffNotes'
   | 'sheets'
+  | 'dictationSettings'
   | 'hostFeatures'
   | 'feedback'
+  | 'dictationControls'
   | 'markdownActions'
   | 'keyboardState'
   | 'attachments'
@@ -87,6 +90,8 @@ export const MobileSessionSheets = memo(function MobileSessionSheets({
     deleteKeyTarget,
     setDeleteKeyTarget
   } = controller.keyPreferences
+  const { showDictationSetup } = controller.dictationSettings
+  const { closeDictationSetup } = controller.dictationControls
   const { browserScreencastSupported, browserHostSupport, quickCommandsSupported } =
     controller.hostFeatures
   const { showToast } = controller.feedback
@@ -221,6 +226,12 @@ export const MobileSessionSheets = memo(function MobileSessionSheets({
         visible={showCustomKeyModal}
         onClose={() => setShowCustomKeyModal(false)}
         onKeysChanged={setCustomKeys}
+      />
+      <MobileDictationSetupSheet
+        visible={showDictationSetup}
+        client={client}
+        onClose={closeDictationSetup}
+        onReady={closeDictationSetup}
       />
       <ActionSheetModal
         visible={deleteKeyTarget != null}

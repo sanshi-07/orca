@@ -96,7 +96,7 @@ export function MobileSessionAccessoryKeys({
   /** The phone bar's open keys under it, and their height; null while closed. */
   dockHeight?: number | null
   onCollapseDock?: () => void
-  /** The phone toolbar's keyboard key, status and bounds. */
+  /** The phone toolbar's mic and keyboard keys, dictation status and bounds. */
   toolbar?: {
     trailing: ReactNode
     status: ReactNode

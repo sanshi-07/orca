@@ -325,6 +325,7 @@ export function useMobileNativeChatComposerMenu(input: {
     },
     display: field.display,
     pendingSelection: field.pendingSelection,
+    dictationAnchor: field.anchor,
     placeCaret,
     onSelectionChange: field.onSelectionChange,
     resetCursor: field.resetCursor

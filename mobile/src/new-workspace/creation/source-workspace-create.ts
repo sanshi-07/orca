@@ -78,7 +78,7 @@ export async function resolveComposerSelectionBase<Selection extends MobileCompo
     return selection
   }
   const item = selection.item
-  if (item.type !== 'pr' && item.type !== 'mr') {
+  if (item.provider === 'linear' || (item.type !== 'pr' && item.type !== 'mr')) {
     return selection
   }
   const repoId = item.repoId ?? targetRepoId

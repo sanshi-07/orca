@@ -36,7 +36,6 @@ import type {
 import type {
   GitHubRepoSources,
   LinearTeam,
-  MobileJiraConnection,
   RepoSummary,
   TasksSupportState
 } from '../mobile-tasks-provider-detail-types'
@@ -52,6 +51,7 @@ import type {
 import { useMobileTasksItemState } from '../item-detail/use-mobile-tasks-item-state'
 import { useTaskCommentDraft, useTaskCreateDraft } from '../item-detail/task-draft-rows'
 import { bindTrackerAccount, type TrackerAccountBinding } from '../task-list/tracker-account-host'
+import { useMobileJiraConnectionState } from '../providers/jira/use-mobile-jira-connection-state'
 import { JIRA_MOBILE_CONNECT_RUNTIME_CAPABILITY } from '../../../../src/shared/work-items/task-source-runtime-capabilities'
 
 const MAX_TASK_ERRORS = 8
@@ -138,13 +138,7 @@ export function useMobileTasksRouteAndItemState() {
     normalizeVisibleTaskProviders(undefined)
   )
   const [linearConnected, setLinearConnected] = useState(false)
-  const [jiraConnection, setJiraConnection] = useState<MobileJiraConnection>({
-    connected: false,
-    sites: [],
-    selection: null,
-    credentialError: null,
-    unavailableReason: null
-  })
+  const [jiraConnection, setJiraConnection] = useMobileJiraConnectionState(client, connState)
   const jiraStatusRequestIdRef = useRef(0)
   const [githubMode, setGithubMode] = useState<'items' | 'project'>('items')
   const [githubKind, setGithubKind] = useState<GitHubTaskKind>('issues')

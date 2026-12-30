@@ -4,14 +4,14 @@ import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../sr
 import type { GitHubProjectRow, LinearFilter } from '../mobile-tasks-view-state-types'
 import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 import type { MobilePalette } from '../../theme/mobile-theme'
+import type { JiraIssue } from '../../../../src/shared/jira/jira-types'
 import type {
   GitHubWorkItem,
   GitLabTodo,
   GitLabWorkItem,
-  RepoSummary,
-  LinearIssue,
-  JiraIssue
+  RepoSummary
 } from '../mobile-tasks-provider-detail-types'
+import type { LinearMobileIssue as LinearIssue } from '../providers/linear/linear-mobile-issue-read'
 
 export function taskTime(value: string): number {
   const time = Date.parse(value)
@@ -280,6 +280,7 @@ export async function mapWithConcurrency<T, R>(
 export function createJiraTask(issue: JiraIssue): Extract<TaskItem, { provider: 'jira' }> {
   const project = issue.project.name.trim() || issue.project.key
   return {
+    // Site-qualify keys because all-sites queries can return colliding issue ids.
     key: `jira:${issue.siteId ?? 'site'}:${issue.id}`,
     provider: 'jira',
     title: issue.title,

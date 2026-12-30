@@ -1,20 +1,26 @@
-// The host's GitHub or Discord link as its Orca Cloud answers it, like the desktop's bot-github-state and
-// bot-discord-state: read on the route's reads and on refresh; a host the phone can't reach keeps the last.
-// `failed` carries the host's code, github_off included.
+// The host's Linear or GitHub link as its Orca Cloud answers it, like the desktop's bot-linear-state and
+// bot-github-state: read on the route's reads and on refresh; a host the phone can't reach keeps the last.
+// `failed` carries the host's code, linear_off and github_off included.
 import { useCallback, useEffect } from 'react'
+import type { IMessageCard } from '../../../../src/shared/connector-imessage-contract'
 import {
   BOT_GITHUB_OFF,
   type ConnectorGitHubState
 } from '../../../../src/shared/connector-bot-github-contract'
-import type { ConnectorDiscordState } from '../../../../src/shared/connector-bot-discord-contract'
+import {
+  BOT_LINEAR_OFF,
+  type ConnectorLinearState
+} from '../../../../src/shared/connector-bot-linear-contract'
 import { hostReadClient } from '../../query/host-read-client'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
+import { HOST_OFFLINE, slackCall } from './bot-slack-operations'
+import type { ConnectorDiscordState } from '../../../../src/shared/connector-bot-discord-contract'
 import {
-  connectorHostCall,
   discordStateRead,
   gitHubStateRead,
-  HOST_OFFLINE
-} from './connector-host-operations'
+  iMessageRead,
+  linearStateRead
+} from './bot-connector-people-operations'
 import {
   connectorReadCells,
   connectorReadKey,
@@ -28,17 +34,19 @@ export type PhoneAccountView<Value> =
   | { status: 'ready'; value: Value }
   | { status: 'failed'; error: string }
 
+export type PhoneLinearView = PhoneAccountView<ConnectorLinearState>
 export type PhoneGitHubView = PhoneAccountView<ConnectorGitHubState>
 
-const SHOWN_OVER_READY = ['signed_out', BOT_GITHUB_OFF]
+const SHOWN_OVER_READY = ['signed_out', BOT_LINEAR_OFF, BOT_GITHUB_OFF]
 
 type Answer<Value> = { ok: true; value: Value } | { ok: false; error: string }
 
+function readLinear(client: RpcClient): Promise<Answer<ConnectorLinearState>> {
+  return slackCall(() => linearStateRead.request(hostReadClient(client)), linearStateRead.interpret)
+}
+
 function readGitHub(client: RpcClient): Promise<Answer<ConnectorGitHubState>> {
-  return connectorHostCall(
-    () => gitHubStateRead.request(hostReadClient(client)),
-    gitHubStateRead.interpret
-  )
+  return slackCall(() => gitHubStateRead.request(hostReadClient(client)), gitHubStateRead.interpret)
 }
 
 type AccountCell<Value> = ConnectorReadCell<PhoneAccountView<Value>> & {
@@ -47,8 +55,8 @@ type AccountCell<Value> = ConnectorReadCell<PhoneAccountView<Value>> & {
 
 const accountCells = <Value>() =>
   connectorReadCells((): AccountCell<Value> => ({ value: { status: 'loading' }, reading: null }))
+const linearCells = accountCells<ConnectorLinearState>()
 const gitHubCells = accountCells<ConnectorGitHubState>()
-const discordCells = accountCells<ConnectorDiscordState>()
 
 function useConnectorAccount<Value>(
   client: RpcClient | null,
@@ -103,6 +111,22 @@ function useConnectorAccount<Value>(
   return { view, refresh }
 }
 
+/** The host's Linear link, one answer for every surface of `hostKey`'s bots. */
+export function usePhoneLinearAccount(
+  client: RpcClient | null,
+  hostKey: string,
+  enabled: boolean,
+  again: number
+) {
+  return useConnectorAccount(
+    client,
+    linearCells(connectorReadKey(hostKey, 'linear')),
+    readLinear,
+    enabled,
+    again
+  )
+}
+
 export function usePhoneGitHubAccount(
   client: RpcClient | null,
   hostKey: string,
@@ -118,8 +142,10 @@ export function usePhoneGitHubAccount(
   )
 }
 
+const discordCells = accountCells<ConnectorDiscordState>()
+
 function readDiscord(client: RpcClient): Promise<Answer<ConnectorDiscordState>> {
-  return connectorHostCall(
+  return slackCall(
     () => discordStateRead.request(hostReadClient(client)),
     discordStateRead.interpret
   )
@@ -135,6 +161,31 @@ export function usePhoneDiscordAccount(
     client,
     discordCells(connectorReadKey(hostKey, 'discord')),
     readDiscord,
+    enabled,
+    again
+  )
+}
+
+const iMessageCells = accountCells<IMessageCard | null>()
+
+function readIMessage(client: RpcClient): Promise<Answer<IMessageCard | null>> {
+  return slackCall(
+    () => iMessageRead.request(hostReadClient(client), { action: 'state' }),
+    iMessageRead.interpret
+  )
+}
+
+/** Which of the host's bots its iMessage answers for. */
+export function usePhoneIMessage(
+  client: RpcClient | null,
+  hostKey: string,
+  enabled: boolean,
+  again: number
+) {
+  return useConnectorAccount(
+    client,
+    iMessageCells(connectorReadKey(hostKey, 'imessage')),
+    readIMessage,
     enabled,
     again
   )

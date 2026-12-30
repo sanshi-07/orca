@@ -75,6 +75,20 @@ function resolveRowContent(row: SourceRow, t: Translate, colors: MobilePalette):
         subtitle:
           row.localBranchName !== branchRefLabel(row.refName) ? row.localBranchName : undefined
       }
+    case 'linear':
+      return {
+        icon: <TaskProviderLogo provider="linear" size={18} color={colors.textSecondary} />,
+        title: row.issue.title,
+        subtitle: `${row.issue.identifier} · ${row.issue.team?.key ?? 'Linear'}`,
+        status: row.issue.state?.name
+      }
+    case 'jira':
+      return {
+        icon: <TaskProviderLogo provider="jira" size={18} color={colors.textSecondary} />,
+        title: row.issue.title,
+        subtitle: `${row.issue.key} · ${row.issue.project?.key ?? 'Jira'}`,
+        status: row.issue.status?.name
+      }
   }
 }
 

@@ -9,6 +9,7 @@ import type { BotItem } from '../../../src/shared/bots/items/bot-items'
 import { botItemWalkOf } from '../../../src/shared/bots/items/bot-item-walk'
 import { BottomDrawer, OptionPager, useOptionPager } from '../components/bottom-drawer/BottomDrawer'
 import { TransientToast, useTransientToast } from '../components/feedback/TransientToast'
+import { GroupItemsDictationHost, type GroupItemsDictation } from './bot-group-items-dictation-host'
 import {
   MobileLoadErrorState,
   MobileNoMatchState,
@@ -59,7 +60,8 @@ export function MobileBotGroupItems({
   memberIds,
   online,
   hostName,
-  onOpenRoom
+  onOpenRoom,
+  dictation
 }: {
   visible: boolean
   onClose: () => void
@@ -75,6 +77,7 @@ export function MobileBotGroupItems({
   hostName: string
   /** Opens one of the group's rooms: the original's (undefined) or a thread's. */
   onOpenRoom: (threadId: string | undefined) => void
+  dictation?: GroupItemsDictation
 }) {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
@@ -380,7 +383,8 @@ export function MobileBotGroupItems({
       {visible ? (
         <HeldWorkerApprovalStreams scope={workerApprovals} disabled={!online || failed} />
       ) : null}
-      <BottomDrawer
+      <GroupItemsDictationHost dictation={dictation}>
+        <BottomDrawer
           visible={visible}
           onClose={onClose}
           fillAvailable
@@ -390,8 +394,8 @@ export function MobileBotGroupItems({
           <View style={styles.root}>
             <OptionPager pager={pager} main={main} page={pageNode} fill />
             <TransientToast
-              message={message ?? null}
-              action={message ? action : null}
+              message={message ?? dictation?.toast ?? null}
+              action={message ? action : (dictation?.toastAction ?? null)}
               bottomInset={itemUid ? boxHeight : -spacing.lg}
             />
           </View>
@@ -406,6 +410,7 @@ export function MobileBotGroupItems({
           move={(moved, to, reason) => moves.move(moved, to, reason)}
           snooze={(snoozed, until) => moves.snooze(snoozed, until)}
         />
+      </GroupItemsDictationHost>
     </>
   )
 }

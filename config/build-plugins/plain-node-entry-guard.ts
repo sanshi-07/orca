@@ -38,6 +38,8 @@ const PLAIN_NODE_ENTRY_NAMES: readonly string[] = [
   'daemon-entry',
   'daemon-relay-entry',
   'parcel-watcher-process-entry',
+  // Utility process on desktop, forked child in orcad.
+  'stt-worker',
   'utility-worker-host-entry',
   'session-scanner-service-entry',
   'computer-sidecar',
